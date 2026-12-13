@@ -1383,7 +1383,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   const config=appConfig[card.dataset.appWindow];
   if(!config){clearTimeout(timer);loading.remove();frame.remove();showCardError(card,new Error('Cette application n’a pas encore de destination configurée.'));return;}
   if(config.kind==='internal'){destinationUrl=new URL(config.url,location.href).toString();card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;}
-  resolveManagedTarget(config.slug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(frame.isConnected){frame.remove();loading.remove();showCardError(card,error);}});
+  resolveManagedTarget(config.slug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(musicLoadingTimer)clearTimeout(musicLoadingTimer);if(frame.isConnected){frame.remove();loading.remove();showCardError(card,error);}});
  }
  let dockOrder=0;
  function syncWorkspaceDock(){
