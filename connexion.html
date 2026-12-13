@@ -82,21 +82,18 @@ async function openManagedApplication(session){
  location.replace(target.toString());
  return true;
 }
-async function recoverCentralSessionFromOpenTab(){
+async function recoverCentralAccessTokenFromOpenTab(){
  if(typeof BroadcastChannel==='undefined')return null;
  return await new Promise(resolve=>{
   const channel=new BroadcastChannel('mu-central-session-bridge-v1');
   const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
   let settled=false;
   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);channel.close();resolve(value);};
-  const timer=setTimeout(()=>finish(null),1800);
-  channel.addEventListener('message',async event=>{
+  const timer=setTimeout(()=>finish(null),5000);
+  channel.addEventListener('message',event=>{
    const data=event.data||{};
-   if(data.type!=='MU_CENTRAL_SESSION_RESPONSE'||data.nonce!==nonce||typeof data.access_token!=='string'||typeof data.refresh_token!=='string')return;
-   try{
-    const restored=await supabase.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
-    finish(restored.error?null:restored.data.session||null);
-   }catch(error){finish(null);}
+   if(data.type!=='MU_CENTRAL_SESSION_RESPONSE'||data.nonce!==nonce||typeof data.access_token!=='string')return;
+   finish(data.access_token);
   });
   channel.postMessage({type:'MU_CENTRAL_SESSION_REQUEST',nonce});
  });
@@ -106,10 +103,12 @@ const loginPanel=document.getElementById('login-panel'),signupPanel=document.get
 function show(which){const login=which==='login';loginPanel.hidden=!login;signupPanel.hidden=login;loginTab.classList.toggle('active',login);signupTab.classList.toggle('active',!login);loginTab.setAttribute('aria-selected',String(login));signupTab.setAttribute('aria-selected',String(!login));status.textContent='';}
 loginTab.addEventListener('click',()=>show('login'));signupTab.addEventListener('click',()=>show('signup'));
 let {data:{session}}=await supabase.auth.getSession();
-if(!session&&managedApp)session=await recoverCentralSessionFromOpenTab();
 if(session){
  if(managedApp){try{await openManagedApplication(session);}catch(error){status.textContent='Ouverture impossible : '+(error.message||'erreur inconnue');}}
  else{status.textContent='Vous êtes déjà connecté. Retour à votre espace…';location.replace(returnTo);}
+}else if(managedApp){
+ const accessToken=await recoverCentralAccessTokenFromOpenTab();
+ if(accessToken){try{await openManagedApplication({access_token:accessToken});}catch(error){status.textContent='Ouverture impossible : '+(error.message||'erreur inconnue');}}
 }
 document.getElementById('login-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button[type=submit]');button.disabled=true;status.textContent='Connexion en cours…';try{const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(managedApp){await openManagedApplication(data.session);}else{status.textContent='Connexion réussie. Retour à Mon Univers…';location.replace(returnTo);}}catch(error){status.textContent='Connexion impossible : '+(error.message||'vérifiez vos identifiants.');button.disabled=false;}});
 document.getElementById('signup-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button[type=submit]');button.disabled=true;status.textContent='Création du compte en cours…';try{const callback=managedApp?location.origin+'/connexion.html?app=ma-gestion-web':location.origin+returnTo;const {data,error}=await supabase.auth.signUp({email:document.getElementById('signup-email').value.trim(),password:document.getElementById('signup-password').value,options:{emailRedirectTo:callback,data:{full_name:document.getElementById('name').value.trim(),company:document.getElementById('company').value.trim(),company_name:document.getElementById('company').value.trim()}}});if(error)throw error;if(data.session){if(managedApp){await openManagedApplication(data.session);}else{status.textContent='Compte créé. Ouverture de votre espace…';location.replace(returnTo);}}else{status.textContent='Votre demande est enregistrée. Confirmez votre adresse e-mail, puis revenez ici pour vous connecter.';button.disabled=false;}}catch(error){status.textContent='Création impossible : '+(error.message||'veuillez réessayer.');button.disabled=false;}});
