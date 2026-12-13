@@ -3,7 +3,8 @@
 .apps-page{max-width:1180px;margin:0 auto;padding:18px}.apps-intro{padding:22px;border:1px solid #d88ac766;border-radius:20px;background:linear-gradient(130deg,#301a43,#211b48);color:#fff0fa}.apps-intro h1{margin:0 0 7px}.apps-intro p{margin:0;color:#e5c8ec}.apps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}.app-card{display:flex;flex-direction:column;gap:8px;min-height:155px;padding:17px;border:1px solid #d88ac766;border-radius:18px;background:linear-gradient(145deg,#fffaff,#f6eafa);color:#382344;text-align:left;cursor:pointer;font:inherit;box-shadow:0 8px 25px #32143c12}.app-card b{font-size:17px}.app-card span{font-size:13px;color:#765c80}.app-card small{margin-top:auto;color:#9b4d9b;font-weight:800}.app-card:focus-visible{outline:3px solid #cf68c9;outline-offset:3px}
 #mu-cloud-app-viewer{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;padding:8px;background:#160d25f5;backdrop-filter:blur(14px)}#mu-cloud-app-viewer.open{display:flex}.cloud-viewer-head{display:flex;align-items:center;gap:9px;padding:7px 3px 12px;color:#fff}.cloud-viewer-head strong{flex:1}.cloud-viewer-head button{border:1px solid #e8a4df88;border-radius:10px;padding:9px 12px;background:#38204a;color:#fff;font:inherit}.cloud-viewer-status{font-size:12px;color:#f0d7f0;margin:0 3px 9px}#mu-cloud-app-frame{flex:1;min-height:0;width:100%;border:1px solid #d88ac766;border-radius:14px;background:white}
 @media(max-width:760px){.apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.apps-grid{grid-template-columns:1fr}.apps-page{padding:12px}.app-card{min-height:125px}}
-</style></head><body class="app-page">
+</style><link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-1">
+</head><body class="app-page">
 <header class="topbar"><div class="brand"><div class="logo company-logo"><img src="https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Logos%20Rodolphe%20Torres%20Tirado.jpeg" alt="Logo Rodolphe Torres Tirado"></div><div><strong>Mon Nuage</strong><span class="settings-header-title">Mes applications</span></div></div></header>
 <main class="apps-page">
 <section class="apps-intro"><h1>Mes applications</h1><p>Retrouvez les applications de votre écosystème. Elles s’ouvrent dans Mon Nuage ; votre espace reste disponible pour revenir à vos fichiers.</p></section>
@@ -60,4 +61,5 @@ loadConnectedServices();
 </script>
 <script defer src="assets/home-floating-controls.js?v=7"></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261209-01" defer></script>
+<script src="/shared/universal-actions.js?v=20261213-1" defer></script>
 </body></html>
