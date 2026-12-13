@@ -699,25 +699,6 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
 
 
 <section class="control-shell" id="cockpit">
- <aside class="control-rail" id="legacy-control-rail" aria-hidden="true">
-  <div class="rail-brand"><span>Interface de pilotage / 01</span><strong>MON UNIVERS</strong></div>
-  <div>
-   <div class="rail-group-label" data-menu-label="pilotage">Pilotage</div><nav class="rail-links" aria-label="Pilotage" data-menu-group="pilotage">
-     <a class="active" href="#cockpit" data-main-menu="overview"><span>⌘</span>Vue générale</a><a href="#applications-menu" data-main-menu="apps" id="rail-app-picker-toggle" aria-expanded="false"><span>▦</span>Mes applications</a><a href="assistant.html?v=20261212-6" data-main-menu="assistant"><span>✦</span>Intelligence artificielle</a>
-    </nav>
-    <div class="pilotage-dock" id="pilotage-dock">
-      <div class="pilotage-dock-heading"><span>Pages conservées</span><small>Vos espaces restent ouverts ici</small></div>
-      <button class="pilotage-home-card" id="pilotage-home-card" type="button"><span>⌘</span><span><strong>Vue générale</strong><small>Centre de pilotage</small></span></button>
-      <div class="pilotage-dock-items" id="rail-pilotage-dock-items" aria-live="polite"></div>
-    </div>
-    <div class="rail-group-label" data-menu-label="entreprise">Entreprise</div><nav class="rail-links" aria-label="Entreprise" data-menu-group="entreprise">
-     <a href="https://mon-entreprise.pages.dev/" data-main-menu="company"><span>⌂</span>Mon Entreprise</a>
-    </nav>
-    <div class="rail-group-label" data-menu-label="parametres">Paramètres</div><nav class="rail-links" aria-label="Paramètres" data-menu-group="parametres">
-     <a href="settings.html" data-main-menu="settings"><span>⚙</span>Paramètres</a>
-    </nav>
-  </div>
- </aside>
  <div class="control-main">
   <div class="command-bar">
    <div><small>Centre de contrôle / Tableau de bord</small><strong id="cockpit-clock">Système prêt · aperçu de l'interface</strong></div>
@@ -729,14 +710,12 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
 <article class="spatial-window" data-slot="1" data-app-window="cloud" tabindex="0"><div class="window-top"><span>ESPACE PERSONNEL</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">☁</div><strong>Mon Nuage</strong><small>Photos, documents et collections</small></article>
 <article class="spatial-window" data-slot="2" data-app-window="management" tabindex="0"><div class="window-top"><span>ESPACE PROFESSIONNEL</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">⌘</div><strong>Ma Gestion Web</strong><small>Votre activité professionnelle</small></article>
 <article class="spatial-window" data-slot="3" data-app-window="browser" tabindex="0"><div class="window-top"><span>NAVE · NAVIGATION</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">◉</div><strong>NAVE Navigateur</strong><small>Votre espace de navigation</small></article>
-<article class="spatial-window" data-slot="4" data-app-window="mail" tabindex="0"><div class="window-top"><span>NAVE · MESSAGERIE</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">✉</div><strong>NAVE Messagerie</strong><small>Vos messages et vos comptes</small></article>
 <article class="spatial-window" data-slot="5" data-app-window="creative" tabindex="0"><div class="window-top"><span>ATELIER CRÉATIF</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">✧</div><strong>Espace Créatif</strong><small>Vos projets et créations</small></article>
 <article class="spatial-window" data-slot="6" data-app-window="music" tabindex="0"><div class="window-top"><span>UNIVERS MUSICAL</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">♫</div><strong>Ma Musique</strong><small>Votre bibliothèque musicale</small></article>
 <button class="scene-return" id="scene-return" type="button" hidden>↗ Revenir à la mosaïque</button></section><div id="bubble-editor" class="bubble-editor" hidden>
     <h3>Personnaliser le menu général</h3>
     <p>Les accès essentiels restent disponibles. Choisissez les rubriques secondaires que vous souhaitez afficher.</p>
     <div class="bubble-options" aria-label="Rubriques du menu général">
-     <label><input type="checkbox" data-menu-choice="overview" checked disabled> Vue générale (indispensable)</label>
      <label><input type="checkbox" data-menu-choice="apps" checked> Mes applications</label>
      <label><input type="checkbox" data-menu-choice="assistant" checked> Intelligence artificielle</label>
      <label><input type="checkbox" data-menu-choice="company" checked> Mon Entreprise</label>
@@ -756,7 +735,6 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
    <div class="bubble-options">
     <label><input type="checkbox" data-bubble-choice="mon-univers" checked disabled> Mon Univers</label>
     <label><input type="checkbox" data-bubble-choice="nave"> NAVE Navigation</label>
-    <label><input type="checkbox" data-bubble-choice="mail" checked disabled> NAVE Messagerie</label>
     <label><input type="checkbox" data-bubble-choice="agenda"> Agenda</label>
     <label><input type="checkbox" data-bubble-choice="cloud"> Mon Nuage Photo et Messagerie</label>
     <label><input type="checkbox" data-bubble-choice="apps"> Mes applications</label>
@@ -780,7 +758,7 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
    <article class="dash-widget wide" draggable="true" data-widget="apps"><div class="widget-head"><span>Mes applications</span><div class="widget-symbol">▦</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">6 applications principales</div><div class="widget-desc">Mon Nuage Photo et Messagerie · Ma Gestion Web · NAVE Navigation · NAVE Messagerie · Espace Créatif · Ma Musique. Les applications complémentaires autorisées s’ajoutent automatiquement.</div><div class="widget-line"><i></i></div></article>
    <article class="dash-widget" draggable="true" data-widget="identity"><div class="widget-head"><span>Profil administrateur</span><div class="widget-symbol">◉</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">Administrateur principal</div><div class="widget-desc">Votre profil et les informations du compte central.</div></article>
    <article class="dash-widget" draggable="true" data-widget="company"><div class="widget-head"><span>Mon Entreprise</span><div class="widget-symbol">⌂</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">Entreprise, équipes et collaborateurs</div><div class="widget-desc">Retrouvez l’identité de l’entreprise, les dossiers des collaborateurs, les équipes, les demandes, les congés et le suivi salarial.</div><a class="widget-link" href="https://mon-entreprise.pages.dev/" data-main-menu="company"><b>⌂</b>Ouvrir Mon Entreprise</a></article>
-   <article class="dash-widget full" draggable="true" data-widget="shortcuts"><div class="widget-head"><span>Mes raccourcis</span><div class="widget-symbol">⌁</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-links"><a class="widget-link" href="applications.html"><b>▦</b>Mes applications</a><a class="widget-link" href="https://mon-entreprise.pages.dev/" data-main-menu="company"><b>⌂</b>Mon Entreprise</a><a class="widget-link" href="settings.html"><b>⚙</b>Paramètres</a><a class="widget-link" href="assistant.html?v=20261212-6"><b>✦</b>Intelligence artificielle</a></div></article>
+   <article class="dash-widget full" draggable="true" data-widget="shortcuts"><div class="widget-head"><span>Mes raccourcis</span><div class="widget-symbol">⌁</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-links"><a class="widget-link" href="#applications-menu" data-main-menu="apps"><b>▦</b>Mes applications</a><a class="widget-link" href="https://mon-entreprise.pages.dev/" data-main-menu="company"><b>⌂</b>Mon Entreprise</a><a class="widget-link" href="settings.html"><b>⚙</b>Paramètres</a><a class="widget-link" href="assistant.html?v=20261212-6"><b>✦</b>Intelligence artificielle</a></div></article>
 
    <article class="dash-widget full fifou-day-widget" data-widget="fifou-day" id="fifou-day-widget" aria-live="polite" hidden>
     <div class="fifou-day-top"><div><div class="widget-head"><span>Votre programme central · FIFOU</span><div class="widget-symbol">✦</div></div><div class="fifou-day-title">Votre journée, organisée avec FIFOU</div><div class="fifou-day-subtitle" id="fifou-day-date">Chargement de votre programme…</div></div><button class="fifou-day-refresh" id="fifou-day-refresh" type="button">↻ Actualiser</button></div>
@@ -850,7 +828,7 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
   document.querySelectorAll('[data-menu-choice]').forEach(input=>{input.checked=!menuPrefs.hidden.includes(input.dataset.menuChoice);});
  };
  const setMainMenuPrefs=value=>{
-  menuPrefs.hidden=Array.isArray(value?.hidden)?value.hidden.filter(id=>!['overview','settings'].includes(id)):[];
+  menuPrefs.hidden=Array.isArray(value?.hidden)?value.hidden.filter(id=>id!=='settings'):[];
   applyMainMenu();
  };
  window.__monUniversMainMenuPrefs={get:()=>({hidden:[...menuPrefs.hidden]}),set:setMainMenuPrefs};
@@ -1120,13 +1098,22 @@ loadCentralTheme(session);
 supabase.auth.onAuthStateChange((_event,currentSession)=>{updateAccountState(currentSession);loadCentralTheme(currentSession);completeNaveSsoReturn(currentSession);});
 if(new URLSearchParams(location.search).get('connexion')==='1'){location.replace('/connexion.html?retour='+encodeURIComponent(location.pathname));}
 document.addEventListener('click',event=>{
- const link=event.target.closest('a.launch-link[href*="mon-nuage"],a.launch-link[href*="ma-gestion-web"],a.launch-link[href*="mon-espace-musique"],a.launch-link[href*="espace-creatif"],a.shortcut-bubble[href*="applications.html?open="]');
+ const link=event.target instanceof Element?event.target.closest('#shortcut-bubbles a.shortcut-bubble[href]'):null;
  if(!link)return;
- event.preventDefault();
- const requested=new URL(link.href,location.href);
- const app=requested.searchParams.get('open')||(link.href.includes('mon-nuage')?'mon-nuage':link.href.includes('ma-gestion-web')?'ma-gestion-web':link.href.includes('mon-espace-musique')?'ma-musique':'espace-creatif');
- const launch=window.open('applications.html?open='+encodeURIComponent(app),'_blank');
- if(!launch){const notice=document.getElementById('bubble-editor-status');if(notice)notice.textContent='Autorisez les nouvelles fenêtres pour ouvrir cette application.';}
+ const target=new URL(link.href,location.href);
+ const openKey=target.searchParams.get('open');
+ if(target.pathname.endsWith('/applications.html')){
+  event.preventDefault();
+  if(openKey)window.__muPilotageOpenShortcutApp?.(openKey);
+  else window.__muPilotageShowApplications?.();
+  return;
+ }
+ if(target.pathname.endsWith('/navigateur.html')){
+  event.preventDefault();window.__muPilotageOpenShortcutPage?.('browser');return;
+ }
+ if(target.pathname.endsWith('/agenda.html')){
+  event.preventDefault();window.__muPilotageOpenShortcutPage?.('agenda');return;
+ }
 });
 </script>
 
@@ -1138,7 +1125,6 @@ document.addEventListener('click',event=>{
   {id:'nave',label:'NAVE Navigation',icon:'◉',href:'navigateur.html?v=nave-electric-violet-20261130e'},
   {id:'cloud',label:'Mon Nuage Photo et Messagerie',icon:'☁',href:'applications.html?open=mon-nuage'},
   {id:'apps',label:'Mes applications',icon:'▦',href:'applications.html'},
-  {id:'mail',label:'NAVE Messagerie',icon:'✉',href:'messagerie.html'},
   {id:'agenda',label:'Agenda',icon:'☾',href:'agenda.html'},
   {id:'tools',label:'Mes outils',icon:'✧',href:'outils.html'},
   {id:'account',label:'Mon compte',icon:'◉',href:'comptes.html'},
@@ -1150,8 +1136,8 @@ document.addEventListener('click',event=>{
  const toggle=document.getElementById('bubble-editor-toggle'),status=document.getElementById('bubble-editor-status');
  if(!tray||!editor||!toggle)return;
  if(tray.parentElement!==document.body)document.body.appendChild(tray);
- const normalize=value=>['mon-univers','mail',...(Array.isArray(value)?value:[]).filter(id=>id!=='mon-univers'&&id!=='mail'&&definitions.some(item=>item.id===id))].filter((id,index,all)=>all.indexOf(id)===index).slice(0,10);
- let selected=['mon-univers','nave','cloud','apps','mail','agenda'],legacySelection=null;
+ const normalize=value=>['mon-univers',...(Array.isArray(value)?value:[]).filter(id=>id!=='mon-univers'&&definitions.some(item=>item.id===id))].filter((id,index,all)=>all.indexOf(id)===index).slice(0,10);
+ let selected=['mon-univers','nave','cloud','apps','agenda'],legacySelection=null;
  try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(Array.isArray(saved)){legacySelection=normalize(saved);selected=legacySelection;}}catch{}
  let orbitStart=performance.now(),orbitFrame=0;
  const reduceMotion=false;
@@ -1168,8 +1154,6 @@ document.addEventListener('click',event=>{
   tray.hidden=selected.length===0;
   const entryInput=document.querySelector('[data-bubble-choice="mon-univers"]');
   if(entryInput){entryInput.checked=true;entryInput.disabled=true;}
-  const mailInput=document.querySelector('[data-bubble-choice="mail"]');
-  if(mailInput){mailInput.checked=true;mailInput.disabled=true;}
   document.querySelectorAll('[data-bubble-choice]:not([data-bubble-choice="mon-univers"])').forEach(input=>input.checked=selected.includes(input.dataset.bubbleChoice));
   startOrbit();
  };
@@ -1308,7 +1292,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  const workspaceDockItems=workspaceDock.querySelector("#mu-workspace-dock-items");
  const baseView=panel.querySelector('#pilotage-base-view'),appsView=panel.querySelector('#pilotage-apps-view'),mosaic=panel.querySelector('.pilotage-mosaic'),panelTitle=panel.querySelector('#pilotage-panel-title');
   const dock=panel.querySelector('#pilotage-dock-items'),preserved=panel.querySelector('#pilotage-preserved'),appsToggle=panel.querySelector('#app-picker-toggle');
-  const appConfig={cloud:{title:'Mon Nuage',icon:'☁',slug:'mon-nuage',kind:'managed'},management:{title:'Ma Gestion Web',icon:'⌘',slug:'ma-gestion-web',kind:'managed'},browser:{title:'NAVE Navigateur',icon:'◉',url:'navigateur.html',kind:'internal'},mail:{title:'NAVE Messagerie',icon:'✉',url:'messagerie.html',kind:'internal'},creative:{title:'Espace Créatif',icon:'✧',slug:'espace-creatif',kind:'managed'},music:{title:'Ma Musique',icon:'♫',slug:'ma-musique',kind:'managed'}};
+  const appConfig={cloud:{title:'Mon Nuage',icon:'☁',slug:'mon-nuage',kind:'managed'},management:{title:'Ma Gestion Web',icon:'⌘',slug:'ma-gestion-web',kind:'managed'},browser:{title:'NAVE Navigateur',icon:'◉',url:'navigateur.html',kind:'internal'},creative:{title:'Espace Créatif',icon:'✧',slug:'espace-creatif',kind:'managed'},music:{title:'Ma Musique',icon:'♫',slug:'ma-musique',kind:'managed'}};
   const pageConfig={browser:{title:'Nave Navigation',url:'navigateur.html'},assistant:{title:'Intelligence artificielle',url:'assistant.html?v=20261212-6'},company:{title:'Mon Entreprise',url:'https://mon-entreprise.pages.dev/',appSlug:'mon-entreprise'},agenda:{title:'Mon Agenda',url:'https://calendrier-egyptien.pages.dev',appSlug:'mon-univers-agenda'},contacts:{title:'Contact Intelligent',url:'https://contact-intelligent.pages.dev/',appSlug:'contact-intelligent'},settings:{title:'Paramètres',url:'settings.html'},users:{title:'Utilisateurs et accès',url:'utilisateurs.html'},storage:{title:'Stockage central',url:'stockage-central.html'},permissions:{title:'Autorisation des services',url:'autorisations.html'}};
   const primaryApps=[{key:'cloud',title:'Mon Nuage',icon:'☁',slug:'mon-nuage'},{key:'tv',title:'Mon Univers TV',icon:'▶',url:'https://mon-appli-tv.pages.dev/'},{key:'music',title:'Ma Musique',icon:'♫',slug:'ma-musique'},{key:'management',title:'Ma Gestion Web',icon:'⌘',slug:'ma-gestion-web'},{key:'creative',title:'Espace Créatif',icon:'✧',slug:'espace-creatif'}];
   const complementaryApps=[{key:'gopro',title:'GoPro',icon:'✦',url:'https://go-pro.rodolphetorrestirado.com/'},{key:'healer',title:'Guérisseur de l’Âme',icon:'❀',url:'https://guerisseur-dame.rodolphetorrestirado.com/'}];
@@ -1435,6 +1419,9 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  function openPage(key){const cfg=pageConfig[key];if(!cfg||!cfg.url)return false;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(!card)card=makePageCard(key);card.dataset.returnView='base';return openWindow(card);}
  function makeApplicationCard(config){const key='application:'+config.key;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(card)return card;card=document.createElement('article');card.className='spatial-window';card.dataset.pageCard=key;card.dataset.pageTitle=config.title;card.dataset.returnView='apps';if(config.slug)card.dataset.pageAppSlug=config.slug;if(config.url)card.dataset.pageUrl=config.url;card.tabIndex=0;card.innerHTML='<div class="window-top"><span>MON UNIVERS</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon"></div><strong></strong><small>Application intégrée à Mon Univers</small>';card.querySelector('.window-icon').textContent=config.icon;card.querySelector('strong').textContent=config.title;return card;}
  function openApplication(key){const config=applicationConfigs.get(key);if(!config)return false;const card=makeApplicationCard(config);card.dataset.returnView='apps';return openWindow(card);}
+ window.__muPilotageOpenShortcutApp=slug=>{const key=({ 'mon-nuage':'cloud','ma-gestion-web':'management','ma-musique':'music','espace-creatif':'creative' })[slug];if(!key)return false;openPanel();toggleAppList(true);return openApplication(key);};
+ window.__muPilotageShowApplications=()=>{openPanel();toggleAppList(true);return true;};
+ window.__muPilotageOpenShortcutPage=key=>{if(!pageConfig[key])return false;openPanel();return openPage(key);};
  function returnToPilotage(){const returnView=activeCard?.dataset.returnView||'base';if(activeCard){sendToDock(activeCard);activeCard=null;}document.body.classList.remove('mu-page-window-open');workspaceBack.hidden=true;workspaceClose.hidden=true;main.classList.remove('has-active-page','has-full-page');main.classList.add('is-overview');preserved.hidden=true;openPanel();if(returnView==='apps')toggleAppList(true);else showBaseView();updateCount();}
  function closeCurrentWindow(){const returnView=activeCard?.dataset.returnView||'base';if(activeCard){activeCard.dataset.closed='true';activeCard.querySelector('.app-frame')?.remove();activeCard.querySelector('.app-frame-loading')?.remove();activeCard.querySelector('.app-frame-error')?.remove();activeCard.remove();activeCard=null;}document.body.classList.remove('mu-page-window-open');workspaceBack.hidden=true;workspaceClose.hidden=true;main.classList.remove('has-active-page','has-full-page');main.classList.add('is-overview');preserved.hidden=true;openPanel();if(returnView==='apps')toggleAppList(true);else showBaseView();updateCount();}
  function makeApplicationTile(config,target){
@@ -1597,8 +1584,6 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   if(tile&&!tile.hidden){event.preventDefault();activatePilotageTile(tile);return;}
   const link=target.closest('a[data-main-menu]');
   if(link){event.preventDefault();navigatePilotage(link.dataset.mainMenu,link);return;}
-  const home=target.closest('#pilotage-home-card');
-  if(home){event.preventDefault();navigatePilotage('overview');}
  });
  
  panel.addEventListener('click',event=>{
@@ -1775,5 +1760,46 @@ client.auth.onAuthStateChange((_event,session)=>{
 </script>
 
 <script src="/shared/universal-actions.js?v=20261213-2" defer></script>
+
+<style id="pilotage-app-categories-v1">
+/* Les trois familles d'applications restent clairement séparées et dans l'ordre demandé. */
+#pilotage-panel #pilotage-apps-view .pilotage-app-groups{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:18px!important;width:min(1120px,100%)!important;margin:0 auto!important;
+ padding:20px clamp(8px,2vw,24px) 30px!important;perspective:none!important;
+}
+#pilotage-panel #pilotage-apps-view .pilotage-app-group{
+ display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ padding:15px 16px 18px!important;border:1px solid rgba(154,225,255,.42)!important;
+ border-radius:17px!important;background:transparent!important;box-shadow:inset 0 0 18px rgba(80,190,255,.035)!important;
+}
+#pilotage-panel #pilotage-apps-view .pilotage-section-title{
+ display:block!important;margin:0 0 13px!important;padding:0 0 9px!important;
+ border-bottom:1px solid rgba(154,225,255,.25)!important;color:#eafaff!important;
+ font-size:14px!important;font-weight:750!important;letter-spacing:.035em!important;
+}
+#pilotage-panel #pilotage-core-apps .app-picker,
+#pilotage-panel #pilotage-core-apps .app-picker-grid,
+#pilotage-panel #pilotage-other-sites .pilotage-app-grid,
+#pilotage-panel #pilotage-added-apps .pilotage-app-grid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;
+ gap:14px!important;width:100%!important;min-width:0!important;
+}
+#pilotage-panel #pilotage-apps-view .pilotage-app-card{
+ width:100%!important;min-width:0!important;margin:0!important;
+}
+@media(max-width:700px){
+ #pilotage-panel #pilotage-apps-view .pilotage-app-groups{gap:13px!important;padding:14px 5px 22px!important}
+ #pilotage-panel #pilotage-apps-view .pilotage-app-group{padding:12px 10px 14px!important}
+ #pilotage-panel #pilotage-core-apps .app-picker-grid,
+ #pilotage-panel #pilotage-other-sites .pilotage-app-grid,
+ #pilotage-panel #pilotage-added-apps .pilotage-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+}
+@media(max-width:360px){
+ #pilotage-panel #pilotage-core-apps .app-picker-grid,
+ #pilotage-panel #pilotage-other-sites .pilotage-app-grid,
+ #pilotage-panel #pilotage-added-apps .pilotage-app-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 </body>
 </html>
