@@ -1580,7 +1580,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  buildAppTiles();scene.hidden=true;if(commandBar)commandBar.hidden=true;main.classList.add('is-overview');
  panel.classList.remove('is-open');headerToggle.setAttribute('aria-expanded','false');showBaseView();preserved.hidden=true;updateCount();
 })();
-</script><script type="module" src="assets/i18n.js"></script>
+</script>
 <script id="pilotage-automatic-contrast">
 (()=>{
  const imagePath="/Ecran%20Pilotage.PNG";
@@ -1646,7 +1646,7 @@ client.auth.onAuthStateChange((_event,session)=>{
 <style id="mu-folder-management-v1">#mu-folder-manager-backdrop{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;background:rgba(2,8,24,.78);backdrop-filter:blur(12px)}#mu-folder-manager-backdrop[hidden]{display:none}#mu-folder-manager{width:min(480px,100%);max-height:min(86vh,760px);overflow:auto;padding:22px;border:1px solid rgba(126,224,255,.7);border-radius:20px;background:linear-gradient(145deg,#102b4b,#08172e 70%);color:#effaff;box-shadow:0 20px 70px #0009,0 0 32px #42cfff30}#mu-folder-manager h2{margin:0 0 6px;font-size:21px}#mu-folder-manager p{margin:0 0 16px;color:#c6e4f5;font-size:13px}#mu-folder-manager label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700}#mu-folder-manager input,#mu-folder-manager select{box-sizing:border-box;width:100%;min-height:42px;padding:9px 11px;border:1px solid #6dcdf0a0;border-radius:10px;background:#07172c;color:#f5fbff}#mu-folder-manager .mu-folder-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#mu-folder-manager button{min-height:38px;padding:8px 12px;border:1px solid #79dfff88;border-radius:10px;background:#123b5b;color:#f4fcff;font-weight:700;cursor:pointer}#mu-folder-manager button.primary{background:#087ca5;border-color:#8cecff}#mu-folder-manager button.danger{border-color:#ff8c9b99;background:#572638}#mu-folder-manager button:disabled{opacity:.45;cursor:not-allowed}#mu-folder-manager .mu-folder-close{float:right;min-width:38px;padding:4px;font-size:19px}#mu-folder-manager .mu-folder-hidden-list{margin-top:16px;padding-top:14px;border-top:1px solid #78cce544}#mu-folder-manager .mu-folder-hidden-list[hidden]{display:none}#mu-folder-manager .mu-folder-hidden-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px}
 @media(max-width:520px){#mu-folder-manager{padding:17px}#mu-folder-manager .mu-folder-actions button{flex:1 1 42%}}
 </style>
-<script id="mu-folder-management-v1">
+<script id="mu-folder-management-script-v1">
 (()=>{
  const PREF_KEY='mu-pilotage-folder-prefs-v1';
  const ROOT='#pilotage-panel #pilotage-base-view .pilotage-mosaic';
