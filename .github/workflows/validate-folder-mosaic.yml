@@ -42,16 +42,16 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const html = fs.readFileSync('index.html', 'utf8');
-          const clients = [...html.matchAll(/\\bcreateClient\\s*\\(/g)];
+          const clients = [...html.matchAll(/\bcreateClient\s*\(/g)];
           if (clients.length !== 1) throw new Error(`Expected one Supabase client in index.html, found ${clients.length}`);
           for (const token of ['const supabase=await window.__muGetSupabaseClient();','const fifouClient=await window.__muGetSupabaseClient();','const client=await window.__muGetSupabaseClient();']) {
             if (!html.includes(token)) throw new Error(`Missing shared client consumer: ${token}`);
           }
           let index = 0;
-          for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
+          for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
             const attrs = match[1], code = match[2].trim();
-            if (/\\bsrc\\s*=/.test(attrs) || !code) continue;
-            const module = /\\btype\\s*=\\s*["']module["']/i.test(attrs);
+            if (/\bsrc\s*=/.test(attrs) || !code) continue;
+            const module = /\btype\s*=\s*["']module["']/i.test(attrs);
             fs.writeFileSync(`/tmp/mu-inline-${index++}${module ? '.mjs' : '.js'}`, code);
           }
           NODE
