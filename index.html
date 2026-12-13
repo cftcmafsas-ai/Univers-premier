@@ -906,7 +906,8 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const central = createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const central = window.__muSupabaseClient || (window.__muSupabaseClient=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
+window.__muGetSupabaseClient=window.__muGetSupabaseClient||(()=>Promise.resolve(window.__muSupabaseClient));
 const $=id=>document.getElementById(id);
 const status=$('cloud-settings-status');
 const fields={photo_duplicates_enabled:'scan-photos',contact_duplicates_enabled:'scan-contacts',file_duplicates_enabled:'scan-files',orphaned_storage_enabled:'scan-orphans',auto_scan_photos:'auto-photos',auto_scan_contacts:'auto-contacts',auto_scan_files:'auto-files'};
@@ -969,8 +970,7 @@ try{await loadSettings();await loadQueue();}catch(e){status.textContent=e.messag
 </script>
 \n
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const supabase=await window.__muGetSupabaseClient();
 const centralSessionBridge=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-session-bridge-v1'):null;
 const centralSignoutChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-signout-v1'):null;
 centralSignoutChannel?.addEventListener('message',async event=>{
@@ -1228,8 +1228,7 @@ document.addEventListener('click',event=>{
 
 
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const fifouClient=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const fifouClient=await window.__muGetSupabaseClient();
 const byId=id=>document.getElementById(id);
 const dateKey=d=>{const x=new Date(d);return Number.isNaN(x.getTime())?'':x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const dateLabel=value=>{const d=new Date(value+'T12:00:00');return Number.isNaN(d.getTime())?value:d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})};
@@ -1620,8 +1619,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
 
 <script src="shared/folder-mosaic.js?v=4"></script>
 <script type="module" id="mu-app-folder-mosaic-init">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const client=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const client=await window.__muGetSupabaseClient();
 let appFolderMosaicApi=null;
 async function mountAppFolders(){
   const {data,error}=await client.auth.getSession();
