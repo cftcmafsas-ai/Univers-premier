@@ -52,6 +52,7 @@ input,select,textarea,button{background:transparent!important;backdrop-filter:no
 @media(max-width:600px){.dashboard-grid,.cards,.card-grid,.sections,.section-grid,.settings-grid,.users-grid,.employees-grid,.storage-grid,.permissions-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 </style>
+<link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-1">
 </head>
 <body><main>
 <header class="top"><div class="brand"><img src="assets/logos/rodolphe-r-bleu.jpeg" alt="Logo Rodolphe Torres Tirado"><div><small>Mon Univers · Administration centrale</small><h1>Stockage de l'écosystème</h1></div></div><a class="back" href="index.html">← Retour à Mon Univers</a></header>
@@ -92,4 +93,5 @@ async function load(){
 $('refresh').addEventListener('click',()=>load().catch(e=>status(e.message||'Actualisation impossible.',true)));
 client.auth.onAuthStateChange((_event,next)=>{session=next;if(next)load().catch(e=>status(e.message,true));else status('Session Mon Univers fermée.',true);});
 load().catch(e=>status(e.message||'Chargement impossible.',true));
-</script><script type="module" src="assets/i18n.js"></script></body></html>
+</script><script type="module" src="assets/i18n.js"></script><script src="/shared/universal-actions.js?v=20261213-1" defer></script>
+</body></html>
