@@ -475,7 +475,7 @@ html{background:#070d20!important}body{
 }
 </style>
 
-<style id="pilotage-diagonal-uniformity-v8">/* Même grille,mêmes espacements et mêmes trois profondeurs que Vue générale / Page conservée. */
+<style id="pilotage-diagonal-uniformity-v8">/* Trois catégories distinctes, dans l’ordre défini pour Mes applications. */
 #pilotage-panel #pilotage-apps-view .pilotage-app-groups{
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
  gap:18px!important;padding:22px 24px 32px!important;width:min(860px,100%)!important;
@@ -755,7 +755,7 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
   </section>
   <div class="customize-note" id="customize-note">Mode personnalisation activé : fais glisser les panneaux pour les réorganiser. Utilise × pour masquer un panneau. Tes préférences seront conservées sur cet appareil.</div>
   <section class="dash-grid" id="dash-grid" aria-label="Widgets du tableau de bord personnalisable">
-   <article class="dash-widget wide" draggable="true" data-widget="apps"><div class="widget-head"><span>Mes applications</span><div class="widget-symbol">▦</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">6 applications principales</div><div class="widget-desc">Mon Nuage Photo et Messagerie · Ma Gestion Web · NAVE Navigation · NAVE Messagerie · Espace Créatif · Ma Musique. Les applications complémentaires autorisées s’ajoutent automatiquement.</div><div class="widget-line"><i></i></div></article>
+   <article class="dash-widget wide" draggable="true" data-widget="apps"><div class="widget-head"><span>Mes applications</span><div class="widget-symbol">▦</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">5 applications principales</div><div class="widget-desc">Mon Nuage · Mon Univers TV · Ma Musique · Ma Gestion Web · Espace Créatif. GoPro et Guérisseur de l’Âme restent dans les applications complémentaires ; les nouvelles applications intégrées s’ajoutent dans leur catégorie.</div><div class="widget-line"><i></i></div></article>
    <article class="dash-widget" draggable="true" data-widget="identity"><div class="widget-head"><span>Profil administrateur</span><div class="widget-symbol">◉</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">Administrateur principal</div><div class="widget-desc">Votre profil et les informations du compte central.</div></article>
    <article class="dash-widget" draggable="true" data-widget="company"><div class="widget-head"><span>Mon Entreprise</span><div class="widget-symbol">⌂</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-number">Entreprise, équipes et collaborateurs</div><div class="widget-desc">Retrouvez l’identité de l’entreprise, les dossiers des collaborateurs, les équipes, les demandes, les congés et le suivi salarial.</div><a class="widget-link" href="https://mon-entreprise.pages.dev/" data-main-menu="company"><b>⌂</b>Ouvrir Mon Entreprise</a></article>
    <article class="dash-widget full" draggable="true" data-widget="shortcuts"><div class="widget-head"><span>Mes raccourcis</span><div class="widget-symbol">⌁</div><button class="widget-hide" aria-label="Masquer ce panneau" title="Masquer">×</button></div><div class="widget-links"><a class="widget-link" href="#applications-menu" data-main-menu="apps"><b>▦</b>Mes applications</a><a class="widget-link" href="https://mon-entreprise.pages.dev/" data-main-menu="company"><b>⌂</b>Mon Entreprise</a><a class="widget-link" href="settings.html"><b>⚙</b>Paramètres</a><a class="widget-link" href="assistant.html?v=20261212-6"><b>✦</b>Intelligence artificielle</a></div></article>
@@ -1017,7 +1017,7 @@ logoutButton?.addEventListener('click',async()=>{
 });
 const status=$('auth-status');
 function message(text){status.textContent=text;status.setAttribute('role','status');}
-// NAVE Navigation et NAVE Messagerie restent sur le même onglet et le même domaine : la session sessionStorage est conservée. Les liens directs font la navigation.
+// NAVE Navigation reste dans le même onglet et utilise la session centrale Mon Univers.
 $('login-form')?.addEventListener('submit',async e=>{e.preventDefault();const form=$('login-form'),button=form?.querySelector('button[type=submit]');if(!button){message('Le bouton de connexion est momentanément indisponible. Rechargez la page.');return;}button.disabled=true;message('Connexion en cours…');try{const {data,error}=await supabase.auth.signInWithPassword({email:$('login-email').value.trim(),password:$('login-password').value});if(error)throw error;message('Connexion réussie. Bienvenue dans Mon Univers.');closeAuth();location.reload();}catch(err){message('Connexion impossible : '+(err.message||'vérifiez vos identifiants.'));}finally{if(button.isConnected)button.disabled=false;}});
 $('signup-form')?.addEventListener('submit',async e=>{e.preventDefault();const form=$('signup-form'),button=form?.querySelector('button[type=submit]'),feedback=$('signup-feedback');if(!button||!feedback){message('Le formulaire de création est momentanément indisponible. Rechargez la page.');return;}button.disabled=true;feedback.hidden=false;feedback.textContent='Création du compte en cours…';try{const {data,error}=await supabase.auth.signUp({email:$('signup-email').value.trim(),password:$('signup-password').value,options:{emailRedirectTo:location.origin+location.pathname,data:{full_name:$('signup-name').value.trim(),company:$('signup-company').value.trim(),company_name:$('signup-company').value.trim()}}});if(error)throw error;if(data.session){feedback.textContent='Votre compte Mon Univers et vos six applications principales sont rattachées à votre compte. Bienvenue chez vous.';closeAuth();location.reload();}else{feedback.textContent='Votre demande est enregistrée. Après confirmation de votre adresse, connectez-vous à Mon Univers : vos six applications principales seront automatiquement rattachées à votre compte.';}}catch(err){feedback.textContent='Création impossible : '+(err.message||'veuillez réessayer.');}finally{if(button.isConnected)button.disabled=false;}});
 $('reset-password').addEventListener('click',async()=>{const email=$('login-email').value.trim();if(!email){message('Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.');return;}message('Envoi du lien de réinitialisation…');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});message(error?'Envoi impossible : '+error.message:'Si cette adresse correspond à un compte, un lien de réinitialisation vient de lui être envoyé.');});
@@ -1098,22 +1098,12 @@ loadCentralTheme(session);
 supabase.auth.onAuthStateChange((_event,currentSession)=>{updateAccountState(currentSession);loadCentralTheme(currentSession);completeNaveSsoReturn(currentSession);});
 if(new URLSearchParams(location.search).get('connexion')==='1'){location.replace('/connexion.html?retour='+encodeURIComponent(location.pathname));}
 document.addEventListener('click',event=>{
- const link=event.target instanceof Element?event.target.closest('#shortcut-bubbles a.shortcut-bubble[href]'):null;
+ const link=event.target instanceof Element?event.target.closest('#shortcut-bubbles a.shortcut-bubble[data-mu-app],#shortcut-bubbles a.shortcut-bubble[data-mu-page],#shortcut-bubbles a.shortcut-bubble[data-mu-action]'):null;
  if(!link)return;
- const target=new URL(link.href,location.href);
- const openKey=target.searchParams.get('open');
- if(target.pathname.endsWith('/applications.html')){
-  event.preventDefault();
-  if(openKey)window.__muPilotageOpenShortcutApp?.(openKey);
-  else window.__muPilotageShowApplications?.();
-  return;
- }
- if(target.pathname.endsWith('/navigateur.html')){
-  event.preventDefault();window.__muPilotageOpenShortcutPage?.('browser');return;
- }
- if(target.pathname.endsWith('/agenda.html')){
-  event.preventDefault();window.__muPilotageOpenShortcutPage?.('agenda');return;
- }
+ event.preventDefault();
+ if(link.dataset.muApp)window.__muPilotageOpenShortcutApp?.(link.dataset.muApp);
+ else if(link.dataset.muPage)window.__muPilotageOpenShortcutPage?.(link.dataset.muPage);
+ else if(link.dataset.muAction==='apps')window.__muPilotageShowApplications?.();
 });
 </script>
 
@@ -1122,15 +1112,15 @@ document.addEventListener('click',event=>{
  const storageKey='mon-univers-shortcut-bubbles-v1';
  const definitions=[
   {id:'mon-univers',label:'Mon Univers',icon:'✦',href:'#cockpit',entry:true},
-  {id:'nave',label:'NAVE Navigation',icon:'◉',href:'navigateur.html?v=nave-electric-violet-20261130e'},
-  {id:'cloud',label:'Mon Nuage Photo et Messagerie',icon:'☁',href:'applications.html?open=mon-nuage'},
-  {id:'apps',label:'Mes applications',icon:'▦',href:'applications.html'},
-  {id:'agenda',label:'Agenda',icon:'☾',href:'agenda.html'},
+  {id:'nave',label:'Nave Navigation',icon:'◉',href:'#',page:'browser'},
+  {id:'cloud',label:'Mon Nuage',icon:'☁',href:'#',app:'mon-nuage'},
+  {id:'apps',label:'Mes applications',icon:'▦',href:'#',action:'apps'},
+  {id:'agenda',label:'Mon Agenda',icon:'☾',href:'#',page:'agenda'},
   {id:'tools',label:'Mes outils',icon:'✧',href:'outils.html'},
   {id:'account',label:'Mon compte',icon:'◉',href:'comptes.html'},
-  {id:'management',label:'Ma Gestion Web',icon:'⌘',href:'applications.html?open=ma-gestion-web'},
-  {id:'music',label:'Ma Musique',icon:'♫',href:'applications.html?open=ma-musique'},
-  {id:'creative',label:'Espace Créatif',icon:'✧',href:'applications.html?open=espace-creatif'}
+  {id:'management',label:'Ma Gestion Web',icon:'⌘',href:'#',app:'ma-gestion-web'},
+  {id:'music',label:'Ma Musique',icon:'♫',href:'#',app:'ma-musique'},
+  {id:'creative',label:'Espace Créatif',icon:'✧',href:'#',app:'espace-creatif'}
  ];
  const tray=document.getElementById('shortcut-bubbles'),editor=document.getElementById('bubble-editor');
  const toggle=document.getElementById('bubble-editor-toggle'),status=document.getElementById('bubble-editor-status');
@@ -1144,9 +1134,11 @@ document.addEventListener('click',event=>{
  const render=()=>{
   tray.replaceChildren();
   definitions.filter(item=>selected.includes(item.id)).forEach(item=>{
-   const link=document.createElement('a');link.className='shortcut-bubble'+(item.launch?' launch-link':'');link.href=item.href;link.setAttribute('aria-label',item.label);link.title=item.label;
+   const link=document.createElement('a');link.className='shortcut-bubble';link.href=item.href;link.setAttribute('aria-label',item.label);link.title=item.label;
+   if(item.app)link.dataset.muApp=item.app;
+   if(item.page)link.dataset.muPage=item.page;
+   if(item.action)link.dataset.muAction=item.action;
    if(item.entry){link.dataset.entry='true';link.dataset.monUniversEntry='true';}
-   if(item.launch){link.target='_blank';link.rel='noopener noreferrer';}
    const icon=document.createElement('span');icon.className='bubble-icon';icon.textContent=item.icon;
    const label=document.createElement('span');label.textContent=item.label;
    link.append(icon,label);tray.append(link);
