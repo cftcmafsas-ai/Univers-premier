@@ -144,91 +144,16 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
 }
 
 
-/* Surfaces transparentes des commandes du dock, sans halos colorés ajoutés. */
-#mu-workspace-dock button{
-  background:rgba(8,15,38,.045)!important;
-  border-color:rgba(225,190,255,.12)!important;
-}
-#mu-workspace-dock .mu-workspace-dock-icon{
-  background:rgba(12,18,42,.07)!important;
-  border-color:rgba(224,190,255,.25)!important;
-  box-shadow:none!important;
-}
 
-
-/* Eclairage animé du visuel d'origine : intensifie les lignes géométriques sans voile coloré. */
-#mu-workspace-dock>*{position:relative!important;z-index:1!important}
-@keyframes mu-dock-geometric-glow{
-  0%{opacity:.30;filter:brightness(1.38) saturate(1.32) contrast(1.08)}
-  50%{opacity:.58;filter:brightness(1.85) saturate(1.62) contrast(1.14)}
-  100%{opacity:.42;filter:brightness(1.58) saturate(1.48) contrast(1.1)}
-}
-@media(prefers-reduced-motion:reduce){
-  #mu-workspace-dock::before{animation:none!important;opacity:.46!important}
-}
-
-
-/* Halo bleu électrique renforcé pour le nom des applications et leur logo. */
-#pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile{
-  position:relative!important;
-  border:2px solid rgba(75,205,255,.98)!important;
-  box-shadow:
-    0 0 4px rgba(110,235,255,.98),
-    0 0 10px rgba(45,205,255,.95),
-    0 0 22px rgba(25,165,255,.82),
-    0 0 38px rgba(20,125,255,.58),
-    inset 0 0 8px rgba(95,225,255,.34),
-    inset 0 0 18px rgba(35,165,255,.22)!important;
-  animation:mu-app-tile-blue-halo 2.2s ease-in-out infinite alternate!important;
-}
-#pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile .mu-folder-medallion{
-  border:2px solid rgba(105,230,255,1)!important;
-  box-shadow:
-    0 0 4px rgba(135,245,255,1),
-    0 0 10px rgba(55,210,255,1),
-    0 0 20px rgba(35,165,255,.94),
-    0 0 32px rgba(20,125,255,.72),
-    inset 0 0 8px rgba(100,225,255,.36)!important;
-  animation:mu-app-logo-blue-halo 2.0s ease-in-out infinite alternate!important;
-}
-@keyframes mu-app-tile-blue-halo{
-  from{
-    filter:drop-shadow(0 0 5px rgba(35,175,255,.62));
-  }
-  to{
-    filter:drop-shadow(0 0 15px rgba(45,205,255,1)) drop-shadow(0 0 25px rgba(20,135,255,.78));
-  }
-}
-@keyframes mu-app-logo-blue-halo{
-  from{
-    filter:drop-shadow(0 0 4px rgba(35,175,255,.68));
-  }
-  to{
-    filter:drop-shadow(0 0 13px rgba(65,220,255,1)) drop-shadow(0 0 22px rgba(20,135,255,.9));
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile,
-  #pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile .mu-folder-medallion{animation:none!important}
-}
-
-
-
-/* Dock Mon Univers : déplacement ciblé du dock à droite, sans modifier ses autres propriétés. */
-
-/* Dock Mon Univers — bloc unique de positionnement, fond et liseré à droite. */
+/* Dock Mon Univers — style consolidé des tuiles et rail indépendant. */
 #mu-workspace-dock{
-  position:fixed!important;
-  left:auto!important;right:0!important;top:14px!important;bottom:14px!important;
+  position:fixed!important;left:auto!important;right:0!important;top:14px!important;bottom:14px!important;
   z-index:12050!important;isolation:isolate!important;
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  justify-content:center!important;gap:8px!important;
-  width:238px!important;max-width:calc(100vw - 12px)!important;
-  height:auto!important;max-height:none!important;box-sizing:border-box!important;
-  padding:12px 10px!important;overflow-y:auto!important;overflow-x:hidden!important;
-  border:1px solid transparent!important;border-radius:22px!important;
-  background-color:transparent!important;
-  background-image:url("Dock%20Mon%20Univers.jpeg")!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+  gap:8px!important;width:238px!important;max-width:calc(100vw - 12px)!important;
+  height:auto!important;max-height:none!important;box-sizing:border-box!important;padding:12px 10px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;border:1px solid transparent!important;border-radius:22px!important;
+  background-color:transparent!important;background-image:url("Dock%20Mon%20Univers.jpeg")!important;
   background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
   box-shadow:0 12px 40px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.2)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
@@ -237,80 +162,68 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
   scrollbar-width:thin;scrollbar-color:rgba(153,226,255,.28) transparent;
 }
 #mu-workspace-dock:hover,#mu-workspace-dock:focus-within{
-  left:auto!important;right:0!important;
-  transform:translateX(0)!important;opacity:1!important;
-  background-color:transparent!important;
-  background-image:url("Dock%20Mon%20Univers.jpeg")!important;
+  right:0!important;transform:translateX(0)!important;opacity:1!important;
 }
 #mu-workspace-dock::before{
   content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
   border-radius:inherit!important;pointer-events:none!important;
-  background-image:url("Dock%20Mon%20Univers.jpeg")!important;
-  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
-  mix-blend-mode:screen!important;opacity:.46!important;
-  filter:brightness(1.72) saturate(1.55) contrast(1.12)!important;
+  background:url("Dock%20Mon%20Univers.jpeg") center/cover no-repeat!important;
+  mix-blend-mode:screen!important;opacity:.30!important;
+  filter:brightness(1.55) saturate(1.4) contrast(1.08)!important;
   animation:mu-dock-geometric-glow 4.8s ease-in-out infinite alternate!important;
 }
 #mu-workspace-dock>*{position:relative!important;z-index:1!important}
-#mu-workspace-dock::after{
-  content:""!important;position:absolute!important;top:0!important;bottom:0!important;right:88%!important;
-  width:1px!important;z-index:5!important;pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(75,205,255,.12),rgba(75,205,255,1) 18%,rgba(119,229,255,1) 50%,rgba(75,205,255,1) 82%,rgba(75,205,255,.12))!important;
-  box-shadow:0 0 3px rgba(75,205,255,.95),0 0 7px rgba(75,205,255,.58)!important;
+
+/* Les deux types de lien réels du dock : fond totalement transparent, contour bleu et faible lumière intérieure. */
+#mu-workspace-dock .mu-workspace-dock-home,
+#mu-workspace-dock .mu-workspace-dock-item{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:1px solid rgba(75,205,255,.92)!important;border-radius:14px!important;
+  box-shadow:inset 0 0 8px rgba(55,190,255,.16),0 0 6px rgba(45,185,255,.26)!important;
+  color:#f0fbff!important;
+  transition:border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
 }
-#mu-workspace-dock:hover::after,#mu-workspace-dock:focus-within::after{right:0!important}
+#mu-workspace-dock .mu-workspace-dock-home:hover,
+#mu-workspace-dock .mu-workspace-dock-home:focus-visible,
+#mu-workspace-dock .mu-workspace-dock-home.is-current,
+#mu-workspace-dock .mu-workspace-dock-item:hover,
+#mu-workspace-dock .mu-workspace-dock-item:focus-visible,
+#mu-workspace-dock .mu-workspace-dock-item.is-current{
+  background:transparent!important;background-color:transparent!important;
+  border-color:rgba(135,238,255,1)!important;
+  box-shadow:inset 0 0 11px rgba(55,195,255,.26),inset 0 0 20px rgba(35,155,255,.12),0 0 10px rgba(45,195,255,.5)!important;
+}
+#mu-workspace-dock .mu-workspace-dock-icon{
+  background:transparent!important;background-color:transparent!important;
+  border:1px solid rgba(75,205,255,.82)!important;
+  box-shadow:inset 0 0 8px rgba(55,190,255,.16),0 0 5px rgba(45,185,255,.24)!important;
+}
+#mu-workspace-dock .mu-workspace-dock-home:hover .mu-workspace-dock-icon,
+#mu-workspace-dock .mu-workspace-dock-item:hover .mu-workspace-dock-icon,
+#mu-workspace-dock .mu-workspace-dock-home.is-current .mu-workspace-dock-icon,
+#mu-workspace-dock .mu-workspace-dock-item.is-current .mu-workspace-dock-icon{
+  background:transparent!important;border-color:rgba(145,240,255,1)!important;
+  box-shadow:inset 0 0 11px rgba(55,195,255,.28),0 0 9px rgba(45,195,255,.45)!important;
+}
+#mu-dock-edge-glow{
+  display:none;position:fixed!important;top:14px!important;right:0!important;bottom:14px!important;
+  width:2px!important;z-index:2147483647!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(75,205,255,.12),rgba(75,205,255,1) 18%,rgba(119,229,255,1) 50%,rgba(75,205,255,1) 82%,rgba(75,205,255,.12))!important;
+  box-shadow:0 0 4px rgba(75,205,255,.98),0 0 10px rgba(75,205,255,.72),0 0 18px rgba(35,165,255,.38)!important;
+}
+body.mu-authenticated #mu-dock-edge-glow{display:block!important}
+@keyframes mu-dock-geometric-glow{
+  0%{opacity:.22;filter:brightness(1.4) saturate(1.3)}
+  50%{opacity:.42;filter:brightness(1.72) saturate(1.52)}
+  100%{opacity:.30;filter:brightness(1.55) saturate(1.42)}
+}
 @media(max-width:700px){
-  #mu-workspace-dock{
-    left:auto!important;right:0!important;width:min(224px,calc(100vw - 12px))!important;
-    padding:9px 7px!important;
-  }
+  #mu-workspace-dock{right:0!important;width:min(224px,calc(100vw - 12px))!important;padding:9px 7px!important}
+  #mu-dock-edge-glow{top:max(8px,env(safe-area-inset-top))!important;bottom:8px!important}
 }
 @media(prefers-reduced-motion:reduce){
   #mu-workspace-dock{transition:none!important}
-  #mu-workspace-dock::before{animation:none!important;opacity:.46!important}
-}
-
-
-/* Dock Mon Univers — commandes transparentes et contour bleu électrique. */
-#mu-workspace-dock button,
-#mu-workspace-dock a,
-#mu-workspace-dock [role="button"]{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:1px solid rgba(75,205,255,.86)!important;
-  box-shadow:
-    inset 0 0 8px rgba(55,190,255,.13),
-    0 0 5px rgba(45,185,255,.22)!important;
-  transition:border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
-}
-#mu-workspace-dock button:hover,
-#mu-workspace-dock button:focus-visible,
-#mu-workspace-dock button.is-current,
-#mu-workspace-dock a:hover,
-#mu-workspace-dock a:focus-visible,
-#mu-workspace-dock a.is-current,
-#mu-workspace-dock [role="button"]:hover,
-#mu-workspace-dock [role="button"]:focus-visible,
-#mu-workspace-dock [role="button"].is-current{
-  background:transparent!important;
-  background-color:transparent!important;
-  border-color:rgba(115,230,255,1)!important;
-  box-shadow:
-    inset 0 0 12px rgba(55,195,255,.24),
-    inset 0 0 22px rgba(35,155,255,.12),
-    0 0 9px rgba(45,195,255,.46)!important;
-}
-#mu-workspace-dock .mu-workspace-dock-icon{
-  background:transparent!important;
-  background-color:transparent!important;
-  border:1px solid rgba(75,205,255,.78)!important;
-  box-shadow:inset 0 0 8px rgba(55,190,255,.15),0 0 5px rgba(45,185,255,.2)!important;
-}
-#mu-workspace-dock button:hover .mu-workspace-dock-icon,
-#mu-workspace-dock button:focus-visible .mu-workspace-dock-icon,
-#mu-workspace-dock button.is-current .mu-workspace-dock-icon{
-  background:transparent!important;
-  border-color:rgba(135,235,255,1)!important;
-  box-shadow:inset 0 0 12px rgba(55,195,255,.28),0 0 8px rgba(45,195,255,.42)!important;
+  #mu-workspace-dock::before{animation:none!important;opacity:.30!important}
+  #mu-workspace-dock .mu-workspace-dock-home,
+  #mu-workspace-dock .mu-workspace-dock-item{transition:none!important}
 }
