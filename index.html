@@ -903,10 +903,18 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
 
 
 
+<script id="mu-supabase-singleton">
+window.__muGetSupabaseClient=window.__muGetSupabaseClient||(()=>{
+ if(!window.__muSupabaseClientPromise){
+  window.__muSupabaseClientPromise=import('https://esm.sh/@supabase/supabase-js@2').then(({createClient})=>{
+   return window.__muSupabaseClient||(window.__muSupabaseClient=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
+  });
+ }
+ return window.__muSupabaseClientPromise;
+});
+</script>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const central = window.__muSupabaseClient || (window.__muSupabaseClient=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}));
-window.__muGetSupabaseClient=window.__muGetSupabaseClient||(()=>Promise.resolve(window.__muSupabaseClient));
+const central=await window.__muGetSupabaseClient();
 const $=id=>document.getElementById(id);
 const status=$('cloud-settings-status');
 const fields={photo_duplicates_enabled:'scan-photos',contact_duplicates_enabled:'scan-contacts',file_duplicates_enabled:'scan-files',orphaned_storage_enabled:'scan-orphans',auto_scan_photos:'auto-photos',auto_scan_contacts:'auto-contacts',auto_scan_files:'auto-files'};
