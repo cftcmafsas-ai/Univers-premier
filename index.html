@@ -1619,6 +1619,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  dock.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){const card=event.target.closest('[data-app-window],[data-page-card]');if(card){event.preventDefault();openWindow(card);}}});
  cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openWindow(card);});card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openWindow(card);}});card.dataset.closed='false';});
  const workspaceBack=document.createElement('button');workspaceBack.type='button';workspaceBack.id='mu-workspace-back';workspaceBack.className='mu-workspace-back';workspaceBack.textContent='← Retour';workspaceBack.setAttribute('aria-label','Retour à Mon Univers');workspaceBack.hidden=true;document.body.append(workspaceBack);workspaceBack.addEventListener('click',returnToPilotage);
+ mosaic.querySelectorAll('.pilotage-tile[data-folder-id]').forEach(tile=>{const id=tile.getAttribute('data-folder-id');tile.dataset.folderId=id;});
  buildAppTiles();scene.hidden=true;if(commandBar)commandBar.hidden=true;main.classList.add('is-overview');
  panel.classList.remove('is-open');headerToggle.setAttribute('aria-expanded','false');showBaseView();preserved.hidden=true;updateCount();
 })();
