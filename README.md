@@ -18,7 +18,10 @@ Les applications conservent chacune leur nom, leur interface, leur rôle et leur
 | Univers gestion | `ma-gestion-web` |
 | Univers musical | `ma-musique` |
 | Univers espace créatif | `espace-creatif` |
+| Univers entreprise | `mon-entreprise` |
+| Univers contact intelligent | `contact-intelligent` |
 | Univers calendrier | `mon-univers-agenda` |
+| Univers films et séries | Accès externe actuel ; slug central à confirmer |
 | NAVE Messagerie | `nave-messagerie` |
 | NAVE Navigation | `nave-navigateur` |
 
