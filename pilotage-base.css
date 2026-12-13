@@ -271,3 +271,31 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
   #pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile .mu-folder-medallion{animation:none!important}
 }
 
+
+
+/* Dock Mon Univers : déplacement ciblé du dock à droite, sans modifier ses autres propriétés. */
+#mu-workspace-dock{
+  left:auto!important;
+  right:8px!important;
+  transform:translateX(88%)!important;
+}
+#mu-workspace-dock:hover,
+#mu-workspace-dock:focus-within{
+  left:auto!important;
+  right:8px!important;
+  transform:translateX(0)!important;
+}
+@media(max-width:700px){
+  #mu-workspace-dock{
+    left:auto!important;
+    right:4px!important;
+    transform:translateX(88%)!important;
+    width:min(224px,calc(100vw - 12px))!important;
+  }
+  #mu-workspace-dock:hover,
+  #mu-workspace-dock:focus-within{
+    left:auto!important;
+    right:4px!important;
+    transform:translateX(0)!important;
+  }
+}
