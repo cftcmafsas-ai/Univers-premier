@@ -8,6 +8,8 @@ on:
       - "shared/folder-mosaic.css"
       - "index.html"
       - "pilotage-base.css"
+      - "assets/i18n.js"
+      - "ai-panel.js"
       - ".github/workflows/validate-folder-mosaic.yml"
   push:
     branches: [main, "fifou/**"]
@@ -16,6 +18,8 @@ on:
       - "shared/folder-mosaic.css"
       - "index.html"
       - "pilotage-base.css"
+      - "assets/i18n.js"
+      - "ai-panel.js"
       - ".github/workflows/validate-folder-mosaic.yml"
 
 jobs:
@@ -26,10 +30,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate shared JavaScript
+      - name: Validate shared and page JavaScript
         run: |
           node --check shared/folder-mosaic.js
+          node --check ai-panel.js
+          node --input-type=module --check < assets/i18n.js
           grep -q "shared/folder-mosaic.js" index.html
           grep -q "shared/folder-mosaic.css" index.html
           grep -q "mu-app-folder-mosaic-init" index.html
           grep -q "tile.dataset.folderId=id" index.html
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const html = fs.readFileSync('index.html', 'utf8');
+          const clients = [...html.matchAll(/\\bcreateClient\\s*\\(/g)];
+          if (clients.length !== 1) throw new Error(`Expected one Supabase client in index.html, found ${clients.length}`);
+          for (const token of ['const supabase=await window.__muGetSupabaseClient();','const fifouClient=await window.__muGetSupabaseClient();','const client=await window.__muGetSupabaseClient();']) {
+            if (!html.includes(token)) throw new Error(`Missing shared client consumer: ${token}`);
+          }
+          let index = 0;
+          for (const match of html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)) {
+            const attrs = match[1], code = match[2].trim();
+            if (/\\bsrc\\s*=/.test(attrs) || !code) continue;
+            const module = /\\btype\\s*=\\s*["']module["']/i.test(attrs);
+            fs.writeFileSync(`/tmp/mu-inline-${index++}${module ? '.mjs' : '.js'}`, code);
+          }
+          NODE
+          for file in /tmp/mu-inline-*; do
+            [ -f "$file" ] && node --check "$file"
+          done
