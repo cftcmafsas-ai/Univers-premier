@@ -96,6 +96,7 @@ body.mu-page-window-open #cockpit{
  position:fixed!important;inset:0!important;z-index:11000!important;width:100vw!important;height:100dvh!important;
  max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;
 }
+body.mu-page-window-open #cockpit,
 body.mu-page-window-open #cockpit>.control-main,
 body.mu-page-window-open #cockpit>.control-main.has-full-page{
  position:fixed!important;inset:0!important;z-index:11001!important;
