@@ -1337,14 +1337,15 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
    event.source?.postMessage({type:'MU_CENTRAL_APP_SESSION_ERROR',nonce:request.nonce,error:error?.message||'Connexion centrale impossible.'},origin);
   }
  });
- async function resolveManagedTarget(slug){
+ async function resolveManagedTarget(slug,forceToken=false){
   const postMessageSso=["mon-nuage","go-pro","espace-creatif","ma-musique","mon-entreprise","contact-intelligent","mon-univers-agenda"].includes(slug);
-  const accessToken=await getCentralAccessToken(),response=await fetch('https://lsvfgknxxbhpsgptfxwt.supabase.co/functions/v1/create-app-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM','Authorization':'Bearer '+accessToken},body:JSON.stringify({app:slug,issue_token:!postMessageSso}),cache:'no-store'});
+  const issueToken=forceToken||!postMessageSso;
+  const accessToken=await getCentralAccessToken(),response=await fetch('https://lsvfgknxxbhpsgptfxwt.supabase.co/functions/v1/create-app-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM','Authorization':'Bearer '+accessToken},body:JSON.stringify({app:slug,issue_token:issueToken}),cache:'no-store'});
   const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'La connexion sécurisée à cet espace a échoué.');
   if(!result.target)throw new Error('La destination sécurisée fournie par Univers est incomplète.');
   const target=new URL(result.target);
   if(slug==="ma-gestion-web"){target.pathname="/gestion.html";target.search="";target.hash="";}
-  if(postMessageSso)return target.toString();
+  if(!issueToken)return target.toString();
   if(!result.token_hash||result.type!=='magiclink')throw new Error('Le transfert sécurisé fourni par Univers est incomplet.');
   const handoff=new URLSearchParams({token_hash:result.token_hash,type:result.type});target.hash=handoff.toString();return target.toString();
  }
@@ -1459,7 +1460,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  function makeApplicationCard(config){const key='application:'+config.key;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(card)return card;card=document.createElement('article');card.className='spatial-window';card.dataset.pageCard=key;card.dataset.pageTitle=config.title;card.dataset.returnView='apps';if(config.slug)card.dataset.pageAppSlug=config.slug;if(config.url)card.dataset.pageUrl=config.url;card.tabIndex=0;card.innerHTML='<div class="window-top"><span>UNIVERS</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon"></div><strong></strong><small>Application intégrée à Univers</small>';card.querySelector('.window-icon').textContent=config.icon;card.querySelector('strong').textContent=config.title;return card;}
  async function launchExternalApplication(config){
    try{
-    const destination=config.slug?await resolveManagedTarget(config.slug):new URL(config.url,location.href).toString();
+    const destination=config.slug?await resolveManagedTarget(config.slug,true):new URL(config.url,location.href).toString();
     const target=new URL(destination);
     if(target.protocol!=='https:'||target.username||target.password)throw new Error('Adresse sécurisée de l’application invalide.');
     location.assign(target.toString());
