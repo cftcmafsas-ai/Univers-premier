@@ -253,11 +253,12 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
 }
 #mu-workspace-dock>*{position:relative!important;z-index:1!important}
 #mu-workspace-dock::after{
-  content:""!important;position:fixed!important;top:14px!important;bottom:14px!important;right:0!important;
-  width:1px!important;z-index:12051!important;pointer-events:none!important;
+  content:""!important;position:absolute!important;top:0!important;bottom:0!important;right:88%!important;
+  width:1px!important;z-index:5!important;pointer-events:none!important;
   background:linear-gradient(180deg,rgba(75,205,255,.12),rgba(75,205,255,1) 18%,rgba(119,229,255,1) 50%,rgba(75,205,255,1) 82%,rgba(75,205,255,.12))!important;
   box-shadow:0 0 3px rgba(75,205,255,.95),0 0 7px rgba(75,205,255,.58)!important;
 }
+#mu-workspace-dock:hover::after,#mu-workspace-dock:focus-within::after{right:0!important}
 @media(max-width:700px){
   #mu-workspace-dock{
     left:auto!important;right:0!important;width:min(224px,calc(100vw - 12px))!important;
