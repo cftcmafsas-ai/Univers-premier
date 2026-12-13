@@ -24,7 +24,7 @@ input:focus{border-color:#72e4ff;box-shadow:0 0 0 3px #55dfff22}
 .note{text-align:center;color:#91a9ca;font-size:12px;line-height:1.5;margin:18px 0 0}
 [hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-1">
+<link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-2">
 </head>
 <body>
 <main class="auth-shell">
@@ -116,6 +116,6 @@ document.getElementById('signup-form').addEventListener('submit',async e=>{e.pre
 document.getElementById('reset').addEventListener('click',async()=>{const email=document.getElementById('email').value.trim();if(!email){status.textContent='Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.';return;}status.textContent='Envoi du lien de réinitialisation…';const callback=managedApp?location.origin+'/connexion.html?app=ma-gestion-web':location.origin+returnTo;const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:callback});status.textContent=error?'Envoi impossible : '+error.message:'Si cette adresse correspond à un compte, un lien de réinitialisation vient de lui être envoyé.';});
 if(params.get('mode')==='creation')show('signup');
 </script>
-<script src="/shared/universal-actions.js?v=20261213-1" defer></script>
+<script src="/shared/universal-actions.js?v=20261213-2" defer></script>
 </body>
 </html>
