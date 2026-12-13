@@ -15,6 +15,7 @@ on:
       - "shared/folder-mosaic.js"
       - "shared/folder-mosaic.css"
       - "index.html"
+      - "pilotage-base.css"
       - ".github/workflows/validate-folder-mosaic.yml"
 
 jobs:
