@@ -193,7 +193,7 @@ body.mu-authenticated #mu-dock-edge-glow{display:block!important;visibility:visi
   100%{opacity:.30;filter:brightness(1.55) saturate(1.42)}
 }
 @media(max-width:700px){
-  #mu-workspace-dock{right:0!important;width:min(224px,calc(100vw - 12px))!important;padding:9px 7px!important}
+  #mu-workspace-dock{right:0!important;width:min(224px,calc(100vw - 12px))!important;padding:9px 7px!important;transform:translateX(calc(100% - 44px))!important;opacity:1!important}
   #mu-workspace-dock .mu-workspace-dock-home,#mu-workspace-dock .mu-workspace-dock-item{min-height:44px!important}
 }
 @media(prefers-reduced-motion:reduce){
