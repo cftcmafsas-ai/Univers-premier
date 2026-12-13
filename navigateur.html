@@ -322,11 +322,11 @@ body.light #page-input,body.light .page-tools .page-input{
   <button class="menuitem" type="button" data-menu="fichier" aria-pressed="false"><span class="bubble">▤</span><span>Fichier</span></button>
   <button class="menuitem" type="button" data-menu="outils" aria-pressed="false"><span class="bubble">✧</span><span>Outils</span></button>
   <button class="menuitem" type="button" data-menu="favoris" aria-pressed="false"><span class="bubble">☆</span><span>Favoris</span></button>
-  <span class="menuhint">Bulles translucides · interface NAVE</span>
+  <span class="menuhint">Bulles translucides · interface Univers Nave</span>
 </nav>
-<section class="hero"><div class="orb" aria-hidden="true"></div><h1><span>Univers Nave</span><span class="name-bubble" aria-hidden="true"></span></h1><p>Un véritable navigateur distant, piloté depuis Mon Univers. Ouvrez des sites, naviguez dans les pages et gérez plusieurs onglets sans quitter NAVE.</p></section>
+<section class="hero"><div class="orb" aria-hidden="true"></div><h1><span>Univers Nave</span><span class="name-bubble" aria-hidden="true"></span></h1><p>Un véritable navigateur distant, piloté depuis Mon Univers. Ouvrez des sites, naviguez dans les pages et gérez plusieurs onglets sans quitter Univers Nave.</p></section>
 
-<section class="browser" aria-label="Navigateur NAVE">
+<section class="browser" aria-label="Univers Nave">
   <div class="chrome">
     <div class="toolbar">
       <button class="navbtn" id="back" title="Page précédente" aria-label="Page précédente" disabled>‹</button>
@@ -344,13 +344,13 @@ body.light #page-input,body.light .page-tools .page-input{
     <button class="tool-btn" id="refresh-screen" type="button" disabled>Actualiser l’écran</button>
   </div>
   <div class="screen-wrap" id="screen-wrap" tabindex="0" aria-label="Écran du navigateur distant">
-    <div class="screen-empty" id="screen-empty"><strong>Connexion au navigateur NAVE</strong><span>La session sécurisée sera ouverte après vérification de votre connexion à Mon Univers.</span></div>
-    <img id="screen" class="hidden" alt="Affichage de la page web ouverte dans NAVE" draggable="false">
+    <div class="screen-empty" id="screen-empty"><strong>Connexion à Univers Nave</strong><span>La session sécurisée sera ouverte après vérification de votre connexion à Mon Univers.</span></div>
+    <img id="screen" class="hidden" alt="Affichage de la page web ouverte dans Univers Nave" draggable="false">
   </div>
   <div class="statusbar"><span id="status">En attente de connexion sécurisée…</span><span id="current-url">Aucune page ouverte</span></div>
 </section>
 
-<section class="section" id="quick-links"><div class="head"><h2>Accès rapides</h2><small>Ouvrir dans NAVE</small></div><div class="grid">
+<section class="section" id="quick-links"><div class="head"><h2>Accès rapides</h2><small>Ouvrir dans Univers Nave</small></div><div class="grid">
   <a class="tile" href="https://www.google.com/"><b>Google</b><span>Recherche Internet</span></a>
   <a class="tile" href="https://duckduckgo.com/"><b>DuckDuckGo</b><span>Recherche privée</span></a>
   <a class="tile" href="https://www.youtube.com/"><b>YouTube</b><span>Vidéos et musique</span></a>
@@ -360,7 +360,7 @@ body.light #page-input,body.light .page-tools .page-input{
 </div></section>
 <section class="section" id="favorites"><div class="head"><h2>Mes favoris</h2><button class="soft-btn" id="add-favorite" type="button">＋ Ajouter</button></div><div id="bookmarks" class="list"></div></section>
 <section class="section" id="history"><div class="head"><h2>Historique récent</h2><button class="soft-btn" id="clear-history" type="button">Effacer</button></div><div id="history-list" class="list"></div></section>
-<div class="notice">NAVE utilise un navigateur Chromium distant fourni par Cloudflare Browser Run. Cette première version pilote l’affichage par captures d’écran et commandes de navigation. Les téléchargements, la navigation privée avancée, les permissions fines et l’optimisation du flux en direct seront ajoutés progressivement.</div>
+<div class="notice">Univers Nave utilise un navigateur Chromium distant fourni par Cloudflare Browser Run. Cette première version pilote l’affichage par captures d’écran et commandes de navigation. Les téléchargements, la navigation privée avancée, les permissions fines et l’optimisation du flux en direct seront ajoutés progressivement.</div>
 </main>
 
 <script type="module">
@@ -418,7 +418,7 @@ function normalizeAddress(raw) {
 }
 async function accessToken() {
   const { data, error } = await supabase.auth.getSession();
-  if (error || !data.session?.access_token) throw new Error("Connectez-vous d’abord à Mon Univers pour utiliser NAVE.");
+  if (error || !data.session?.access_token) throw new Error("Connectez-vous d’abord à Mon Univers pour utiliser Univers Nave.");
   naveAccessToken = data.session.access_token;
   return naveAccessToken;
 }
@@ -488,7 +488,7 @@ function setBusy(value) {
 async function runApi(path, method = "GET", body) {
   if (busy) return;
   setBusy(true);
-  setStatus("NAVE travaille…");
+  setStatus("Univers Nave travaille…");
   try {
     const state = await api(path, method, body);
     if (state?.screenshot) renderState(state);
@@ -654,7 +654,7 @@ try {
   }
   const { data } = await supabase.auth.getSession();
   if (!data.session) {
-    setStatus("Connectez-vous à Mon Univers pour ouvrir NAVE.", "error");
+    setStatus("Connectez-vous à Mon Univers pour ouvrir Univers Nave.", "error");
     $("screen-empty").querySelector("strong").textContent = "Connexion Mon Univers nécessaire";
     $("screen-empty").querySelector("span").textContent = "Votre session Mon Univers est nécessaire pour démarrer le navigateur distant.";
   } else {
