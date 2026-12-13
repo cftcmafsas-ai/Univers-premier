@@ -75,7 +75,7 @@ async function openManagedApplication(session){
  const target=new URL(result.target);
  const allowedHosts=['ma-gestion-web.rodolphetorrestirado.com','www.ma-gestion-web.rodolphetorrestirado.com'];
  if(target.protocol!=='https:'||!allowedHosts.includes(target.hostname)||target.username||target.password)throw new Error('La destination de Ma Gestion Web n’est pas autorisée.');
- target.pathname='/login';
+ target.pathname='/login.html';
  target.search='';
  target.hash=new URLSearchParams({token_hash:result.token_hash,type:'magiclink'}).toString();
  status.textContent='Ouverture sécurisée de Ma Gestion Web…';
