@@ -1660,6 +1660,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  mosaic.querySelectorAll('.pilotage-tile[data-folder-id]').forEach(tile=>{const id=tile.getAttribute('data-folder-id');tile.dataset.folderId=id;});
  buildAppTiles();scene.hidden=true;if(commandBar)commandBar.hidden=true;main.classList.add('is-overview');
  panel.classList.remove('is-open');headerToggle.setAttribute('aria-expanded','false');showBaseView();preserved.hidden=true;updateCount();
+  if(new URLSearchParams(location.search).get('pilotage')==='1')openPanel();
 })();
 </script>
 <script id="pilotage-automatic-contrast">
