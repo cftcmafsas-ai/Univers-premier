@@ -1526,7 +1526,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   const down=document.createElement('button');down.type='button';down.textContent='↓ Descendre';
   const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser';
   const help=document.createElement('span');help.className='spatial-editor-help';help.textContent='Faites glisser les fenêtres pour les repositionner.';
-  spatialToolbar.append(title,label,visibleLabel,up,down,reset,help);scene.append(spatialToolbar);
+  spatialToolbar.append(title,label,visibleLabel,up,down,reset,help);scene.prepend(spatialToolbar);
   const selected=()=>cards.find(card=>card.dataset.appWindow===select.value)||cards[0];
   const sync=()=>{spatialSelected=selected();visible.checked=!!spatialSelected&&!spatialSelected.hidden;};
   select.addEventListener('change',sync);
@@ -1866,6 +1866,9 @@ body.mu-spatial-edit-open #public-mon-univers-entry{visibility:hidden!important;
  flex:1 1 100%!important;min-width:100%!important;color:#effaff!important;
  font-size:clamp(17px,2vw,22px)!important;font-weight:800!important;
 }
+#pilotage-scene.is-space-editing .scene-heading,
+#pilotage-scene.is-space-editing .scene-core,
+#pilotage-scene.is-space-editing .scene-core-label{display:none!important}
 #pilotage-scene.is-space-editing .spatial-window{z-index:2!important}
 #pilotage-scene.is-space-editing .spatial-window:hover{z-index:3!important}
 #pilotage-scene.is-space-editing #scene-return{
