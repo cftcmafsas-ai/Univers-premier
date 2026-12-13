@@ -771,10 +771,16 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
   // Les applications sur leur propre domaine reçoivent une session centrale
   // temporaire. NAVE reste sur le même domaine et conserve la session active.
   const appByHost={
+   'espace-creatif.rodolphetorrestirado.com':'espace-creatif',
    'www.espace-creatif.rodolphetorrestirado.com':'espace-creatif',
+   'ma-musique.rodolphetorrestirado.com':'ma-musique',
    'www.ma-musique.rodolphetorrestirado.com':'ma-musique',
+   'go-pro.rodolphetorrestirado.com':'go-pro',
    'www.go-pro.rodolphetorrestirado.com':'go-pro',
+   'guerisseur-dame.rodolphetorrestirado.com':'guerisseur-de-lame',
    'www.guerisseur-dame.rodolphetorrestirado.com':'guerisseur-de-lame',
+   'ma-gestion-web.rodolphetorrestirado.com':'ma-gestion-web',
+   'www.ma-gestion-web.rodolphetorrestirado.com':'ma-gestion-web',
    'contact-intelligent.pages.dev':'contact-intelligent'
   };
   const app=link.dataset.appSlug||appByHost[destination.hostname];
