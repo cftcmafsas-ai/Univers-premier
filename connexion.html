@@ -90,7 +90,7 @@ async function recoverCentralAccessTokenFromOpenTab(){
   const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
   let settled=false;
   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);channel.close();resolve(value);};
-  const timer=setTimeout(()=>finish(null),5000);
+  const timer=setTimeout(()=>finish(null),12000);
   channel.addEventListener('message',event=>{
    const data=event.data||{};
    if(data.type!=='MU_CENTRAL_SESSION_RESPONSE'||data.nonce!==nonce||typeof data.access_token!=='string')return;
