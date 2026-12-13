@@ -461,7 +461,7 @@ main,.shell,.page-shell,.apps,.section-head,.top,.page-top,.hero,.app,.app-link,
     <a class="app app-link" href="https://contact-intelligent.pages.dev/"><div class="app-icon">◎</div><h3>Contact Intelligent</h3><p>Votre mémoire relationnelle, vos fiches, échanges et documents.</p><div class="status"><i class="dot"></i>Ouvrir dans Mon Univers</div></a>
     <a class="app app-link" href="https://mon-univers.rodolphetorrestirado.com/navigateur.html"><div class="app-icon">◉</div><h3>NAVE Navigation</h3><p>Votre navigateur intégré à la session centrale.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
     <a class="app app-link" href="https://www.espace-creatif.rodolphetorrestirado.com/"><div class="app-icon">✧</div><h3>Espace Créatif</h3><p>Votre atelier de création et vos projets.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
-    <a class="app app-link" href="https://www.ma-musique.rodolphetorrestirado.com/"><div class="app-icon">♫</div><h3>Ma Musique</h3><p>Votre espace musical et vos bibliothèques.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
+    <a class="app app-link" href="https://ma-musique.rodolphetorrestirado.com/"><div class="app-icon">♫</div><h3>Ma Musique</h3><p>Votre espace musical et vos bibliothèques.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
     <a class="app app-link" href="https://www.go-pro.rodolphetorrestirado.com/"><div class="app-icon">✦</div><h3>GoPro</h3><p>Votre espace professionnel et vos outils.</p><div class="status"><i class="dot"></i>Ouvrir dans Mon Univers</div></a>
     <a class="app app-link" href="https://www.guerisseur-dame.rodolphetorrestirado.com/"><div class="app-icon">❀</div><h3>Guérisseur de l’Âme</h3><p>Votre espace spirituel et d’accompagnement.</p><div class="status"><i class="dot"></i>Ouvrir dans Mon Univers</div></a>
     <a class="app app-link" href="https://mon-appli-tv.pages.dev/"><div class="app-icon">▶</div><h3>Mon Univers TV</h3><p>Votre espace de télévision — adresse provisoire en attendant le domaine officiel.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
@@ -869,7 +869,7 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
  const requestedApp=new URLSearchParams(location.search).get('open');
  const appDestinations={
   'espace-creatif':url=>url.hostname==='www.espace-creatif.rodolphetorrestirado.com',
-  'ma-musique':url=>url.hostname==='www.ma-musique.rodolphetorrestirado.com',
+  'ma-musique':url=>url.hostname.replace(/^www\./,'')==='ma-musique.rodolphetorrestirado.com',
   'go-pro':url=>url.hostname==='www.go-pro.rodolphetorrestirado.com',
   'guerisseur-de-lame':url=>url.hostname==='www.guerisseur-dame.rodolphetorrestirado.com',
   'contact-intelligent':url=>url.hostname==='contact-intelligent.pages.dev',
