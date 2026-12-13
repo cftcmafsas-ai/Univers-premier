@@ -38,7 +38,7 @@ try{
    const channel=new BroadcastChannel('mu-central-session-bridge-v1');
    const nonce=crypto.randomUUID();let finished=false;
    const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.close();resolve(value);};
-   const timer=setTimeout(()=>finish(null),4500);
+   const timer=setTimeout(()=>finish(null),12000);
    channel.addEventListener('message',event=>{
     const packet=event.data||{};
     if(packet.type==='MU_CENTRAL_SESSION_RESPONSE'&&packet.nonce===nonce&&typeof packet.access_token==='string')finish(packet.access_token);
