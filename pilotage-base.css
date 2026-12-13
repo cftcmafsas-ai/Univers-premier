@@ -117,7 +117,7 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
   background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
   box-shadow:0 12px 40px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.2)!important;
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  transform:translateX(88%)!important;opacity:.22!important;
+  transform:translateX(calc(100% - 5px))!important;opacity:1!important;
   transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .22s ease!important;
   scrollbar-width:thin;scrollbar-color:rgba(153,226,255,.28) transparent;
 }
@@ -186,7 +186,7 @@ body:not(.mu-authenticated) #mu-workspace-dock{display:none!important}
   background:linear-gradient(180deg,rgba(75,205,255,.35),rgba(75,205,255,1) 12%,rgba(180,248,255,1) 50%,rgba(75,205,255,1) 88%,rgba(75,205,255,.35))!important;
   box-shadow:0 0 5px rgba(75,205,255,1),0 0 12px rgba(0,190,255,.9),0 0 26px rgba(35,165,255,.62)!important;
 }
-body.mu-authenticated #mu-dock-edge-glow{display:block!important}
+body.mu-authenticated #mu-dock-edge-glow{display:block!important;visibility:visible!important;opacity:1!important}
 @keyframes mu-dock-geometric-glow{
   0%{opacity:.22;filter:brightness(1.4) saturate(1.3)}
   50%{opacity:.42;filter:brightness(1.72) saturate(1.52)}
