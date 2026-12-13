@@ -1443,9 +1443,6 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  function makePageCard(key){const cfg=pageConfig[key],card=document.createElement('article');card.className='spatial-window';card.dataset.pageCard=key;card.dataset.pageTitle=cfg.title;card.dataset.pageUrl=cfg.url;if(cfg.appSlug)card.dataset.pageAppSlug=cfg.appSlug;card.dataset.closed='false';card.tabIndex=0;card.innerHTML='<div class="window-top"><span>UNIVERS</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon">✦</div><strong></strong><small>Page centrale Univers</small>';card.querySelector('strong').textContent=cfg.title;return card;}
  function openWindow(card){
   if(!card)return false;
-  const externalKey=card.dataset.appWindow;
-  const externalConfig=externalKey?applicationConfigs.get(externalKey):null;
-  if(externalConfig&&externalConfig.kind!=='internal'){void launchExternalApplication(externalConfig);return true;}
   if(card===activeCard){closePanel();return true;}
   if(!card.dataset.muDockOrder)card.dataset.muDockOrder=String(++dockOrder);
   if(activeCard)sendToDock(activeCard);
@@ -1456,7 +1453,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   openCardContent(card);closePanel();preserved.hidden=true;updateCount();return true;
  }
  function showOverview(){if(activeCard){sendToDock(activeCard);activeCard=null;}document.body.classList.remove('mu-page-window-open');workspaceBack.hidden=true;workspaceClose.hidden=true;main.classList.remove('has-active-page','has-full-page');main.classList.add('is-overview');preserved.hidden=true;closePanel();updateCount();}
- function openPage(key){const cfg=pageConfig[key];if(!cfg||!cfg.url)return false;if(cfg.appSlug){void launchExternalApplication({title:cfg.title,slug:cfg.appSlug});return true;}let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(!card)card=makePageCard(key);card.dataset.returnView='base';return openWindow(card);}
+ function openPage(key){const cfg=pageConfig[key];if(!cfg||!cfg.url)return false;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(!card)card=makePageCard(key);card.dataset.returnView='base';return openWindow(card);}
  function makeApplicationCard(config){const key='application:'+config.key;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(card)return card;card=document.createElement('article');card.className='spatial-window';card.dataset.pageCard=key;card.dataset.pageTitle=config.title;card.dataset.returnView='apps';if(config.slug)card.dataset.pageAppSlug=config.slug;if(config.url)card.dataset.pageUrl=config.url;card.tabIndex=0;card.innerHTML='<div class="window-top"><span>UNIVERS</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon"></div><strong></strong><small>Application intégrée à Univers</small>';card.querySelector('.window-icon').textContent=config.icon;card.querySelector('strong').textContent=config.title;return card;}
  async function launchExternalApplication(config){
    try{
@@ -1470,7 +1467,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
     status.textContent='Ouverture impossible pour « '+config.title+' » : '+(error.message||'accès central indisponible.');
    }
   }
-  function openApplication(key){const config=applicationConfigs.get(key);if(!config)return false;if(config.kind==='internal'){const card=makeApplicationCard(config);card.dataset.returnView='apps';return openWindow(card);}void launchExternalApplication(config);return true;}
+  function openApplication(key){const config=applicationConfigs.get(key);if(!config)return false;const card=makeApplicationCard(config);card.dataset.returnView='apps';return openWindow(card);}
  window.__muPilotageOpenShortcutApp=slug=>{const key=({ 'mon-nuage':'cloud','ma-gestion-web':'management','ma-musique':'music','espace-creatif':'creative' })[slug];if(!key)return false;openPanel();toggleAppList(true);return openApplication(key);};
  window.__muPilotageShowApplications=()=>{openPanel();toggleAppList(true);return true;};
  window.__muPilotageOpenShortcutPage=key=>{if(!pageConfig[key])return false;openPanel();return openPage(key);};
