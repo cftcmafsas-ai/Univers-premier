@@ -75,7 +75,8 @@ body .back:hover,body .theme:hover{
   box-shadow:0 0 12px rgba(255,255,255,.5)!important;
 }
 body .mu-page-logo{filter:drop-shadow(0 4px 10px rgba(255,255,255,.25))!important}
-</style></head>
+</style><link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-1">
+</head>
 <body data-theme="dark">
 <main class="shell">
 <header class="top"><div class="mu-page-brand"><img class="mu-page-logo" src="assets/logos/rodolphe-r-bleu.jpeg" alt="Logo officiel R bleu Rodolphe Torres Tirado"><div><div class="eyebrow">Mon Univers · Espace central</div><strong>Votre boîte à outils numérique</strong></div></div><div class="controls"><button class="theme" id="theme" type="button">☀ Mode clair</button><a class="back" href="index.html">← Mon Univers</a></div></header>
@@ -101,4 +102,5 @@ body .mu-page-logo{filter:drop-shadow(0 4px 10px rgba(255,255,255,.25))!importan
 <script>
 (()=>{const scope=new URLSearchParams(location.search).get('espace');if(scope==='personnel'||scope==='professionnel'){document.body.dataset.scope=scope==='personnel'?'personal':'professional';const eyebrow=document.querySelector('.top .eyebrow');if(eyebrow)eyebrow.textContent=scope==='personnel'?'Mon Nuage · Espace personnel':'Ma Gestion Web · Espace professionnel';const title=document.querySelector('.hero h1');if(title)title.textContent=scope==='personnel'?'Vos outils personnels':'Vos outils professionnels';}const key='mon-univers-theme-v1';let theme='dark';try{theme=localStorage.getItem(key)||'dark'}catch(e){}const b=document.body,btn=document.getElementById('theme');function set(v){theme=v==='light'?'light':'dark';b.dataset.theme=theme;btn.textContent=theme==='light'?'☾ Mode sombre':'☀ Mode clair';try{localStorage.setItem(key,theme)}catch(e){}}set(theme);btn.addEventListener('click',()=>set(theme==='dark'?'light':'dark'));})();
 </script>
-<script type="module" src="assets/i18n.js"></script></body></html>
+<script type="module" src="assets/i18n.js"></script><script src="/shared/universal-actions.js?v=20261213-1" defer></script>
+</body></html>
