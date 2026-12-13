@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const CENTRAL_ORIGIN = "https://mon-univers.rodolphetorrestirado.com";
+const CENTRAL_ORIGIN = "https://univers.rodolphetorrestirado.com";
 
 function normalizeOrigin(value: string): string | null {
   try {
@@ -17,7 +17,7 @@ function isCentralOrigin(origin: string): boolean {
   if (!normalized) return false;
   const host = new URL(normalized).hostname;
   return normalized === CENTRAL_ORIGIN ||
-    normalized === "https://www.mon-univers.rodolphetorrestirado.com" ||
+    normalized === "https://www.univers.rodolphetorrestirado.com" ||
     host.endsWith(".rodolphetorrestirado.com");
 }
 
@@ -26,7 +26,7 @@ async function isRegisteredApplicationOrigin(origin: string, admin: ReturnType<t
   if (!normalized) return false;
   if (isCentralOrigin(normalized)) return true;
 
-  // New app origins become eligible only after registration in Mon Univers.
+  // New app origins become eligible only after registration in Univers.
   const { data, error } = await admin.from("managed_apps").select("base_url");
   if (error) throw error;
   return (data || []).some((row: { base_url?: string | null }) =>
