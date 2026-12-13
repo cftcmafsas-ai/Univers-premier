@@ -1010,7 +1010,7 @@ centralSessionBridge?.addEventListener('message',async event=>{
  try{
   const {data,error}=await supabase.auth.getSession();
   if(error||!data.session)return;
-  centralSessionBridge.postMessage({type:'MU_CENTRAL_SESSION_RESPONSE',nonce:request.nonce,access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+  centralSessionBridge.postMessage({type:'MU_CENTRAL_SESSION_RESPONSE',nonce:request.nonce,access_token:data.session.access_token});
  }catch(error){console.warn('Transfert de session Mon Univers indisponible :',error);}
 });
 const $=id=>document.getElementById(id);
