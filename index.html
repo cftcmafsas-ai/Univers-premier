@@ -1328,7 +1328,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  const getCentralAccessToken=()=>new Promise((resolve,reject)=>{
   if(typeof BroadcastChannel==='undefined'){reject(new Error('Le navigateur ne permet pas le transfert sécurisé de session.'));return;}
   const channel=new BroadcastChannel('mu-central-session-bridge-v1'),nonce=(crypto.randomUUID?.()||String(Date.now())+Math.random());
-  const timeout=setTimeout(()=>{channel.close();reject(new Error('Aucune session Mon Univers active. Connectez-vous puis réessayez.'));},4500);
+  const timeout=setTimeout(()=>{channel.close();reject(new Error('Aucune session Mon Univers active. Connectez-vous puis réessayez.'));},12000);
   channel.addEventListener('message',event=>{const data=event.data||{};if(data.type!=='MU_CENTRAL_SESSION_RESPONSE'||data.nonce!==nonce||!data.access_token)return;clearTimeout(timeout);channel.close();resolve(data.access_token);});
   channel.postMessage({type:'MU_CENTRAL_SESSION_REQUEST',nonce});
  });
