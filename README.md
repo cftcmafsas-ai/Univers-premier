@@ -1,24 +1,24 @@
-# Mon Univers — centre numérique central
+# Univers — centre numérique central
 
 > **RÈGLE PRIORITAIRE : lire `REGLE-GENERALE-MON-UNIVERS.md` avant toute intervention.**
 
-Mon Univers est le centre unique de l'écosystème numérique. Il centralise l'identité, les connexions, les autorisations, les intégrations, les données, les fichiers, les paramètres, la gestion et les sauvegardes des applications et services existants ou futurs.
+Univers est le centre unique de l'écosystème numérique. Il centralise l'identité, les connexions, les autorisations, les intégrations, les données, les fichiers, les paramètres, la gestion et les sauvegardes des applications et services existants ou futurs.
 
 ## Principe universel
 
-Toutes les applications et tous les services (Facebook, WhatsApp, Instagram, Google Drive, YouTube, messageries, outils professionnels et nouveaux services) doivent passer par le même système central de connexion et de gestion de Mon Univers. Chaque fournisseur utilise ses mécanismes officiels d'authentification/API et ses autorisations réelles. Les limites des API doivent être affichées honnêtement ; aucune intégration ne doit être simulée. Les mots de passe externes ne sont jamais collectés ni stockés en clair ; les jetons sont protégés côté serveur.
+Toutes les applications et tous les services (Facebook, WhatsApp, Instagram, Google Drive, YouTube, messageries, outils professionnels et nouveaux services) doivent passer par le même système central de connexion et de gestion de Univers. Chaque fournisseur utilise ses mécanismes officiels d'authentification/API et ses autorisations réelles. Les limites des API doivent être affichées honnêtement ; aucune intégration ne doit être simulée. Les mots de passe externes ne sont jamais collectés ni stockés en clair ; les jetons sont protégés côté serveur.
 
-Les applications conservent chacune leur nom, leur interface, leur rôle et leur espace logique cloisonné. Elles et Mon Univers travaillent sur les mêmes données centrales autorisées : les changements autorisés doivent être reflétés dans les deux interfaces, sans stockage métier parallèle ni copie autonome.
+Les applications conservent chacune leur nom, leur interface, leur rôle et leur espace logique cloisonné. Elles et Univers travaillent sur les mêmes données centrales autorisées : les changements autorisés doivent être reflétés dans les deux interfaces, sans stockage métier parallèle ni copie autonome.
 
 ## Applications et espaces logiques
 
 | Application | Espace logique |
 |---|---|
-| Mon Nuage | `mon-nuage` |
-| Ma Gestion Web | `ma-gestion-web` |
-| Ma Musique | `ma-musique` |
-| Espace Créatif | `espace-creatif` |
-| Agenda Mon Univers | `mon-univers-agenda` |
+| Univers nuage | `mon-nuage` |
+| Univers gestion | `ma-gestion-web` |
+| Univers musical | `ma-musique` |
+| Univers espace créatif | `espace-creatif` |
+| Univers calendrier | `mon-univers-agenda` |
 | NAVE Messagerie | `nave-messagerie` |
 | NAVE Navigation | `nave-navigateur` |
 
