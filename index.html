@@ -1455,18 +1455,6 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  function showOverview(){if(activeCard){sendToDock(activeCard);activeCard=null;}document.body.classList.remove('mu-page-window-open');workspaceBack.hidden=true;workspaceClose.hidden=true;main.classList.remove('has-active-page','has-full-page');main.classList.add('is-overview');preserved.hidden=true;closePanel();updateCount();}
  function openPage(key){const cfg=pageConfig[key];if(!cfg||!cfg.url)return false;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(!card)card=makePageCard(key);card.dataset.returnView='base';return openWindow(card);}
  function makeApplicationCard(config){const key='application:'+config.key;let card=activeCard?.dataset.pageCard===key?activeCard:dock.querySelector('[data-page-card="'+key+'"]');if(card)return card;card=document.createElement('article');card.className='spatial-window';card.dataset.pageCard=key;card.dataset.pageTitle=config.title;card.dataset.returnView='apps';if(config.slug)card.dataset.pageAppSlug=config.slug;if(config.url)card.dataset.pageUrl=config.url;card.tabIndex=0;card.innerHTML='<div class="window-top"><span>UNIVERS</span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon"></div><strong></strong><small>Application intégrée à Univers</small>';card.querySelector('.window-icon').textContent=config.icon;card.querySelector('strong').textContent=config.title;return card;}
- async function launchExternalApplication(config){
-   try{
-    const destination=config.slug?await resolveManagedTarget(config.slug,true):new URL(config.url,location.href).toString();
-    const target=new URL(destination);
-    if(target.protocol!=='https:'||target.username||target.password)throw new Error('Adresse sécurisée de l’application invalide.');
-    location.assign(target.toString());
-   }catch(error){
-    let status=panel.querySelector('.pilotage-navigation-status');
-    if(!status){status=document.createElement('p');status.className='pilotage-navigation-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.cssText='margin:10px 0;padding:10px 13px;border:1px solid rgba(255,170,130,.7);border-radius:10px;background:rgba(70,24,34,.72);color:#ffe2dc;font-size:13px';panel.querySelector('#pilotage-apps-view')?.append(status);}
-    status.textContent='Ouverture impossible pour « '+config.title+' » : '+(error.message||'accès central indisponible.');
-   }
-  }
   function openApplication(key){const config=applicationConfigs.get(key);if(!config)return false;const card=makeApplicationCard(config);card.dataset.returnView='apps';return openWindow(card);}
  window.__muPilotageOpenShortcutApp=slug=>{const key=({ 'mon-nuage':'cloud','ma-gestion-web':'management','ma-musique':'music','espace-creatif':'creative' })[slug];if(!key)return false;openPanel();toggleAppList(true);return openApplication(key);};
  window.__muPilotageShowApplications=()=>{openPanel();toggleAppList(true);return true;};
