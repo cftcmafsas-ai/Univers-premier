@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Connexion sécurisée — Ma Gestion Web</title>
+<title>Connexion sécurisée — Univers gestion</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#effff5;background:radial-gradient(ellipse at 20% 15%,#145b3c,transparent 42%),radial-gradient(ellipse at 85% 85%,#164b62,transparent 38%),#07170f}
@@ -17,19 +17,19 @@ h1{font-size:22px;margin:0 0 12px;color:#effff5}p{color:#c1eed5;line-height:1.6;
 <body>
 <main>
 <div class="orb" id="loader" aria-hidden="true"></div>
-<h1 id="title">Ouverture de Ma Gestion Web…</h1>
-<p id="message" role="status" aria-live="polite">Connexion silencieuse à votre espace Mon Univers.</p>
+<h1 id="title">Ouverture de Univers gestion…</h1>
+<p id="message" role="status" aria-live="polite">Connexion silencieuse à votre espace Univers.</p>
 </main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const CENTRAL_URL='https://lsvfgknxxbhpsgptfxwt.supabase.co';
 const PUBLIC_KEY='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';
 const APP='ma-gestion-web';
-const APP_ORIGIN='https://ma-gestion-web.rodolphetorrestirado.com';
-const ALLOWED_HOSTS=['ma-gestion-web.rodolphetorrestirado.com','www.ma-gestion-web.rodolphetorrestirado.com'];
+const APP_ORIGIN='https://univers-gestion.rodolphetorrestirado.com';
+const ALLOWED_HOSTS=['univers-gestion.rodolphetorrestirado.com','www.univers-gestion.rodolphetorrestirado.com'];
 const supabase=createClient(CENTRAL_URL,PUBLIC_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const title=document.getElementById('title'),message=document.getElementById('message'),loader=document.getElementById('loader');
-function fail(text){loader.hidden=true;title.textContent='Connexion à Mon Univers requise';message.textContent=text;}
+function fail(text){loader.hidden=true;title.textContent='Connexion à Univers requise';message.textContent=text;}
 try{
  const {data,error}=await supabase.auth.getSession();
  if(error)throw error;
@@ -58,18 +58,18 @@ try{
    credentials:'omit'
   });
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||'Accès à Ma Gestion Web indisponible.');
-  if(result.app!==APP||result.type!=='magiclink'||!result.token_hash||!result.target)throw new Error('Le transfert sécurisé vers Ma Gestion Web est incomplet.');
+  if(!response.ok)throw new Error(result.error||'Accès à Univers gestion indisponible.');
+  if(result.app!==APP||result.type!=='magiclink'||!result.token_hash||!result.target)throw new Error('Le transfert sécurisé vers Univers gestion est incomplet.');
   const target=new URL(result.target);
-  if(target.protocol!=='https:'||!ALLOWED_HOSTS.includes(target.hostname)||target.username||target.password)throw new Error('La destination de Ma Gestion Web n’est pas autorisée.');
+  if(target.protocol!=='https:'||!ALLOWED_HOSTS.includes(target.hostname)||target.username||target.password)throw new Error('La destination de Univers gestion n’est pas autorisée.');
   target.pathname='/gestion.html';
   target.search='';
   target.hash=new URLSearchParams({token_hash:result.token_hash,type:'magiclink'}).toString();
-  if(target.origin!==APP_ORIGIN&&target.origin!=='https://www.ma-gestion-web.rodolphetorrestirado.com')throw new Error('L’adresse de destination de Ma Gestion Web est invalide.');
+  if(target.origin!==APP_ORIGIN&&target.origin!=='https://www.univers-gestion.rodolphetorrestirado.com')throw new Error('L’adresse de destination de Univers gestion est invalide.');
   location.replace(target.toString());
  }
 }catch(error){
- console.error('Ma Gestion Web SSO:',error);
+ console.error('Univers gestion SSO:',error);
  fail(error?.message||'La connexion sécurisée a échoué. Rechargez cette page.');
 }
 </script>
