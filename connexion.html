@@ -82,11 +82,31 @@ async function openManagedApplication(session){
  location.replace(target.toString());
  return true;
 }
+async function recoverCentralSessionFromOpenTab(){
+ if(typeof BroadcastChannel==='undefined')return null;
+ return await new Promise(resolve=>{
+  const channel=new BroadcastChannel('mu-central-session-bridge-v1');
+  const nonce=crypto.randomUUID?.()||String(Date.now())+Math.random();
+  let settled=false;
+  const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);channel.close();resolve(value);};
+  const timer=setTimeout(()=>finish(null),1800);
+  channel.addEventListener('message',async event=>{
+   const data=event.data||{};
+   if(data.type!=='MU_CENTRAL_SESSION_RESPONSE'||data.nonce!==nonce||typeof data.access_token!=='string'||typeof data.refresh_token!=='string')return;
+   try{
+    const restored=await supabase.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+    finish(restored.error?null:restored.data.session||null);
+   }catch(error){finish(null);}
+  });
+  channel.postMessage({type:'MU_CENTRAL_SESSION_REQUEST',nonce});
+ });
+}
 const loginTab=document.getElementById('login-tab'),signupTab=document.getElementById('signup-tab');
 const loginPanel=document.getElementById('login-panel'),signupPanel=document.getElementById('signup-panel');
 function show(which){const login=which==='login';loginPanel.hidden=!login;signupPanel.hidden=login;loginTab.classList.toggle('active',login);signupTab.classList.toggle('active',!login);loginTab.setAttribute('aria-selected',String(login));signupTab.setAttribute('aria-selected',String(!login));status.textContent='';}
 loginTab.addEventListener('click',()=>show('login'));signupTab.addEventListener('click',()=>show('signup'));
-const {data:{session}}=await supabase.auth.getSession();
+let {data:{session}}=await supabase.auth.getSession();
+if(!session&&managedApp)session=await recoverCentralSessionFromOpenTab();
 if(session){
  if(managedApp){try{await openManagedApplication(session);}catch(error){status.textContent='Ouverture impossible : '+(error.message||'erreur inconnue');}}
  else{status.textContent='Vous êtes déjà connecté. Retour à votre espace…';location.replace(returnTo);}
