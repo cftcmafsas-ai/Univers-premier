@@ -299,3 +299,45 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
     transform:translateX(0)!important;
   }
 }
+
+
+/* Fond et liseré électrique du dock Mon Univers : réglage isolé. */
+#mu-workspace-dock{
+  right:0!important;
+  border-color:transparent!important;
+  background-color:transparent!important;
+  background-image:url("Dock%20Mon%20Univers.jpeg")!important;
+}
+#mu-workspace-dock:hover,
+#mu-workspace-dock:focus-within{
+  right:0!important;
+  background-color:transparent!important;
+  background-image:url("Dock%20Mon%20Univers.jpeg")!important;
+}
+#mu-workspace-dock::before{
+  background-image:url("Dock%20Mon%20Univers.jpeg")!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
+#mu-workspace-dock::after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  bottom:0!important;
+  right:88%!important;
+  width:1px!important;
+  z-index:5!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(75,205,255,.12),rgba(75,205,255,1) 18%,rgba(119,229,255,1) 50%,rgba(75,205,255,1) 82%,rgba(75,205,255,.12))!important;
+  box-shadow:0 0 3px rgba(75,205,255,.95),0 0 7px rgba(75,205,255,.58)!important;
+}
+#mu-workspace-dock:hover::after,
+#mu-workspace-dock:focus-within::after{
+  right:0!important;
+}
+@media(max-width:700px){
+  #mu-workspace-dock{right:0!important}
+  #mu-workspace-dock:hover,
+  #mu-workspace-dock:focus-within{right:0!important}
+}
