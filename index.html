@@ -1348,30 +1348,65 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir cette page séparément';notice.append(link);}
  }
  function openCardContent(card){
-  const isMusic=card.dataset.appWindow==='music';
+  card.querySelectorAll('.app-frame-loading,.app-frame-error').forEach(node=>node.remove());
   const existingFrame=card.querySelector('.app-frame');
-  if(existingFrame){
-   if(isMusic)card.querySelectorAll('.app-frame-loading').forEach(node=>node.remove());
-   return;
-  }
-  card.querySelector('.app-frame-error')?.remove();
+  if(existingFrame)return;
   let destinationUrl='';
-  const loading=isMusic?null:document.createElement('div');
-  if(loading){loading.className='app-frame-loading';loading.textContent='Ouverture de '+(card.dataset.pageTitle||card.querySelector('strong')?.textContent||'votre espace')+'…';card.append(loading);}
-  const frame=document.createElement('iframe');frame.className='app-frame';frame.title=card.dataset.pageTitle||card.querySelector('strong')?.textContent||'Espace Mon Univers';frame.allow='clipboard-read; clipboard-write; fullscreen';frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';card.append(frame);
-  let settled=false;
-  const timer=setTimeout(()=>{if(settled||!frame.isConnected)return;settled=true;frame.remove();loading?.remove();showCardError(card,new Error('Le chargement prend trop de temps. Vous pouvez ouvrir cet espace séparément.'),destinationUrl||undefined);},25000);
-  frame.addEventListener('load',()=>{settled=true;clearTimeout(timer);loading?.remove();try{const doc=frame.contentDocument;if(doc&&!doc.documentElement.dataset.muPilotageReturnBound){doc.documentElement.dataset.muPilotageReturnBound='true';doc.addEventListener('click',event=>{const anchor=event.target.closest('a[href]');if(!anchor)return;let target;try{target=new URL(anchor.href,doc.location.href);}catch{return;}if(target.origin===location.origin&&(target.pathname.endsWith('/index.html')||target.pathname==='/'||target.hash==='#cockpit')){event.preventDefault();event.stopPropagation();showOverview();openPanel();}},true);}}catch(error){/* Les applications externes restent isolées dans leur iframe. */}});
-  frame.addEventListener('error',()=>{settled=true;clearTimeout(timer);frame.remove();loading?.remove();showCardError(card,new Error('Le navigateur n’a pas pu charger cette page.'),destinationUrl||undefined);});
+  const frame=document.createElement('iframe');
+  frame.className='app-frame';
+  frame.title=card.dataset.pageTitle||card.querySelector('strong')?.textContent||'Espace Mon Univers';
+  frame.allow='clipboard-read; clipboard-write; microphone; camera; fullscreen; autoplay; encrypted-media';
+  frame.loading='eager';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.style.background='transparent';
+  card.append(frame);
+  frame.addEventListener('load',()=>{
+   try{
+    const doc=frame.contentDocument;
+    if(doc&&!doc.documentElement.dataset.muPilotageReturnBound){
+     doc.documentElement.dataset.muPilotageReturnBound='true';
+     doc.addEventListener('click',event=>{
+      const anchor=event.target.closest('a[href]');
+      if(!anchor)return;
+      let target;
+      try{target=new URL(anchor.href,doc.location.href);}catch{return;}
+      if(target.origin===location.origin&&(target.pathname.endsWith('/index.html')||target.pathname==='/'||target.hash==='#cockpit')){
+       event.preventDefault();event.stopPropagation();showOverview();openPanel();
+      }
+     },true);
+    }
+   }catch(error){/* Les applications externes restent isolées dans leur iframe. */}
+  });
+  frame.addEventListener('error',()=>{
+   frame.remove();
+   showCardError(card,new Error('Le navigateur n’a pas pu charger cette page.'),destinationUrl||undefined);
+  });
   if(card.dataset.pageAppSlug){
-   resolveManagedTarget(card.dataset.pageAppSlug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(frame.isConnected){frame.remove();loading?.remove();showCardError(card,error);}});
+   resolveManagedTarget(card.dataset.pageAppSlug).then(url=>{
+    destinationUrl=url;card.dataset.resolvedUrl=url;
+    if(frame.isConnected&&card.isConnected)frame.src=url;
+   }).catch(error=>{
+    if(frame.isConnected){frame.remove();showCardError(card,error);}
+   });
    return;
   }
-  if(card.dataset.pageUrl){destinationUrl=new URL(card.dataset.pageUrl,location.href).toString();card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;}
+  if(card.dataset.pageUrl){
+   destinationUrl=new URL(card.dataset.pageUrl,location.href).toString();
+   card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;
+  }
   const config=appConfig[card.dataset.appWindow];
-  if(!config){clearTimeout(timer);loading?.remove();frame.remove();showCardError(card,new Error('Cette application n’a pas encore de destination configurée.'));return;}
-  if(config.kind==='internal'){destinationUrl=new URL(config.url,location.href).toString();card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;}
-  resolveManagedTarget(config.slug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(frame.isConnected){frame.remove();loading?.remove();showCardError(card,error);}});
+  if(!config){frame.remove();showCardError(card,new Error('Cette application n’a pas encore de destination configurée.'));return;}
+  if(config.kind==='internal'){
+   destinationUrl=new URL(config.url,location.href).toString();
+   card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;
+  }
+  if(!config.slug){destinationUrl=new URL(config.url,location.href).toString();card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;}
+  resolveManagedTarget(config.slug).then(url=>{
+   destinationUrl=url;card.dataset.resolvedUrl=url;
+   if(frame.isConnected&&card.isConnected)frame.src=url;
+  }).catch(error=>{
+   if(frame.isConnected){frame.remove();showCardError(card,error);}
+  });
  }
  let dockOrder=0;
  function syncWorkspaceDock(){
@@ -1482,6 +1517,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  const buildSpatialToolbar=()=>{
   if(spatialToolbar)return spatialToolbar;
   spatialToolbar=document.createElement('div');spatialToolbar.id='spatial-editor-toolbar';spatialToolbar.setAttribute('role','group');spatialToolbar.setAttribute('aria-label','Modifier les espaces flottants');
+  const title=document.createElement('strong');title.className='spatial-editor-title';title.textContent='Modifier les espaces flottants';
   const label=document.createElement('label');label.textContent='Espace';const select=document.createElement('select');select.id='spatial-editor-select';
   cards.forEach(card=>{const option=document.createElement('option');option.value=card.dataset.appWindow;option.textContent=card.querySelector('strong')?.textContent||card.dataset.appWindow;select.append(option);});
   label.append(select);
@@ -1490,7 +1526,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   const down=document.createElement('button');down.type='button';down.textContent='↓ Descendre';
   const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser';
   const help=document.createElement('span');help.className='spatial-editor-help';help.textContent='Faites glisser les fenêtres pour les repositionner.';
-  spatialToolbar.append(label,visibleLabel,up,down,reset,help);scene.append(spatialToolbar);
+  spatialToolbar.append(title,label,visibleLabel,up,down,reset,help);scene.append(spatialToolbar);
   const selected=()=>cards.find(card=>card.dataset.appWindow===select.value)||cards[0];
   const sync=()=>{spatialSelected=selected();visible.checked=!!spatialSelected&&!spatialSelected.hidden;};
   select.addEventListener('change',sync);
@@ -1501,6 +1537,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   sync();return spatialToolbar;
  };
  const finishSpatialEditor=()=>{
+  document.body.classList.remove('mu-spatial-edit-open');
   scene.classList.remove('is-space-editing');scene.hidden=true;if(commandBar)commandBar.hidden=true;
   scene.querySelector('#scene-return')?.setAttribute('hidden','');
   main.classList.remove('is-spatial-editor');main.classList.add('is-overview');
@@ -1508,8 +1545,9 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  };
  const openSpatialEditor=()=>{
   applySpatialPrefs();buildSpatialToolbar();spatialToolbar.hidden=false;
+  document.body.classList.add('mu-spatial-edit-open');
   scene.hidden=false;scene.classList.add('is-space-editing');main.classList.add('is-spatial-editor');main.classList.remove('is-overview','has-full-page');
-  if(commandBar)commandBar.hidden=false;panel.classList.remove('is-open');headerToggle.setAttribute('aria-expanded','false');
+  if(commandBar)commandBar.hidden=true;panel.classList.remove('is-open');headerToggle.setAttribute('aria-expanded','false');
   const done=scene.querySelector('#scene-return');if(done){done.hidden=false;done.textContent='✓ Terminer la modification';}
   const select=spatialToolbar.querySelector('#spatial-editor-select');if(select&&spatialSelected)select.value=spatialSelected.dataset.appWindow;
   spatialToolbar.hidden=false;
@@ -1791,6 +1829,61 @@ client.auth.onAuthStateChange((_event,session)=>{
  #pilotage-panel #pilotage-core-apps .app-picker-grid,
  #pilotage-panel #pilotage-other-sites .pilotage-app-grid,
  #pilotage-panel #pilotage-added-apps .pilotage-app-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
+<style id="mu-application-loading-and-spatial-editor-fix-v1">
+/* Les applications intégrées restent visibles pendant le transfert de session : aucun écran de chargement opaque. */
+.app-frame-loading{display:none!important}
+.app-frame-error{position:absolute!important;inset:auto 14px 14px!important;z-index:6!important;max-height:34vh!important;overflow:auto!important;background:rgba(72,20,34,.94)!important;border-color:rgba(255,173,191,.65)!important}
+body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame{
+ background:transparent!important;color-scheme:normal!important;
+}
+/* L’éditeur des espaces flottants est une vraie vue plein écran, au-dessus du cockpit et des bulles. */
+body.mu-spatial-edit-open{overflow:hidden!important}
+body.mu-spatial-edit-open #shortcut-bubbles,
+body.mu-spatial-edit-open #pilotage-panel,
+body.mu-spatial-edit-open #pilotage-toggle,
+body.mu-spatial-edit-open .shell>.top,
+body.mu-spatial-edit-open #public-mon-univers-entry{visibility:hidden!important;pointer-events:none!important}
+#pilotage-scene.is-space-editing{
+ display:block!important;position:fixed!important;inset:0!important;z-index:2147482000!important;
+ width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;
+ margin:0!important;padding:16px 18px 24px!important;box-sizing:border-box!important;
+ overflow:auto!important;border:0!important;border-radius:0!important;
+ background:radial-gradient(ellipse at 50% 45%,rgba(24,70,112,.95),rgba(5,14,34,.99) 72%)!important;
+}
+#spatial-editor-toolbar{
+ position:sticky!important;top:10px!important;left:auto!important;right:auto!important;
+ z-index:2147482001!important;display:flex!important;align-items:center!important;
+ width:100%!important;box-sizing:border-box!important;margin:0 0 18px!important;
+ padding:12px 14px!important;border:1px solid rgba(112,225,255,.72)!important;
+ border-radius:14px!important;background:rgba(5,18,40,.98)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.42),0 0 18px rgba(70,210,255,.15)!important;
+ -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+}
+#spatial-editor-toolbar .spatial-editor-title{
+ flex:1 1 100%!important;min-width:100%!important;color:#effaff!important;
+ font-size:clamp(17px,2vw,22px)!important;font-weight:800!important;
+}
+#pilotage-scene.is-space-editing .spatial-window{z-index:2!important}
+#pilotage-scene.is-space-editing .spatial-window:hover{z-index:3!important}
+#pilotage-scene.is-space-editing #scene-return{
+ position:sticky!important;left:auto!important;right:auto!important;bottom:10px!important;
+ display:flex!important;width:max-content!important;max-width:100%!important;margin:24px 0 0 auto!important;
+ z-index:2147482002!important;
+}
+#pilotage-panel.control-rail .pilotage-panel-head{
+ position:sticky!important;top:0!important;z-index:2147483000!important;
+ isolation:isolate!important;background:rgba(5,16,36,.98)!important;
+ -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+ box-shadow:0 8px 18px rgba(0,0,0,.22)!important;
+}
+@media(max-width:700px){
+ #pilotage-scene.is-space-editing{padding:10px 8px 18px!important}
+ #spatial-editor-toolbar{top:6px!important;padding:9px!important;gap:6px!important}
+ #spatial-editor-toolbar .spatial-editor-title{min-width:100%!important}
+ #pilotage-scene.is-space-editing .spatial-window{width:44%!important;min-height:124px!important}
 }
 </style>
 </body>
