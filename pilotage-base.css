@@ -270,3 +270,57 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
   #pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile,
   #pilotage-panel #pilotage-base-view .pilotage-mosaic.is-app-list-open>.pilotage-application-tile .mu-folder-medallion{animation:none!important}
 }
+
+
+/* Correction finale du Centre de pilotage : languette bleue à gauche, surfaces transparentes. */
+#pilotage-toggle{
+ position:fixed!important;left:0!important;right:auto!important;top:50%!important;bottom:auto!important;
+ z-index:2147482000!important;display:grid!important;place-items:center!important;
+ width:27px!important;min-width:27px!important;height:76px!important;min-height:76px!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ transform:translateY(-50%)!important;font-size:0!important;line-height:0!important;
+ color:transparent!important;background:transparent!important;
+ border:1px solid #45dcff!important;border-left:0!important;border-radius:0 12px 12px 0!important;
+ box-shadow:0 0 12px rgba(69,220,255,.62)!important;cursor:pointer!important;
+}
+#pilotage-toggle::after{
+ content:""!important;display:block!important;width:4px!important;height:38px!important;
+ border-radius:8px!important;background:#45dcff!important;
+ box-shadow:0 0 8px #45dcff,0 0 17px rgba(69,220,255,.8)!important;
+}
+#pilotage-toggle:focus-visible{outline:2px solid #9af0ff!important;outline-offset:3px!important}
+#pilotage-panel.control-rail{
+ position:fixed!important;inset:12px auto 12px 0!important;left:0!important;right:auto!important;
+ top:12px!important;bottom:12px!important;width:min(420px,calc(100vw - 38px))!important;
+ max-width:calc(100vw - 38px)!important;height:auto!important;max-height:none!important;
+ margin:0!important;padding:16px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border:1px solid rgba(69,220,255,.34)!important;border-left:0!important;
+ border-radius:0 22px 22px 0!important;background:transparent!important;background-color:transparent!important;
+ background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;
+ transform:translateX(calc(-100% - 10px))!important;opacity:0!important;
+ visibility:hidden!important;pointer-events:none!important;
+ transition:transform .32s ease,opacity .25s ease,visibility .25s ease!important;
+}
+#pilotage-panel.control-rail.is-open{
+ transform:translateX(0)!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+#pilotage-panel .pilotage-panel-head,
+#pilotage-panel .pilotage-app-group,
+#pilotage-panel .pilotage-app-card,
+#pilotage-panel .pilotage-site-card,
+#pilotage-panel .pilotage-more-apps,
+#pilotage-panel .pilotage-expandable{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#pilotage-panel .pilotage-app-group,
+#pilotage-panel .pilotage-app-card,
+#pilotage-panel .pilotage-site-card,
+#pilotage-panel .pilotage-more-apps,
+#pilotage-panel .pilotage-expandable{
+ border-color:rgba(69,220,255,.22)!important;
+}
+@media(max-width:700px){
+ #pilotage-toggle{width:24px!important;min-width:24px!important;height:66px!important;min-height:66px!important}
+ #pilotage-panel.control-rail{inset:max(8px,env(safe-area-inset-top)) auto max(8px,env(safe-area-inset-bottom)) 0!important;left:0!important;right:auto!important;width:calc(100vw - 30px)!important;max-width:calc(100vw - 30px)!important;padding:12px!important}
+}
