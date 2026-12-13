@@ -481,6 +481,22 @@ main,.shell,.page-shell,.apps,.section-head,.top,.page-top,.hero,.app,.app-link,
 try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v1')||'dark'}catch(e){}
 (()=>{
  const client=window.supabase.createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ const centralSessionBridge=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-session-bridge-v1'):null;
+ centralSessionBridge?.addEventListener('message',async event=>{
+  const request=event.data||{};
+  if(request.type!=='MU_CENTRAL_SESSION_REQUEST'||typeof request.nonce!=='string')return;
+  try{
+   const {data,error}=await client.auth.getSession();
+   if(error||!data.session?.access_token)return;
+   centralSessionBridge.postMessage({type:'MU_CENTRAL_SESSION_RESPONSE',nonce:request.nonce,access_token:data.session.access_token});
+  }catch(error){console.warn('Transfert de session centrale indisponible:',error);}
+ });
+ const centralSignoutChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-signout-v1'):null;
+ centralSignoutChannel?.addEventListener('message',async event=>{
+  if(event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
+  try{await client.auth.signOut({scope:'local'});}catch(error){console.warn('Déconnexion de cet onglet Mon Univers impossible:',error);}
+  location.replace('/?connexion=1');
+ });
  async function applyOtherSitesVisibility(){
   const heading=document.getElementById('mu-other-sites-heading');
   const container=document.getElementById('mu-other-sites');
