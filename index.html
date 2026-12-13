@@ -1362,28 +1362,33 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir cette page séparément';notice.append(link);}
  }
  function openCardContent(card){
-  if(card.querySelector('.app-frame'))return;
+  const isMusic=card.dataset.appWindow==='music';
+  const existingFrame=card.querySelector('.app-frame');
+  if(existingFrame){
+   if(isMusic)card.querySelectorAll('.app-frame-loading').forEach(node=>node.remove());
+   return;
+  }
   card.querySelector('.app-frame-error')?.remove();
   let destinationUrl='';
-  const loading=document.createElement('div');loading.className='app-frame-loading';loading.textContent='Ouverture de '+(card.dataset.pageTitle||card.querySelector('strong')?.textContent||'votre espace')+'…';card.append(loading);
+  const loading=isMusic?null:document.createElement('div');
+  if(loading){loading.className='app-frame-loading';loading.textContent='Ouverture de '+(card.dataset.pageTitle||card.querySelector('strong')?.textContent||'votre espace')+'…';card.append(loading);}
   const frame=document.createElement('iframe');frame.className='app-frame';frame.title=card.dataset.pageTitle||card.querySelector('strong')?.textContent||'Espace Mon Univers';frame.allow='clipboard-read; clipboard-write; fullscreen';frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';card.append(frame);
   let settled=false;
-  const timer=setTimeout(()=>{if(settled||!frame.isConnected)return;settled=true;frame.remove();loading.remove();showCardError(card,new Error('Le chargement prend trop de temps. Vous pouvez ouvrir cet espace séparément.'),destinationUrl||undefined);},25000);
-  const musicLoadingTimer=card.dataset.appWindow==='music'?setTimeout(()=>loading.remove(),12000):null;
-  frame.addEventListener('load',()=>{settled=true;clearTimeout(timer);if(musicLoadingTimer)clearTimeout(musicLoadingTimer);loading.remove();try{const doc=frame.contentDocument;if(doc&&!doc.documentElement.dataset.muPilotageReturnBound){doc.documentElement.dataset.muPilotageReturnBound='true';doc.addEventListener('click',event=>{const anchor=event.target.closest('a[href]');if(!anchor)return;let target;try{target=new URL(anchor.href,doc.location.href);}catch{return;}if(target.origin===location.origin&&(target.pathname.endsWith('/index.html')||target.pathname==='/'||target.hash==='#cockpit')){event.preventDefault();event.stopPropagation();showOverview();openPanel();}},true);}}catch(error){/* Les applications externes restent isolées dans leur iframe. */}});
-  frame.addEventListener('error',()=>{settled=true;clearTimeout(timer);if(musicLoadingTimer)clearTimeout(musicLoadingTimer);frame.remove();loading.remove();showCardError(card,new Error('Le navigateur n’a pas pu charger cette page.'),destinationUrl||undefined);});
+  const timer=setTimeout(()=>{if(settled||!frame.isConnected)return;settled=true;frame.remove();loading?.remove();showCardError(card,new Error('Le chargement prend trop de temps. Vous pouvez ouvrir cet espace séparément.'),destinationUrl||undefined);},25000);
+  frame.addEventListener('load',()=>{settled=true;clearTimeout(timer);loading?.remove();try{const doc=frame.contentDocument;if(doc&&!doc.documentElement.dataset.muPilotageReturnBound){doc.documentElement.dataset.muPilotageReturnBound='true';doc.addEventListener('click',event=>{const anchor=event.target.closest('a[href]');if(!anchor)return;let target;try{target=new URL(anchor.href,doc.location.href);}catch{return;}if(target.origin===location.origin&&(target.pathname.endsWith('/index.html')||target.pathname==='/'||target.hash==='#cockpit')){event.preventDefault();event.stopPropagation();showOverview();openPanel();}},true);}}catch(error){/* Les applications externes restent isolées dans leur iframe. */}});
+  frame.addEventListener('error',()=>{settled=true;clearTimeout(timer);frame.remove();loading?.remove();showCardError(card,new Error('Le navigateur n’a pas pu charger cette page.'),destinationUrl||undefined);});
   if(card.dataset.pageUrl){
    destinationUrl=new URL(card.dataset.pageUrl,location.href).toString();card.dataset.resolvedUrl=destinationUrl;
    if(card.dataset.pageAppSlug){
-    resolveManagedTarget(card.dataset.pageAppSlug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(musicLoadingTimer)clearTimeout(musicLoadingTimer);if(frame.isConnected){frame.remove();loading.remove();showCardError(card,error);}});
+    resolveManagedTarget(card.dataset.pageAppSlug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(frame.isConnected){frame.remove();loading?.remove();showCardError(card,error);}});
     return;
    }
    frame.src=destinationUrl;return;
   }
   const config=appConfig[card.dataset.appWindow];
-  if(!config){clearTimeout(timer);loading.remove();frame.remove();showCardError(card,new Error('Cette application n’a pas encore de destination configurée.'));return;}
+  if(!config){clearTimeout(timer);loading?.remove();frame.remove();showCardError(card,new Error('Cette application n’a pas encore de destination configurée.'));return;}
   if(config.kind==='internal'){destinationUrl=new URL(config.url,location.href).toString();card.dataset.resolvedUrl=destinationUrl;frame.src=destinationUrl;return;}
-  resolveManagedTarget(config.slug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(musicLoadingTimer)clearTimeout(musicLoadingTimer);if(frame.isConnected){frame.remove();loading.remove();showCardError(card,error);}});
+  resolveManagedTarget(config.slug).then(url=>{destinationUrl=url;card.dataset.resolvedUrl=url;if(frame.isConnected&&card.isConnected)frame.src=url;}).catch(error=>{clearTimeout(timer);if(frame.isConnected){frame.remove();loading?.remove();showCardError(card,error);}});
  }
  let dockOrder=0;
  function syncWorkspaceDock(){
