@@ -92,9 +92,6 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
 }
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame-loading,
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame-loading{margin:auto!important}
-@media(max-width:700px){
- #mu-workspace-dock button{min-height:44px!important}
-}
 
 /* Fond commun du dock et transparence des fenêtres d’applications. */
 body.mu-page-window-open #cockpit>.control-main,
