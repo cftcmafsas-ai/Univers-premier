@@ -613,6 +613,32 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
 
 
 <link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-2">
+
+<style id="mon-univers-brand-title-emphasis">/* Titre de marque réduit à côté du logo. */
+.top .brand{align-items:center;gap:12px;}.top .brand strong{display:block;font-size:clamp(24px,2.6vw,30px)!important;font-weight:850!important;line-height:1!important;letter-spacing:.025em!important;text-transform:uppercase!important;white-space:nowrap!important;}
+@media(max-width:700px){.top .brand{gap:8px;}.top .brand strong{font-size:clamp(19px,4.8vw,24px)!important;letter-spacing:.015em!important;}}
+</style>
+<style id="pilotage-overview-type-adjustment">/* Texte agrandi dans toutes les tuiles du Centre de pilotage.
+   Les dimensions,marges,#pilotage-panel .pilotage-app-open strong,#pilotage-panel .pilotage-site-copy strong,#pilotage-panel .pilotage-more-apps strong{
+  font-size:clamp(16px,1.35vw,19px)!important;
+  line-height:1.25!important;
+}#pilotage-panel .pilotage-site-copy small,#pilotage-panel .pilotage-more-apps small{
+  font-size:13px!important;
+  line-height:1.4!important;
+}.control-main.is-overview>.command-hero .hero-copy h1{
+  font-size:1.08em!important;
+}.control-main.is-overview>.command-hero .hero-copy>p{
+  font-size:1.08em!important;
+  line-height:1.55!important;
+}
+@media(max-width:700px){#pilotage-panel .pilotage-app-open strong,#pilotage-panel .pilotage-site-copy strong,#pilotage-panel .pilotage-more-apps strong{
+    font-size:15px!important;
+  }#pilotage-panel .pilotage-site-copy small,#pilotage-panel .pilotage-more-apps small{
+    font-size:12px!important;
+  }
+}
+</style>
+<link rel="stylesheet" href="/pilotage-base.css?v=15">
 </head>
 <body>
 <div id="mu-dock-edge-glow" aria-hidden="true"></div>
@@ -1236,10 +1262,12 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
 <script type="module" src="assets/i18n.js"></script>
 <script>
 (()=> {
+ if(window.__muPilotageDockInitialized)return;
  const existingPanel=document.getElementById('pilotage-panel');
  const panel=existingPanel||document.createElement('aside');
  const main=document.querySelector('.control-main'),scene=document.getElementById('pilotage-scene'),headerToggle=document.getElementById('pilotage-toggle'),commandBar=main?.querySelector('.command-bar');
  if(!main||!scene||!headerToggle)return;
+ window.__muPilotageDockInitialized=true;
  panel.id='pilotage-panel';panel.classList.add('control-rail');panel.setAttribute('aria-label','Interface de pilotage');
  if(!panel.isConnected)document.body.append(panel);
   panel.innerHTML=`
@@ -1258,9 +1286,12 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  <button type="button" class="pilotage-tile" data-pilotage-view="permissions" data-folder-id="section:permissions" data-folder-name="Autorisations des services" data-folder-default="✦"><strong>Autorisations des services</strong></button>
  <button type="button" class="pilotage-tile" data-pilotage-view="spatial" data-folder-id="section:spatial" data-folder-name="Modifier les espaces flottants" data-folder-default="✧"><strong>Modifier les espaces flottants</strong></button>
  </div><section class="pilotage-expandable" id="pilotage-preserved" hidden><div class="pilotage-section-title">Pages conservées</div><div class="pilotage-dock-items" id="pilotage-dock-items" aria-live="polite"></div></section></div>`;
- const workspaceDock=document.createElement("aside");workspaceDock.id="mu-workspace-dock";workspaceDock.setAttribute("aria-label","Navigation entre les espaces ouverts");
+ const existingDocks=[...document.querySelectorAll("#mu-workspace-dock")];
+ const workspaceDock=existingDocks.shift()||document.createElement("aside");
+ existingDocks.forEach(duplicate=>duplicate.remove());
+ workspaceDock.id="mu-workspace-dock";workspaceDock.setAttribute("aria-label","Navigation entre les espaces ouverts");
  workspaceDock.innerHTML='<button type="button" class="mu-workspace-dock-home" data-dock-home aria-label="Centre de pilotage"><span class="mu-workspace-dock-icon">⌘</span><span class="mu-workspace-dock-label">Centre de pilotage</span></button><div class="mu-workspace-dock-divider" aria-hidden="true"></div><div class="mu-workspace-dock-items" id="mu-workspace-dock-items"></div>';
- document.body.append(workspaceDock);
+ if(!workspaceDock.isConnected||workspaceDock.parentElement!==document.body)document.body.append(workspaceDock);
  const workspaceDockItems=workspaceDock.querySelector("#mu-workspace-dock-items");
  const baseView=panel.querySelector('#pilotage-base-view'),mosaic=panel.querySelector('.pilotage-mosaic'),panelTitle=panel.querySelector('#pilotage-panel-title');
   const dock=panel.querySelector('#pilotage-dock-items'),preserved=panel.querySelector('#pilotage-preserved'),preservedTile=panel.querySelector('[data-pilotage-view="preserved"]'),count=panel.querySelector('#pilotage-count'),appsToggle=panel.querySelector('#app-picker-toggle');
@@ -1702,36 +1733,3 @@ client.auth.onAuthStateChange((_event,session)=>{
 <script src="/shared/universal-actions.js?v=20261213-2" defer></script>
 </body>
 </html>
-
-
-<style id="mon-univers-brand-title-emphasis">/* Titre de marque réduit à côté du logo. */
-.top .brand{align-items:center;gap:12px;}.top .brand strong{display:block;font-size:clamp(24px,2.6vw,30px)!important;font-weight:850!important;line-height:1!important;letter-spacing:.025em!important;text-transform:uppercase!important;white-space:nowrap!important;}
-@media(max-width:700px){.top .brand{gap:8px;}.top .brand strong{font-size:clamp(19px,4.8vw,24px)!important;letter-spacing:.015em!important;}}
-</style>
-
-<style id="pilotage-overview-type-adjustment">/* Texte agrandi dans toutes les tuiles du Centre de pilotage.
-   Les dimensions,marges,#pilotage-panel .pilotage-app-open strong,#pilotage-panel .pilotage-site-copy strong,#pilotage-panel .pilotage-more-apps strong{
-  font-size:clamp(16px,1.35vw,19px)!important;
-  line-height:1.25!important;
-}#pilotage-panel .pilotage-site-copy small,#pilotage-panel .pilotage-more-apps small{
-  font-size:13px!important;
-  line-height:1.4!important;
-}.control-main.is-overview>.command-hero .hero-copy h1{
-  font-size:1.08em!important;
-}.control-main.is-overview>.command-hero .hero-copy>p{
-  font-size:1.08em!important;
-  line-height:1.55!important;
-}
-@media(max-width:700px){#pilotage-panel .pilotage-app-open strong,#pilotage-panel .pilotage-site-copy strong,#pilotage-panel .pilotage-more-apps strong{
-    font-size:15px!important;
-  }#pilotage-panel .pilotage-site-copy small,#pilotage-panel .pilotage-more-apps small{
-    font-size:12px!important;
-  }
-}
-</style>
-
-
-
-<style id="mu-pilotage-tiles-click-recovery">
-</style>
-<link rel="stylesheet" href="/pilotage-base.css?v=14">
