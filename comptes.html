@@ -427,6 +427,7 @@ body[data-theme="light"] .profile{background:linear-gradient(110deg,#fff0fa,#eaf
 <style>.permission-panel{margin-top:18px;padding:18px;border:1px solid rgba(105,216,255,.28);border-radius:16px;background:linear-gradient(145deg,rgba(16,35,69,.9),rgba(7,17,39,.94));color:#dcecff}.permission-panel h3{margin:0 0 8px;color:#eff8ff}.permission-panel p{color:#a9bfdf;font-size:13px}.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.action-button{border:1px solid rgba(105,216,255,.3);border-radius:11px;padding:10px 14px;background:linear-gradient(100deg,#168eb9,#6958c7);color:white;font-weight:750;cursor:pointer}.action-button.secondary{background:rgba(18,36,68,.85);color:#c8eaff}</style>
 
 <style>.manual-connection-fallback{margin-top:14px;border:1px solid #6f8edb66;border-radius:14px;padding:12px 15px;background:#10203c66}.manual-connection-fallback summary{cursor:pointer;color:#a9dfff;font-weight:700}.manual-connection-fallback[open] summary{margin-bottom:12px}</style>
+<link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-1">
 </head><body data-theme="dark"><main class="page-shell"><header class="page-top"><div class="mu-page-brand"><img class="mu-page-logo" src="assets/logos/rodolphe-r-bleu.jpeg" alt="Logo officiel R bleu Rodolphe Torres Tirado"><div><small>Mon Univers · Espace personnel</small><h1>Mes connexions</h1></div></div><nav style="display:flex;gap:8px;flex-wrap:wrap"><a href="utilisateurs.html">Utilisateurs et accès</a><a href="index.html">← Retour à Mon Univers</a></nav></header><p class="page-intro">Retrouvez vos applications et tous vos comptes externes dans un seul espace centralisé, rattaché à votre compte Mon Univers.</p><section class="panel" id="comptes" style="margin-top:18px">
   <h2>Mes comptes personnels</h2><p>Vos accès administrateur aux applications principales de Mon Univers sont regroupés ici, sans créer un deuxième compte.</p>
   <div class="access-row"><div class="access-icon animated-mark">♙</div><div><strong>Administrateur principal</strong><span>Identité administrateur de référence</span><div class="admin-email">rodolphetorres@outlook.fr</div></div></div>
@@ -556,6 +557,7 @@ async function beginOfficialConnection(provider){
  const authWindow=window.open("about:blank","_blank");
  if(!authWindow){throw new Error("Autorisez les fenêtres contextuelles pour Mon Univers, puis relancez la connexion. Votre page Mon Univers restera ouverte.");}
  authWindow.document.write("<!doctype html><html lang='fr'><meta charset='utf-8'><title>Autorisation sécurisée</title><body style='margin:0;background:#09152e;color:#eef8ff;font:16px system-ui;display:grid;place-items:center;min-height:100vh'><p>Préparation de l’autorisation officielle…</p><script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-1" defer></script>
+<script src="/shared/universal-actions.js?v=20261213-1" defer></script>
 </body></html>");
  try{
   const response=await fetch("https://lsvfgknxxbhpsgptfxwt.supabase.co/functions/v1/service-connections",{
