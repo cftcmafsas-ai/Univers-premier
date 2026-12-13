@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--cyan:#73e8ff;--violet:#a18cff;--text:#f2faff;--muted:#c0d3eb;--line:rgba(143,220,255,.72)}
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
-body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--text);background:url('/Centre%20de%20pilotage.jpeg') center/cover fixed no-repeat}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--text);background:url('/assets/centre-pilotage-wallpaper.svg') center/cover fixed no-repeat}
 main{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:24px 0 56px;background:transparent}
 header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0 22px;background:transparent}
 .brand{display:flex;align-items:center;gap:13px}.brand img{width:48px;height:48px;object-fit:contain;border-radius:13px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase}.brand h1{margin:2px 0;font-size:clamp(23px,4vw,34px)}
@@ -45,7 +45,7 @@ a,.button{color:#eafaff;text-decoration:none}
 .order-actions button{width:32px;height:30px;border:1px solid rgba(143,220,255,.55);border-radius:9px;background:transparent;color:var(--text);cursor:pointer}
 .order-actions button:disabled{opacity:.3;cursor:not-allowed}
 .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
-.button.primary{border-color:var(--cyan);color:#061425;background:linear-gradient(100deg,#8feaff,#c1a8ff)}
+.button.primary{border-color:var(--cyan);color:#fff;background:transparent!important;box-shadow:none;text-shadow:0 0 10px rgba(115,232,255,.32)}
 .note{margin-top:15px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.space-list{grid-template-columns:1fr}.space-row{grid-template-columns:minmax(0,1fr) 170px}}
 @media(max-width:480px){main{width:calc(100% - 22px);padding-top:14px}.space-row{grid-template-columns:1fr}.space-edit{grid-template-columns:minmax(0,1fr) 72px}.fixed-tag{font-size:9px}}
@@ -55,7 +55,7 @@ a,.button{color:#eafaff;text-decoration:none}
 <main>
 <header>
  <div class="brand"><img src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><div><small>Centre de pilotage · Univers</small><h1>Mes espaces flottants</h1></div></div>
- <a class="back" href="index.html?pilotage=1">← Retour au pilotage</a>
+ 
 </header>
 <section class="hero">
  <div class="eyebrow">Organisation de votre mosaïque</div>
@@ -69,7 +69,7 @@ a,.button{color:#eafaff;text-decoration:none}
 <div class="list-heading"><div><h3>Applications disponibles</h3><p>Cochez les espaces à afficher dans la mosaïque.</p></div></div>
 <section id="space-list" class="space-list" aria-label="Liste des applications"></section>
 <div class="actions">
- <a class="back" href="index.html?pilotage=1">Annuler et retourner au pilotage</a>
+ 
  <button class="button primary" id="save" type="button">Enregistrer mes espaces</button>
 </div>
 <p class="note">Les préférences sont enregistrées dans le compte central Univers et restent disponibles sur vos autres appareils après reconnexion.</p>
