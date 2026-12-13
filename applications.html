@@ -824,7 +824,7 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
     if(!result.token_hash||result.type!=='magiclink'||!result.target)throw new Error('Le code de connexion inter-application est incomplet.');
     const target=new URL(result.target);
     if(app==='ma-gestion-web'){target.pathname='/gestion.html';target.search='';target.hash='';}
-    if(target.origin!==destination.origin)throw new Error('La destination de cette application ne correspond pas au site officiel.');
+    if(target.protocol!=='https:'||target.username||target.password)throw new Error('La destination sécurisée fournie par Univers est invalide.');
     const handoff=new URLSearchParams({token_hash:result.token_hash,type:result.type});target.hash=handoff.toString();
     window.location.assign(target.toString());
    }catch(error){
@@ -866,10 +866,10 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('mu-app-workspace')?.classList.contains('is-open'))workspaceClose?.click();});
  const requestedApp=new URLSearchParams(location.search).get('open');
  const appDestinations={
-  'espace-creatif':url=>url.hostname==='www.espace-creatif.rodolphetorrestirado.com',
+  'espace-creatif':url=>url.hostname==='espace-creatif.rodolphetorrestirado.com',
   'ma-musique':url=>url.hostname.replace(/^www\./,'')==='ma-musique.rodolphetorrestirado.com',
-  'go-pro':url=>url.hostname==='www.go-pro.rodolphetorrestirado.com',
-  'guerisseur-de-lame':url=>url.hostname==='www.guerisseur-dame.rodolphetorrestirado.com',
+  'go-pro':url=>url.hostname==='go-pro.rodolphetorrestirado.com',
+  'guerisseur-de-lame':url=>url.hostname==='guerisseur-dame.rodolphetorrestirado.com',
   'contact-intelligent':url=>url.hostname==='contact-intelligent.pages.dev',
   'nave-navigateur':url=>url.origin===location.origin&&url.pathname==='/navigateur.html'
  };
