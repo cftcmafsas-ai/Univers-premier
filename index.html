@@ -638,6 +638,15 @@ body.mu-page-window-open #cockpit>.control-main>.pilotage-scene{display:none!imp
 }
 </style>
 <link rel="stylesheet" href="/pilotage-base.css?v=16">
+<style id="mu-floating-spaces-many-layout">
+#pilotage-scene.has-many-spaces{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(175px,1fr))!important;grid-auto-rows:minmax(120px,auto)!important;align-content:start!important;gap:12px!important;height:auto!important;min-height:calc(100vh - 205px)!important;max-height:none!important;overflow:auto!important;padding:72px 20px 24px!important}
+#pilotage-scene.has-many-spaces .scene-heading{position:absolute!important;left:20px!important;top:18px!important}
+#pilotage-scene.has-many-spaces .scene-core{width:clamp(110px,12vw,170px)!important;opacity:.16!important;pointer-events:none!important}
+#pilotage-scene.has-many-spaces .scene-core-label{opacity:.28!important}
+#pilotage-scene.has-many-spaces .spatial-window{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;min-height:120px!important;max-height:170px!important;transform:none!important;grid-column:auto!important}
+#pilotage-scene.has-many-spaces .spatial-window:hover{transform:translateY(-4px)!important}
+@media(max-width:700px){#pilotage-scene.has-many-spaces{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;padding:62px 10px 18px!important;min-height:calc(100svh - 110px)!important}}
+</style>
 </head>
 <body>
 <div id="mu-dock-edge-glow" aria-hidden="true"></div>
@@ -1513,77 +1522,74 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
 
 
  const SPATIAL_PREF_KEY='mu-floating-spaces-v1';
+ const DEFAULT_FLOATING_SPACES=['cloud','management','browser','creative','music'];
+ let floatingSpacePrefs=window.__monUniversCentralPreferences?.floatingSpaces||null;
  let spatialPrefs={};
- try{spatialPrefs=JSON.parse(localStorage.getItem(SPATIAL_PREF_KEY)||'{}')||{};}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(SPATIAL_PREF_KEY)||'{}');spatialPrefs=saved?.positions||saved||{};}catch{}
  let spatialSelected=cards[0]||null;
- let spatialToolbar=null;
- const spatialOrder=()=>cards.slice().sort((a,b)=>(Number(spatialPrefs[a.dataset.appWindow]?.order)||0)-(Number(spatialPrefs[b.dataset.appWindow]?.order)||0));
- const saveSpatialPrefs=()=>{try{localStorage.setItem(SPATIAL_PREF_KEY,JSON.stringify(spatialPrefs));}catch(error){console.warn('Préférences des espaces flottants non enregistrées',error);}};
  const applySpatialPrefs=()=>{
   cards.forEach((card,index)=>{
    const pref=spatialPrefs[card.dataset.appWindow]||{};
    card.hidden=pref.hidden===true;
-   if(Number.isFinite(pref.x)&&Number.isFinite(pref.y)){
-    card.style.left=pref.x+'%';card.style.top=pref.y+'%';card.style.right='auto';card.style.bottom='auto';card.style.transform='none';
-   }
+   if(Number.isFinite(pref.x)&&Number.isFinite(pref.y)){card.style.left=pref.x+'%';card.style.top=pref.y+'%';card.style.right='auto';card.style.bottom='auto';card.style.transform='none';}
+   else ['left','top','right','bottom','transform'].forEach(prop=>card.style.removeProperty(prop));
    card.style.zIndex=String(Number.isFinite(pref.order)?pref.order:index+1);
   });
  };
- const buildSpatialToolbar=()=>{
-  if(spatialToolbar)return spatialToolbar;
-  spatialToolbar=document.createElement('div');spatialToolbar.id='spatial-editor-toolbar';spatialToolbar.setAttribute('role','group');spatialToolbar.setAttribute('aria-label','Modifier les espaces flottants');
-  const title=document.createElement('strong');title.className='spatial-editor-title';title.textContent='Modifier les espaces flottants';
-  const label=document.createElement('label');label.textContent='Espace';const select=document.createElement('select');select.id='spatial-editor-select';
-  cards.forEach(card=>{const option=document.createElement('option');option.value=card.dataset.appWindow;option.textContent=card.querySelector('strong')?.textContent||card.dataset.appWindow;select.append(option);});
-  label.append(select);
-  const visibleLabel=document.createElement('label');visibleLabel.className='spatial-editor-visible';const visible=document.createElement('input');visible.type='checkbox';visible.id='spatial-editor-visible';visibleLabel.append(visible,document.createTextNode('Afficher'));
-  const up=document.createElement('button');up.type='button';up.textContent='↑ Monter';
-  const down=document.createElement('button');down.type='button';down.textContent='↓ Descendre';
-  const reset=document.createElement('button');reset.type='button';reset.textContent='Réinitialiser';
-  const help=document.createElement('span');help.className='spatial-editor-help';help.textContent='Faites glisser les fenêtres pour les repositionner.';
-  spatialToolbar.append(title,label,visibleLabel,up,down,reset,help);scene.prepend(spatialToolbar);
-  const selected=()=>cards.find(card=>card.dataset.appWindow===select.value)||cards[0];
-  const sync=()=>{spatialSelected=selected();visible.checked=!!spatialSelected&&!spatialSelected.hidden;};
-  select.addEventListener('change',sync);
-  visible.addEventListener('change',()=>{const card=selected();if(!card)return;card.hidden=!visible.checked;spatialPrefs[card.dataset.appWindow]={...(spatialPrefs[card.dataset.appWindow]||{}),hidden:card.hidden};saveSpatialPrefs();});
-  const move=(direction)=>{const card=selected();if(!card)return;const ordered=spatialOrder(),index=ordered.indexOf(card),target=index+direction;if(target<0||target>=ordered.length)return;[ordered[index],ordered[target]]=[ordered[target],ordered[index]];ordered.forEach((item,i)=>{spatialPrefs[item.dataset.appWindow]={...(spatialPrefs[item.dataset.appWindow]||{}),order:i+1};item.style.zIndex=String(i+1);});saveSpatialPrefs();};
-  up.addEventListener('click',()=>move(1));down.addEventListener('click',()=>move(-1));
-  reset.addEventListener('click',()=>{spatialPrefs={};cards.forEach(card=>{card.hidden=false;['left','top','right','bottom','transform','zIndex'].forEach(prop=>card.style.removeProperty(prop));});saveSpatialPrefs();sync();});
-  sync();return spatialToolbar;
+ const saveSpatialPrefs=()=>{
+  const current=window.__monUniversCentralPreferences?.floatingSpaces||floatingSpacePrefs||{};
+  const value={...current,enabled:cards.map(card=>card.dataset.appWindow),positions:spatialPrefs};
+  floatingSpacePrefs=value;
+  try{localStorage.setItem(SPATIAL_PREF_KEY,JSON.stringify(value));}catch{}
+  if(typeof window.__monUniversSavePreference==='function')window.__monUniversSavePreference('floatingSpaces',value).then(()=>{window.__monUniversCentralPreferences={...(window.__monUniversCentralPreferences||{}),floatingSpaces:value};}).catch(error=>console.warn('Espaces flottants non enregistrés dans Univers',error));
  };
- const finishSpatialEditor=()=>{
-  document.body.classList.remove('mu-spatial-edit-open');
-  scene.classList.remove('is-space-editing');scene.hidden=true;if(commandBar)commandBar.hidden=true;
-  scene.querySelector('#scene-return')?.setAttribute('hidden','');
-  main.classList.remove('is-spatial-editor');main.classList.add('is-overview');
-  openPanel();
- };
- const openSpatialEditor=()=>{location.assign('espaces-flottants.html');return;
-  applySpatialPrefs();buildSpatialToolbar();spatialToolbar.hidden=false;
-  document.body.classList.add('mu-spatial-edit-open');
-  scene.hidden=false;scene.classList.add('is-space-editing');main.classList.add('is-spatial-editor');main.classList.remove('is-overview','has-full-page');
-  if(commandBar)commandBar.hidden=true;panel.classList.remove('is-open');headerToggle.setAttribute('aria-expanded','false');
-  const done=scene.querySelector('#scene-return');if(done){done.hidden=false;done.textContent='✓ Terminer la modification';}
-  const select=spatialToolbar.querySelector('#spatial-editor-select');if(select&&spatialSelected)select.value=spatialSelected.dataset.appWindow;
-  spatialToolbar.hidden=false;
- };
- scene.querySelector('#scene-return')?.addEventListener('click',finishSpatialEditor);
- cards.forEach(card=>{
-  if(card.dataset.spatialEditorBound==='1')return;card.dataset.spatialEditorBound='1';
-  card.addEventListener('pointerdown',event=>{
-   if(!scene.classList.contains('is-space-editing')||event.target.closest('button,a'))return;
-   event.preventDefault();spatialSelected=card;
-   const sceneRect=scene.getBoundingClientRect(),cardRect=card.getBoundingClientRect();
-   card.style.left=(cardRect.left-sceneRect.left)+'px';card.style.top=(cardRect.top-sceneRect.top)+'px';card.style.right='auto';card.style.bottom='auto';card.style.transform='none';
-   card.setPointerCapture?.(event.pointerId);
-   const startX=event.clientX,startY=event.clientY,startLeft=parseFloat(card.style.left)||0,startTop=parseFloat(card.style.top)||0;
-   const moveEvent=move=>{if(!card.hasPointerCapture?.(event.pointerId))return;const x=Math.max(0,Math.min(scene.clientWidth-card.offsetWidth,startLeft+move.clientX-startX));const y=Math.max(0,Math.min(scene.clientHeight-card.offsetHeight,startTop+move.clientY-startY));card.style.left=x+'px';card.style.top=y+'px';};
-   const endEvent=()=>{card.removeEventListener('pointermove',moveEvent);card.removeEventListener('pointerup',endEvent);card.removeEventListener('pointercancel',endEvent);const x=parseFloat(card.style.left)||0,y=parseFloat(card.style.top)||0;spatialPrefs[card.dataset.appWindow]={...(spatialPrefs[card.dataset.appWindow]||{}),x:x/Math.max(scene.clientWidth,1)*100,y:y/Math.max(scene.clientHeight,1)*100};saveSpatialPrefs();};
-   card.addEventListener('pointermove',moveEvent);card.addEventListener('pointerup',endEvent);card.addEventListener('pointercancel',endEvent);
-  });
- });
- document.addEventListener('click',event=>{if(scene.classList.contains('is-space-editing')){const card=event.target.closest('#pilotage-scene .spatial-window');if(card){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();}}},true);
- applySpatialPrefs();
+ function bindSpatialCard(card){
+  if(card.dataset.spatialBound==='1')return;
+  card.dataset.spatialBound='1';card.dataset.closed='false';
+  card.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openWindow(card);});
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openWindow(card);}});
+ }
+ function makeSpatialAppCard(config){
+  const card=document.createElement('article');card.className='spatial-window';card.dataset.appWindow=config.key;card.dataset.pageTitle=config.title;card.dataset.closed='false';card.tabIndex=0;
+  card.innerHTML='<div class="window-top"><span></span><span class="window-dots"><i></i><i></i><i></i></span></div><div class="window-icon"></div><strong></strong><small>Application de votre Univers</small>';
+  card.querySelector('.window-top span').textContent=config.title.toLocaleUpperCase('fr-FR');
+  card.querySelector('.window-icon').textContent=config.icon||'✧';card.querySelector('strong').textContent=config.title;
+  return card;
+ }
+ function syncFloatingSpaces(value){
+  const available=[...applicationConfigs.keys()];
+  const requested=Array.isArray(value?.enabled)?value.enabled.filter(key=>available.includes(key)):DEFAULT_FLOATING_SPACES;
+  const enabled=[...new Set(requested)];
+  const order=Array.isArray(value?.order)?value.order.filter(key=>enabled.includes(key)):enabled;
+  enabled.forEach(key=>{if(!order.includes(key))order.push(key);});
+  const labels=value?.labels&&typeof value.labels==='object'?value.labels:{};
+  const icons=value?.icons&&typeof value.icons==='object'?value.icons:{};
+  spatialPrefs=value?.positions&&typeof value.positions==='object'?value.positions:spatialPrefs;
+  for(const card of [...cards]){
+   if(enabled.includes(card.dataset.appWindow))continue;
+   if(activeCard===card)closeCurrentWindow();
+   card.remove();cards.splice(cards.indexOf(card),1);cardByKey.delete(card.dataset.appWindow);
+  }
+  for(const key of order){
+   const config=applicationConfigs.get(key);if(!config)continue;
+   let card=cardByKey.get(key);
+   if(!card){card=makeSpatialAppCard(config);cardByKey.set(key,card);cards.push(card);bindSpatialCard(card);}
+   const label=typeof labels[key]==='string'&&labels[key].trim()?labels[key].trim():config.title;
+   const icon=typeof icons[key]==='string'&&icons[key].trim()?icons[key].trim():config.icon||'✧';
+   card.dataset.pageTitle=label;card.querySelector('strong').textContent=label;card.querySelector('.window-icon').textContent=icon;card.querySelector('.window-top span').textContent=label.toLocaleUpperCase('fr-FR');
+   card.dataset.slot=String(order.indexOf(key)+1);
+   const returnButton=scene.querySelector('#scene-return');scene.insertBefore(card,returnButton||null);
+  }
+  const orderedCards=order.map(key=>cardByKey.get(key)).filter(Boolean);
+  cards.splice(0,cards.length,...orderedCards);
+  floatingSpacePrefs={...(value||{}),enabled:order};
+  scene.classList.toggle('has-many-spaces',cards.length>6);
+  applySpatialPrefs();
+ }
+ window.addEventListener('mon-univers-central-preferences-ready',event=>syncFloatingSpaces(event.detail?.floatingSpaces||{}));
+ if(window.__monUniversCentralPreferences)syncFloatingSpaces(window.__monUniversCentralPreferences.floatingSpaces||{});
+ else syncFloatingSpaces(floatingSpacePrefs||{enabled:DEFAULT_FLOATING_SPACES});
+ const openSpatialEditor=()=>{location.assign('espaces-flottants.html');};
  function navigatePilotage(key,tile){
    if(key==='apps'){if(tile?.id==='app-picker-toggle')return toggleAppList();openPanel();return toggleAppList(true);}
    if(key.startsWith('app:')){const card=cardByKey.get(key.slice(4));return card?openWindow(card):false;}
@@ -1648,7 +1654,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  });
   dock.addEventListener('click',event=>{if(event.target.closest('button'))return;const card=event.target.closest('[data-app-window],[data-page-card]');if(card)openWindow(card);});
  dock.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){const card=event.target.closest('[data-app-window],[data-page-card]');if(card){event.preventDefault();openWindow(card);}}});
- cards.forEach(card=>{card.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openWindow(card);});card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openWindow(card);}});card.dataset.closed='false';});
+ cards.forEach(bindSpatialCard);
  const workspaceBack=document.createElement('button');workspaceBack.type='button';workspaceBack.id='mu-workspace-back';workspaceBack.className='mu-workspace-back';workspaceBack.textContent='← Retour';workspaceBack.setAttribute('aria-label','Retour à Univers');workspaceBack.hidden=true;document.body.append(workspaceBack);workspaceBack.addEventListener('click',returnToPilotage);
  const workspaceClose=document.createElement('button');workspaceClose.type='button';workspaceClose.id='mu-workspace-close-current';workspaceClose.className='mu-workspace-close-current';workspaceClose.textContent='×';workspaceClose.setAttribute('aria-label','Fermer cette application');workspaceClose.title='Fermer l’application';workspaceClose.hidden=true;document.body.append(workspaceClose);workspaceClose.addEventListener('click',closeCurrentWindow);
  mosaic.querySelectorAll('.pilotage-tile[data-folder-id]').forEach(tile=>{const id=tile.getAttribute('data-folder-id');tile.dataset.folderId=id;});
