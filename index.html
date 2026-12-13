@@ -1857,7 +1857,8 @@ client.auth.onAuthStateChange((_event,session)=>{
 .app-frame-loading{display:none!important}
 .app-frame-error{position:absolute!important;inset:auto 14px 14px!important;z-index:6!important;max-height:34vh!important;overflow:auto!important;background:rgba(72,20,34,.94)!important;border-color:rgba(255,173,191,.65)!important}
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame{
- background:transparent!important;color-scheme:normal!important;
+ display:block!important;width:100%!important;height:calc(100% - 44px)!important;min-height:0!important;
+ background:transparent!important;color-scheme:normal!important;opacity:1!important;pointer-events:auto!important;
 }
 /* L’éditeur des espaces flottants est une vraie vue plein écran, au-dessus du cockpit et des bulles. */
 body.mu-spatial-edit-open{overflow:hidden!important}
