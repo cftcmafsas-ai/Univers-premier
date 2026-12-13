@@ -808,7 +808,7 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
     if(!response.ok)throw new Error(result.error||'La création de la connexion à '+(link.querySelector('h3')?.textContent||'l’application')+' a échoué.');
     if(!result.token_hash||result.type!=='magiclink'||!result.target)throw new Error('Le code de connexion inter-application est incomplet.');
     const target=new URL(result.target);
-    if(app==='ma-gestion-web'){target.pathname='/login.html';target.search='';target.hash='';}
+    if(app==='ma-gestion-web'){target.pathname='/gestion.html';target.search='';target.hash='';}
     if(target.origin!==destination.origin)throw new Error('La destination de cette application ne correspond pas au site officiel.');
     const handoff=new URLSearchParams({token_hash:result.token_hash,type:result.type});target.hash=handoff.toString();
     if(app==='go-pro'||app==='guerisseur-de-lame'){
