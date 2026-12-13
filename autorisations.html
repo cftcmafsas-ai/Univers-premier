@@ -462,6 +462,7 @@ input,select,textarea,button{background:transparent!important;backdrop-filter:no
 @media(max-width:600px){.dashboard-grid,.cards,.card-grid,.sections,.section-grid,.settings-grid,.users-grid,.employees-grid,.storage-grid,.permissions-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 </style>
+<link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-1">
 </head><body data-theme="dark"><main class="page-shell"><header class="page-top"><div class="mu-page-brand"><img class="mu-page-logo" src="assets/logos/rodolphe-r-bleu.jpeg" alt="Logo officiel R bleu Rodolphe Torres Tirado"><div><small>Mon Univers · Espace personnel</small><h1>Utilisateurs et autorisations</h1></div></div><nav style="display:flex;gap:8px;flex-wrap:wrap"><a href="stockage-central.html">Stockage central</a><a href="index.html">← Retour à Mon Univers</a></nav></header><p class="page-intro">Retrouvez les règles prévues pour les invitations, les accès et les autorisations par application.</p><section class="grid-two"><div class="panel" id="autorisations">
     <h2>Administration centrale des autorisations</h2>
     <p>Mon Univers pilote les droits de service de toutes les applications. Fifou dispose de son catalogue de capacités transversal.</p>
@@ -530,4 +531,5 @@ async function init(){
 client.auth.onAuthStateChange((_event,next)=>{session=next;if(next)init();else{root.replaceChildren();message('Session Mon Univers fermée.',true);}});
 init();
 </script>
-<script type="module" src="assets/i18n.js"></script></body></html>
+<script type="module" src="assets/i18n.js"></script><script src="/shared/universal-actions.js?v=20261213-1" defer></script>
+</body></html>
