@@ -269,3 +269,48 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app
   #mu-workspace-dock{transition:none!important}
   #mu-workspace-dock::before{animation:none!important;opacity:.46!important}
 }
+
+
+/* Dock Mon Univers — commandes transparentes et contour bleu électrique. */
+#mu-workspace-dock button,
+#mu-workspace-dock a,
+#mu-workspace-dock [role="button"]{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:1px solid rgba(75,205,255,.86)!important;
+  box-shadow:
+    inset 0 0 8px rgba(55,190,255,.13),
+    0 0 5px rgba(45,185,255,.22)!important;
+  transition:border-color .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+#mu-workspace-dock button:hover,
+#mu-workspace-dock button:focus-visible,
+#mu-workspace-dock button.is-current,
+#mu-workspace-dock a:hover,
+#mu-workspace-dock a:focus-visible,
+#mu-workspace-dock a.is-current,
+#mu-workspace-dock [role="button"]:hover,
+#mu-workspace-dock [role="button"]:focus-visible,
+#mu-workspace-dock [role="button"].is-current{
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:rgba(115,230,255,1)!important;
+  box-shadow:
+    inset 0 0 12px rgba(55,195,255,.24),
+    inset 0 0 22px rgba(35,155,255,.12),
+    0 0 9px rgba(45,195,255,.46)!important;
+}
+#mu-workspace-dock .mu-workspace-dock-icon{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:1px solid rgba(75,205,255,.78)!important;
+  box-shadow:inset 0 0 8px rgba(55,190,255,.15),0 0 5px rgba(45,185,255,.2)!important;
+}
+#mu-workspace-dock button:hover .mu-workspace-dock-icon,
+#mu-workspace-dock button:focus-visible .mu-workspace-dock-icon,
+#mu-workspace-dock button.is-current .mu-workspace-dock-icon{
+  background:transparent!important;
+  border-color:rgba(135,235,255,1)!important;
+  box-shadow:inset 0 0 12px rgba(55,195,255,.28),0 0 8px rgba(45,195,255,.42)!important;
+}
