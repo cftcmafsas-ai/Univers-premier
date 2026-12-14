@@ -713,26 +713,58 @@ html,body{max-width:100%;overflow-x:clip}
 }
 </style>
 <style id="mu-selected-app-iframe-fullsize-fix">
-/* Une fenêtre sélectionnée affiche l'application entière. La vignette 82px reste réservée au dock. */
-.spatial-window.is-selected{
- display:flex!important;
- flex-direction:column!important;
-}
-.spatial-window.is-selected>.window-top,
-.spatial-window.is-selected>strong{flex:0 0 auto!important}
-.spatial-window.is-selected .app-frame{
+/* Fenêtre active commune à toutes les applications : indépendante des vignettes du dock. */
+#cockpit>.control-main>.spatial-window.is-selected{
  display:block!important;
- flex:1 1 auto!important;
+ position:fixed!important;
+ inset:clamp(86px,10vh,118px) 16px 16px!important;
+ z-index:10020!important;
+ width:auto!important;
+ height:auto!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-width:none!important;
+ max-height:none!important;
+ margin:0!important;
+ padding:12px!important;
+ overflow:hidden!important;
+ transform:none!important;
+ box-sizing:border-box!important;
+}
+#cockpit>.control-main>.spatial-window.is-selected>.window-top{
+ position:relative!important;
+ z-index:2!important;
+ display:flex!important;
+ min-height:32px!important;
+ margin:0!important;
+}
+#cockpit>.control-main>.spatial-window.is-selected>.window-icon,
+#cockpit>.control-main>.spatial-window.is-selected>strong,
+#cockpit>.control-main>.spatial-window.is-selected>small{display:none!important}
+#cockpit>.control-main>.spatial-window.is-selected>.app-frame{
+ display:block!important;
+ position:absolute!important;
+ inset:48px 0 0!important;
+ z-index:1!important;
  width:100%!important;
  height:auto!important;
+ min-width:0!important;
  min-height:0!important;
+ max-width:none!important;
  max-height:none!important;
+ margin:0!important;
+ padding:0!important;
+ flex:none!important;
  box-sizing:border-box!important;
  opacity:1!important;
  pointer-events:auto!important;
  border:0!important;
- border-radius:12px!important;
+ border-radius:0 0 12px 12px!important;
  background:transparent!important;
+}
+@media(max-width:700px){
+ #cockpit>.control-main>.spatial-window.is-selected{inset:72px 6px 6px!important;padding:8px!important}
+ #cockpit>.control-main>.spatial-window.is-selected>.app-frame{inset:42px 0 0!important}
 }
 </style>
 </head>
@@ -1407,7 +1439,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   "guerisseur-de-lame":"https://guerisseur-dame.rodolphetorrestirado.com/",
   "mon-entreprise":"https://mon-entreprise.pages.dev/",
   "contact-intelligent":"https://contact-intelligent.pages.dev/",
-  "mon-univers-agenda":"https://univers.rodolphetorrestirado.com/agenda.html",
+  "mon-univers-agenda":"https://mon-univers.rodolphetorrestirado.com/agenda.html",
   "nave-messagerie":"https://univers.rodolphetorrestirado.com/messagerie/",
   "nave-navigateur":"https://univers.rodolphetorrestirado.com/navigateur.html"
  });
