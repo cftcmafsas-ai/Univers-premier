@@ -1072,16 +1072,14 @@ logoutButton?.addEventListener('click',async()=>{
  try{
   // Informer les autres onglets Univers ouverts sur cette origine.
   centralSignoutChannel?.postMessage({type:'MU_CENTRAL_SIGNOUT'});
-  // Propager la déconnexion à toutes les applications du domaine officiel ouvertes dans un cadre intégré.
+  // Propager la déconnexion à toutes les applications intégrées, quel que soit leur domaine d’hébergement.
   const signoutTargets=[];
-  document.querySelectorAll('iframe').forEach(frame=>{
+  document.querySelectorAll('iframe.app-frame').forEach(frame=>{
+   if(!frame.closest('.spatial-window')?.dataset.pageAppSlug)return;
    try{
     const origin=new URL(frame.src,location.href).origin;
-    const host=new URL(origin).hostname;
-    if(host==='rodolphetorrestirado.com'||host.endsWith('.rodolphetorrestirado.com')){
-     frame.contentWindow?.postMessage({type:'MU_CENTRAL_SIGNOUT'},origin);
-     signoutTargets.push(frame);
-    }
+    frame.contentWindow?.postMessage({type:'MU_CENTRAL_SIGNOUT'},origin);
+    signoutTargets.push(frame);
    }catch{}
   });
   // Laisser les pages intégrées traiter le message avant de quitter la session centrale.
