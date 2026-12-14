@@ -1408,7 +1408,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
  const baseView=panel.querySelector('#pilotage-base-view'),appsView=panel.querySelector('#pilotage-apps-view'),mosaic=panel.querySelector('.pilotage-mosaic'),panelTitle=panel.querySelector('#pilotage-panel-title');
   const dock=panel.querySelector('#pilotage-dock-items'),preserved=panel.querySelector('#pilotage-preserved'),appsToggle=panel.querySelector('#app-picker-toggle');
   const appConfig={
-  cloud:{title:'Univers nuage',icon:'☁',slug:'mon-nuage',url:'https://mon-nuage-photo-messagerie.pages.dev/'},
+  cloud:{title:'Univers nuage',icon:'☁',slug:'mon-nuage',url:'https://prototype-initial-app-shell.mon-nuage-photo-messagerie.pages.dev/'},
   management:{title:'Univers gestion',icon:'⌘',slug:'ma-gestion-web',url:'https://univers-gestion.rodolphetorrestirado.com/gestion.html'},
   browser:{title:'Univers Nav',icon:'◉',url:'navigateur.html'},
   creative:{title:'Univers espace créatif',icon:'✧',slug:'espace-creatif',url:'https://espace-creatif.rodolphetorrestirado.com/'},
@@ -1416,7 +1416,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
   tv:{title:'Univers films et séries',icon:'▶',slug:'univers-films-series',url:'https://mon-appli-tv.pages.dev/'},
   company:{title:'Univers entreprise',icon:'⌂',slug:'mon-entreprise',url:'https://mon-entreprise.pages.dev/'},
   contacts:{title:'Univers contact intelligent',icon:'◎',slug:'contact-intelligent',url:'https://contact-intelligent.pages.dev/'},
-  agenda:{title:'Univers calendrier',icon:'☾',slug:'mon-univers-agenda',url:'https://mon-univers.rodolphetorrestirado.com/agenda.html'},
+  agenda:{title:'Univers calendrier',icon:'☾',slug:'mon-univers-agenda',url:'https://univers.rodolphetorrestirado.com/agenda.html'},
   assistant:{title:'Intelligence artificielle de l’Univers',icon:'✦',url:'assistant.html?v=20261212-6'},
   gopro:{title:'GoPro',icon:'✦',slug:'go-pro',url:'https://go-pro.rodolphetorrestirado.com/'},
   healer:{title:'Guérisseur de l’Âme',icon:'❀',slug:'guerisseur-de-lame',url:'https://guerisseur-dame.rodolphetorrestirado.com/'}
@@ -1609,7 +1609,7 @@ const cards=[...scene.querySelectorAll('[data-app-window]')],cardByKey=new Map(c
     const ids=[...new Set((accessRows||[]).map(row=>row.app_id).filter(Boolean))];
     if(!ids.length){empty('Aucune nouvelle application intégrée pour le moment.');return;}
     const {data:registeredApps,error:appsError}=await central.from('managed_apps').select('id,slug,name,base_url').in('id',ids).order('name');if(appsError)throw appsError;
-    const excluded=new Set(['mon-nuage','mon-univers-tv','univers-films-series','ma-gestion-web','ma-musique','espace-creatif','mon-univers-agenda','go-pro','guerisseur-de-lame','mon-univers','contact-intelligent','mon-entreprise','nave-navigateur']);
+    const excluded=new Set(['mon-nuage','mon-univers-tv','univers-films-series','ma-gestion-web','ma-musique','espace-creatif','mon-univers-agenda','go-pro','guerisseur-de-lame','mon-univers','contact-intelligent','mon-entreprise','nave-navigateur','nave-messagerie','univers-nave','univers-navigateur','nave']);
     const items=(registeredApps||[]).filter(item=>item.slug&&!excluded.has(item.slug)&&item.base_url);
     if(!items.length){empty('Aucune nouvelle application intégrée pour le moment.');return;}
     items.forEach(item=>{const config={key:'added:'+item.slug,title:item.name||item.slug,icon:'✧',slug:item.slug,url:item.base_url};applicationConfigs.set(config.key,config);makeApplicationTile(config,target);});
