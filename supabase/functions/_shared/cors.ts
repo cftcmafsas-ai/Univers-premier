@@ -3,6 +3,7 @@ export const ALLOWED_ORIGINS = new Set([
   "https://nave-navigateur.rodolphetorrestirado.com",
   "https://nave-messagerie.rodolphetorrestirado.com",
   "https://mon-nuage.rodolphetorrestirado.com",
+  "https://mon-nuage-photo-messagerie.pages.dev",
   "https://ma-gestion-web.rodolphetorrestirado.com",
   "https://espace-creatif.rodolphetorrestirado.com",
   "https://ma-musique.rodolphetorrestirado.com",
