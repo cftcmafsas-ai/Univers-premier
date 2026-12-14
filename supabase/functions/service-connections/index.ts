@@ -6,6 +6,8 @@ const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const BASE = "https://mon-univers.rodolphetorrestirado.com";
 const CALLBACK = BASE + "/connexion-services.html";
 const ORIGINS = new Set([BASE,"https://www.mon-univers.rodolphetorrestirado.com","https://mon-nuage.rodolphetorrestirado.com","https://ma-gestion-web.rodolphetorrestirado.com","https://ma-musique.rodolphetorrestirado.com","https://espace-creatif.rodolphetorrestirado.com","https://nave-messagerie.rodolphetorrestirado.com","https://nave-navigateur.rodolphetorrestirado.com","https://calendrier-egyptien.pages.dev"]);
+  "https://univers.rodolphetorrestirado.com",
+  "https://www.univers.rodolphetorrestirado.com",
 type Provider = {label:string; clientId:()=>string; clientSecret:()=>string; authorize:string; token:string; scopes:string[]; clientParam:string; tokenAuth?:"body"|"basic"; profile:(token:string)=>Promise<{id:string;label:string}>};
 const env=(key:string)=>Deno.env.get(key)?.trim()||"";
 const providers:Record<string,Provider>={
