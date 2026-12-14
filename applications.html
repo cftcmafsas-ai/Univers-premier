@@ -465,7 +465,7 @@ main,.shell,.page-shell,.apps,.section-head,.top,.page-top,.hero,.app,.app-link,
     <a class="app app-link" data-app-slug="contact-intelligent" href="https://contact-intelligent.pages.dev/"><div class="app-icon">◎</div><h3>Univers contact intelligent</h3><p>Votre mémoire relationnelle, vos fiches, échanges et documents.</p><div class="status"><i class="dot"></i>Ouvrir dans Univers</div></a>
     <a class="app app-link" data-app-slug="mon-entreprise" href="https://mon-entreprise.pages.dev/"><div class="app-icon">⌂</div><h3>Univers entreprise</h3><p>Votre espace de pilotage de l’entreprise.</p><div class="status"><i class="dot"></i>Ouvrir dans Univers</div></a>
     <a class="app app-link" data-app-slug="mon-univers-agenda" href="https://calendrier-egyptien.pages.dev/"><div class="app-icon">☾</div><h3>Univers calendrier</h3><p>Votre agenda et vos rendez-vous centralisés.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
-    <a class="app app-link" href="https://mon-univers.rodolphetorrestirado.com/navigateur.html"><div class="app-icon">◉</div><h3>Univers Nave</h3><p>Votre navigateur intégré à la session centrale.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
+    <a class="app app-link" href="https://univers.rodolphetorrestirado.com/navigateur.html"><div class="app-icon">◉</div><h3>Univers Nav</h3><p>Votre navigateur intégré à la session centrale.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
     <a class="app app-link" href="https://mon-appli-tv.pages.dev/"><div class="app-icon">▶</div><h3>Univers films et séries</h3><p>Votre espace cinéma, télévision et séries avec FIFOU.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
     <a class="app app-link" data-app-slug="go-pro" href="https://go-pro.rodolphetorrestirado.com/"><div class="app-icon">✦</div><h3>GoPro</h3><p>Votre espace professionnel et vos outils.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
     <a class="app app-link" data-app-slug="guerisseur-de-lame" href="https://guerisseur-dame.rodolphetorrestirado.com/"><div class="app-icon">❀</div><h3>Guérisseur de l’Âme</h3><p>Votre espace spirituel et d’accompagnement.</p><div class="status"><i class="dot"></i>Ouvrir l’application</div></a>
@@ -656,7 +656,7 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
  if(oauthChannel)oauthChannel.addEventListener('message',event=>{void handleServiceOAuthReturn(event.data||{});});
  window.addEventListener('message',event=>{
   if(event.source!==oauthPopup)return;
-  if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(event.origin))return;
+  if(!['https://univers.rodolphetorrestirado.com','https://www.univers.rodolphetorrestirado.com'].includes(event.origin))return;
   void handleServiceOAuthReturn(event.data||{});
  });
  async function loadConnectedApps(){
@@ -908,7 +908,7 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
  loadConnectedServices();
 })();
 </script>
-<script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-1" defer></script>
+<script src="https://univers.rodolphetorrestirado.com/window-manager.js?v=20261206-1" defer></script>
 <script type="module" src="assets/i18n.js"></script>
 <script src="/shared/universal-actions.js?v=20261213-1" defer></script>
 </body></html>
