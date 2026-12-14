@@ -52,3 +52,7 @@ verify_jwt = true
 # Moteur central de détection des doublons exacts et des dossiers identiques (analyse en lecture seule).
 [functions.duplicate-engine]
 verify_jwt = true
+
+# Messagerie interne de Mon Nuage : le JWT est vérifié dans la fonction via auth.getUser.
+[functions.mon-nuage-messaging-hub]
+verify_jwt = true
