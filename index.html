@@ -712,6 +712,22 @@ html,body{max-width:100%;overflow-x:clip}
  body:has(#pilotage-panel.is-open) #mu-dock-edge-glow{display:block!important;visibility:visible!important;opacity:.16!important;width:1px!important;box-shadow:0 0 2px rgba(75,205,255,.42)!important}
 }
 </style>
+<style id="mu-selected-app-iframe-fullsize-fix">
+/* Une fenêtre sélectionnée affiche l'application entière. La vignette 82px reste réservée au dock. */
+.spatial-window.is-selected .app-frame{
+ display:block!important;
+ width:100%!important;
+ height:calc(100% - 54px)!important;
+ min-height:0!important;
+ max-height:none!important;
+ box-sizing:border-box!important;
+ opacity:1!important;
+ pointer-events:auto!important;
+ border:0!important;
+ border-radius:12px!important;
+ background:transparent!important;
+}
+</style>
 </head>
 <body>
 <div id="mu-dock-edge-glow" aria-hidden="true"></div>
