@@ -1031,8 +1031,13 @@ try{await loadSettings();await loadQueue();}catch(e){status.textContent=e.messag
 \n
 <script type="module">
 const supabase=await window.__muGetSupabaseClient();
-const centralSessionBridge=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-session-bridge-v1'):null;
-const centralSignoutChannel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('mu-central-signout-v1'):null;
+let centralSessionBridge=null,centralSignoutChannel=null;
+try{
+ if(typeof BroadcastChannel!=='undefined'){
+  centralSessionBridge=new BroadcastChannel('mu-central-session-bridge-v1');
+  centralSignoutChannel=new BroadcastChannel('mu-central-signout-v1');
+ }
+}catch(error){console.warn('Canaux inter-onglets indisponibles ; le transfert direct de session reste actif.',error);}
 centralSignoutChannel?.addEventListener('message',async event=>{
  if(event.data?.type!=='MU_CENTRAL_SIGNOUT')return;
  try{await supabase.auth.signOut({scope:'local'});}catch(error){console.warn('Déconnexion de cet onglet Univers impossible :',error);}
