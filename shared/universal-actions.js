@@ -134,7 +134,7 @@ function showManagementRecord(row,x,y){
  item("Partager la fiche","share",async t=>{const text=String(t?.innerText||"Fiche Univers gestion");if(navigator.share)await navigator.share({title:"Fiche Univers gestion",text});else await clipboard(text);});
  item("Imprimer la fiche","print",()=>window.print());
  sep();item("Supprimer","delete",()=>window.del?.(id,index),{danger:true});
- addExtendedCommands(["delete"]);place(x,y);return true;
+ addExtendedCommands(["delete","properties"]);place(x,y);return true;
 }
 function show(e,x,y){
  hide();
