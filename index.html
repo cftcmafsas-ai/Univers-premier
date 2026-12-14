@@ -704,6 +704,13 @@ html,body{max-width:100%;overflow-x:clip}
  #pilotage-panel .pilotage-app-groups{grid-template-columns:minmax(0,1fr)!important}
  #pilotage-panel .pilotage-app-group:nth-child(n){grid-column:1/-1!important}
 }
+/* Le dock illustré ne doit plus déborder sur les petits écrans : seul le repère lumineux reste discret dans le Centre ouvert. */
+#mu-dock-edge-glow{box-shadow:0 0 7px rgba(75,205,255,1),0 0 16px rgba(0,190,255,.98),0 0 30px rgba(35,165,255,.72)!important}
+@media(max-width:700px){
+ #mu-workspace-dock{display:none!important;visibility:hidden!important;pointer-events:none!important}
+ #mu-dock-edge-glow{display:none!important;visibility:hidden!important;opacity:0!important}
+ body:has(#pilotage-panel.is-open) #mu-dock-edge-glow{display:block!important;visibility:visible!important;opacity:.16!important;width:1px!important;box-shadow:0 0 2px rgba(75,205,255,.42)!important}
+}
 </style>
 </head>
 <body>
