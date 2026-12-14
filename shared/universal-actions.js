@@ -93,6 +93,7 @@ if(kind==="paste"&&navigator.clipboard?.readText&&!e.readOnly&&!e.disabled){
 async function saveAs(e){const a=e?.closest?.("a[href]"),url=e?.dataset?.downloadUrl||e?.dataset?.fileUrl||a?.href;if(url&&url!==location.href){const d=document.createElement("a");d.href=url;d.download=e.dataset?.fileName||a?.download||"";d.rel="noopener";d.click();return;}const v=String(window.getSelection?.()||e?.innerText||document.title+"\\n"+location.href);const blob=new Blob([v],{type:"text/plain;charset=utf-8"});const d=document.createElement("a");d.href=URL.createObjectURL(blob);d.download=(e?.dataset?.fileName||"document").replace(/[\\\\/:*?"<>|]/g,"_")+".txt";d.click();setTimeout(()=>URL.revokeObjectURL(d.href),1000);}
 async function share(e){const a=e?.closest?.("a[href]"),data={title:document.title,url:a?.href||location.href,text:(e?.innerText||"").slice(0,400)};if(navigator.share){await navigator.share(data);return;}await clipboard(data.url);}
 window.MUCommandHandlers=window.MUCommandHandlers||Object.create(null);
+window.MUCommandAvailability=window.MUCommandAvailability||Object.create(null);
 window.MURegisterCommand=window.MURegisterCommand||function(name,handler){if(typeof name==="string"&&/^[a-z][a-zA-Z0-9]*$/.test(name)&&typeof handler==="function")window.MUCommandHandlers[name]=handler;};
 function runCommand(name,e){
  const handler=window.MUCommandHandlers?.[name];
@@ -114,7 +115,9 @@ function addExtendedCommands(skip=[]){
  for(const [label,iconName,name] of definitions){
   if(skip.includes(name))continue;
   const builtIn=name==="refresh"||(name==="back"&&history.length>1)||(name==="send"&&typeof navigator.share==="function");
-  const enabled=builtIn||typeof window.MUCommandHandlers?.[name]==="function";
+  const capability=window.MUCommandAvailability?.[name];
+  const applicable=typeof capability==="function"?Boolean(capability(target)):true;
+  const enabled=builtIn||(typeof window.MUCommandHandlers?.[name]==="function"&&applicable);
   item(label,iconName,t=>runCommand(name,t),{disabled:!enabled,reason:"Cette commande sera active lorsque l’application proposera cette action pour l’élément sélectionné."});
  }
 }
