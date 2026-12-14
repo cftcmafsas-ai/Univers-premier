@@ -129,9 +129,44 @@ function show(e,x,y){
 }
 decorate();
 new MutationObserver(rs=>rs.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)decorate(n);}))).observe(document.documentElement,{childList:true,subtree:true});
-const contextTargets="input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true],a[href],[data-file],[data-file-id],[data-folder],[data-folder-id],[data-record],[data-record-id],#app [data-mg-record][data-mg-index],.file-item,.folder-item,.document-item,.record-item,[role=treeitem],main,article,.panel,.card";
-document.addEventListener("contextmenu",e=>{if(menu.contains(e.target))return;const t=e.target.closest?.(contextTargets);if(!t)return;e.preventDefault();show(t,e.clientX,e.clientY);});
-document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||menu.contains(e.target))return;const t=e.target.closest?.(contextTargets);if(!t)return;clearTimeout(timer);const x=e.clientX,y=e.clientY;timer=setTimeout(()=>show(t,x,y),560);},{passive:true});
+const contextTargets="input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true],a[href],button,[role=button],[data-file],[data-file-id],[data-folder],[data-folder-id],[data-record],[data-record-id],#app [data-mg-record][data-mg-index],.file-item,.folder-item,.document-item,.record-item,[role=treeitem],main,article,.panel,.card";
+let lastSyntheticContext=null;
+function isDuplicateContext(target,eventTarget){
+ if(!lastSyntheticContext||Date.now()-lastSyntheticContext.at>900)return false;
+ const previous=lastSyntheticContext.target;
+ return previous===target||previous?.contains?.(eventTarget)||target?.contains?.(previous);
+}
+document.addEventListener("contextmenu",e=>{
+ if(menu.contains(e.target))return;
+ const t=e.target.closest?.(contextTargets);
+ if(!t)return;
+ e.preventDefault();
+ if(isDuplicateContext(t,e.target))return;
+ show(t,e.clientX,e.clientY);
+});
+document.addEventListener("pointerdown",e=>{
+ if((e.pointerType!=="touch"&&e.pointerType!=="pen")||menu.contains(e.target))return;
+ const t=e.target.closest?.(contextTargets);
+ if(!t)return;
+ clearTimeout(timer);
+ const x=e.clientX,y=e.clientY;
+ timer=setTimeout(()=>{
+  lastSyntheticContext={target:t,at:Date.now()};
+  show(t,x,y);
+ },560);
+},{passive:true});
 ["pointerup","pointercancel","pointermove"].forEach(n=>document.addEventListener(n,()=>clearTimeout(timer),{passive:true}));
-document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target))hide();});document.addEventListener("keydown",e=>{if(e.key==="Escape")hide();});window.addEventListener("resize",hide);window.addEventListener("scroll",hide,true);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){hide();return;}
+ if(e.key!=="ContextMenu"&&!(e.shiftKey&&e.key==="F10"))return;
+ const active=document.activeElement;
+ const t=active?.closest?.(contextTargets)||active;
+ if(!t||t===document.body)return;
+ e.preventDefault();
+ lastSyntheticContext={target:t,at:Date.now()};
+ const rect=t.getBoundingClientRect();
+ show(t,rect.left+16,rect.top+16);
+});
+document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target))hide();});
+window.addEventListener("resize",hide);window.addEventListener("scroll",hide,true);
 })();
