@@ -212,9 +212,48 @@
       wireClonedCard(clone);targetNode.after(clone);refresh();
     }
 
+    async function resetPilotageAppsLogo(node){
+      const id=node.dataset.folderId,key=catalogKey(id);
+      const current=folderCatalog[key]||{id,name:node.dataset.folderName||"Mes applications",deleted:false};
+      const previousIcon=[current.icon,values[id]].find(icon=>icon?.kind==="file")||current.icon||values[id]||null;
+      if(!current.icon&&!values[id])return;
+      await save(id,null);
+      const next={...folderCatalog,[key]:{...current,icon:null,updatedAt:new Date().toISOString()}};
+      await saveFolderCatalog(next);
+      if(previousIcon?.kind!=="file"||!previousIcon.path)return;
+      const expectedPrefix=userId+"/"+appSlug+"/folder-customizations/"+safeSegment(id)+"/";
+      if(!previousIcon.path.startsWith(expectedPrefix))return;
+      const indexed=await client.from("storage_file_index").select("id,metadata")
+        .eq("owner_id",userId).eq("app_slug",appSlug).eq("canonical_path",previousIcon.path).maybeSingle();
+      if(indexed.error)throw indexed.error;
+      if(!indexed.data||indexed.data.metadata?.purpose!=="folder-medallion")return;
+      const replicas=await client.from("storage_file_replicas").select("id,bucket_id,object_path")
+        .eq("owner_id",userId).eq("file_id",indexed.data.id);
+      if(replicas.error)throw replicas.error;
+      if(replicas.data?.length>1)return;
+      if(replicas.data?.length===1){
+        const replica=replicas.data[0];
+        if(replica.bucket_id!==BUCKET||replica.object_path!==previousIcon.path)return;
+      }
+      const removed=await client.storage.from(BUCKET).remove([previousIcon.path]);
+      if(removed.error)throw removed.error;
+      if(replicas.data?.length===1){
+        const replicaDeleted=await client.from("storage_file_replicas").delete().eq("owner_id",userId).eq("id",replicas.data[0].id);
+        if(replicaDeleted.error)throw replicaDeleted.error;
+      }
+      const indexDeleted=await client.from("storage_file_index").delete().eq("owner_id",userId).eq("id",indexed.data.id);
+      if(indexDeleted.error)throw indexDeleted.error;
+    }
+
     async function render(node){
       const id=node.dataset.folderId;if(!id)return;applyFolderRecord(node);
       const isPilotageTile=node.matches(".pilotage-tile[data-pilotage-view]");
+      const isFixedAppsLogo=appSlug==="mon-univers"&&isPilotageTile&&id==="section:apps";
+      if(isFixedAppsLogo&&!node.dataset.muFixedAppsLogoReset){
+        node.dataset.muFixedAppsLogoReset="1";
+        try{await resetPilotageAppsLogo(node);}
+        catch(error){console.warn("Nettoyage de l’ancien visuel de Mes applications",error);}
+      }
       const medallions=Array.from(node.querySelectorAll(".mu-folder-medallion"));
       let medallion=medallions[0]||null;
       medallions.slice(1).forEach(extra=>extra.remove());
@@ -225,7 +264,11 @@
         medallion=document.createElement(isPilotageTile?"span":"button");medallion.className="mu-folder-medallion";
         (node.querySelector("[data-folder-medallion-slot]")||node).append(medallion);
       }
-      if(isPilotageTile){
+      if(isFixedAppsLogo){
+        medallion.classList.add("is-fixed-logo");
+        medallion.removeAttribute("role");medallion.removeAttribute("tabindex");
+        medallion.setAttribute("aria-hidden","true");medallion.removeAttribute("title");
+      }else if(isPilotageTile){
         medallion.setAttribute("role","button");medallion.setAttribute("tabindex","0");
         medallion.setAttribute("aria-label","Choisir ou modifier le visuel de "+(node.dataset.folderName||folderTitle(node).textContent.trim()||"cette tuile"));
         medallion.title="Choisir ou modifier la photo";
@@ -245,6 +288,12 @@
 
     async function paint(button, item, fallback) {
       button.replaceChildren();
+      const fixedLogo=button.closest(".pilotage-tile[data-folder-logo]")?.dataset.folderLogo;
+      if(fixedLogo){
+        const image=document.createElement("img");
+        image.alt="";image.loading="eager";image.decoding="async";image.draggable=false;image.src=fixedLogo;
+        button.append(image);return;
+      }
       const visual = item ? iconFor(item) : fallback;
       if (item?.kind === "file" && String(item.mimeType || "").startsWith("image/")) {
         const image = document.createElement("img");

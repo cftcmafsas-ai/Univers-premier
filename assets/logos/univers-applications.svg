@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Univers — applications</title>
+<defs>
+ <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75f2ff"/><stop offset="1" stop-color="#4288ff"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8a2ff"/><stop offset="1" stop-color="#8763ff"/></linearGradient>
+ <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9fd6"/><stop offset="1" stop-color="#d85cff"/></linearGradient>
+ <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bf4d1"/><stop offset="1" stop-color="#3fc7ae"/></linearGradient>
+</defs>
+<g stroke="#fff" stroke-opacity=".92" stroke-width="2">
+ <rect x="13" y="13" width="43" height="43" rx="12" fill="url(#a)"/>
+ <rect x="72" y="13" width="43" height="43" rx="12" fill="url(#b)"/>
+ <rect x="13" y="72" width="43" height="43" rx="12" fill="url(#c)"/>
+ <rect x="72" y="72" width="43" height="43" rx="12" fill="url(#d)"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M25 35h19M34.5 25.5v19"/>
+ <path d="M84 26h19v18H84zM88 31h11M88 36h7"/>
+ <path d="M25 86h19v15H25zM29 81h11"/>
+ <path d="M84 87l9-5 9 5v10l-9 5-9-5zM93 82v20"/>
+</g>
+</svg>

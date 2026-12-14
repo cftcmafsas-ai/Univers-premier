@@ -62,23 +62,25 @@ body.mu-page-window-open .shell>.top,
 body.mu-page-window-open .shell>header,
 body.mu-page-window-open #pilotage-toggle{display:none!important}
 body.mu-page-window-open #cockpit{
- position:fixed!important;inset:0!important;z-index:11000!important;width:100vw!important;height:100dvh!important;
+ position:fixed!important;inset:0!important;z-index:11000!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
  max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;
 }
-body.mu-page-window-open #cockpit,
 body.mu-page-window-open #cockpit>.control-main,
 body.mu-page-window-open #cockpit>.control-main.has-full-page{
  position:fixed!important;inset:0!important;z-index:11001!important;
- width:100vw!important;height:100dvh!important;min-width:0!important;min-height:0!important;
- max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
 }
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected{
  position:fixed!important;inset:0!important;z-index:11002!important;
- display:flex!important;flex-direction:column!important;width:100vw!important;height:100dvh!important;
+ display:flex!important;flex-direction:column!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
  margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
 }
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.window-top,
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.window-icon,
@@ -86,24 +88,11 @@ body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>stro
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>small,
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.window-actions{display:none!important}
 body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame{
- display:block!important;flex:1 1 auto!important;width:100%!important;height:100%!important;
- min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;background:#071326!important;
+ display:block!important;flex:1 1 auto!important;align-self:stretch!important;
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
 }
-body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame-loading,
-body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame-loading{margin:auto!important}
-
-/* Fond commun du dock et transparence des fenêtres d’applications. */
-body.mu-page-window-open #cockpit>.control-main,
-body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected,
-body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame{
- background:transparent!important;background-color:transparent!important;
-}
-body.mu-page-window-open #cockpit>.control-main>.spatial-window.is-selected>.app-frame{
- border:0!important;box-shadow:none!important;
-}
-
-
 
 /* Dock Mon Univers — bloc unique, aligné sur l'effet néon de Ma Gestion Web. */
 #mu-workspace-dock{
