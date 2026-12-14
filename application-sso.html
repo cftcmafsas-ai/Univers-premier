@@ -32,7 +32,7 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
   let accessToken=data.session?.access_token||null;
   if(!accessToken&&typeof BroadcastChannel!=='undefined'){
    accessToken=await new Promise(resolve=>{
-    const channel=new BroadcastChannel('mu-central-session-bridge-v1'),nonce=crypto.randomUUID();let done=false;
+    const channel=new BroadcastChannel('mu-central-session-bridge-v1'),nonce=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2);let done=false;
     const finish=value=>{if(done)return;done=true;clearTimeout(timer);channel.close();resolve(value);};
     const timer=setTimeout(()=>finish(null),12000);
     channel.addEventListener('message',event=>{const packet=event.data||{};if(packet.type==='MU_CENTRAL_SESSION_RESPONSE'&&packet.nonce===nonce&&typeof packet.access_token==='string')finish(packet.access_token);});
