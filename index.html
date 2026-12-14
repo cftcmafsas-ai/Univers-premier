@@ -1485,7 +1485,7 @@ fifouClient.auth.getSession().then(()=>loadFifouDay()).catch(()=>{});fifouClient
     const ids=[...new Set((accessRows||[]).map(row=>row.app_id).filter(Boolean))];
     if(!ids.length){empty('Aucune nouvelle application intégrée pour le moment.');return;}
     const {data:registeredApps,error:appsError}=await central.from('managed_apps').select('id,slug,name,base_url').in('id',ids).order('name');if(appsError)throw appsError;
-    const excluded=new Set(['mon-nuage','mon-univers-tv','ma-gestion-web','ma-musique','espace-creatif','nave-navigateur','nave-messagerie','mon-univers-agenda','go-pro','guerisseur-de-lame','mon-univers','contact-intelligent','mon-entreprise']);
+    const excluded=new Set(['mon-nuage','mon-univers-tv','univers-films-series','ma-gestion-web','ma-musique','espace-creatif','nave-navigateur','nave-messagerie','mon-univers-agenda','go-pro','guerisseur-de-lame','mon-univers','contact-intelligent','mon-entreprise']);
     const items=(registeredApps||[]).filter(item=>item.slug&&!excluded.has(item.slug)&&item.base_url);
     if(!items.length){empty('Aucune nouvelle application intégrée pour le moment.');return;}
     items.forEach(item=>{const config={key:'added:'+item.slug,title:item.name||item.slug,icon:'✧',slug:item.slug,url:item.base_url};applicationConfigs.set(config.key,config);makeApplicationTile(config,target);});
