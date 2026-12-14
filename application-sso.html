@@ -28,13 +28,19 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(app)){fail("Identifiant d’application invalide.");return;}
  try{
   const client=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-  let {data,error}=await client.auth.getSession();if(error)throw error;
-  let accessToken=data.session?.access_token||null;
+  const withTimeout=(promise,ms,label)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label)),ms))]);
+  let accessToken=null;
+  try{
+   const sessionResult=await withTimeout(client.auth.getSession(),5000,'La lecture de la session a pris trop de temps.');
+   if(sessionResult.error)throw sessionResult.error;
+   accessToken=sessionResult.data.session?.access_token||null;
+  }catch(storageError){console.warn('Session locale SSO non disponible, tentative via Mon Univers.',storageError);}
   if(!accessToken&&typeof BroadcastChannel!=='undefined'){
    accessToken=await new Promise(resolve=>{
-    const channel=new BroadcastChannel('mu-central-session-bridge-v1'),nonce=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2);let done=false;
+    let channel;try{channel=new BroadcastChannel('mu-central-session-bridge-v1');}catch{resolve(null);return;}
+    const nonce=crypto.randomUUID?.()||String(Date.now())+'-'+Math.random().toString(36).slice(2);let done=false;
     const finish=value=>{if(done)return;done=true;clearTimeout(timer);channel.close();resolve(value);};
-    const timer=setTimeout(()=>finish(null),12000);
+    const timer=setTimeout(()=>finish(null),4500);
     channel.addEventListener('message',event=>{const packet=event.data||{};if(packet.type==='MU_CENTRAL_SESSION_RESPONSE'&&packet.nonce===nonce&&typeof packet.access_token==='string')finish(packet.access_token);});
     channel.postMessage({type:'MU_CENTRAL_SESSION_REQUEST',nonce});
    });
