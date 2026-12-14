@@ -3,76 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Connexion sécurisée — Univers gestion</title>
-<style>
-:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#effff5;background:radial-gradient(ellipse at 20% 15%,#145b3c,transparent 42%),radial-gradient(ellipse at 85% 85%,#164b62,transparent 38%),#07170f}
-main{width:min(92vw,480px);padding:32px;border:1px solid #65ffba88;border-radius:24px;background:#0b2419ef;box-shadow:0 20px 70px #0009,0 0 32px #42ffb522;text-align:center}
-h1{font-size:22px;margin:0 0 12px;color:#effff5}p{color:#c1eed5;line-height:1.6;margin:0}.orb{width:48px;height:48px;margin:0 auto 18px;border-radius:50%;border:2px solid #74ffc0;border-top-color:#e9ff9b;box-shadow:0 0 22px #58ffbf88;animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}[hidden]{display:none!important}
-</style>
-<link rel="stylesheet" href="/shared/universal-actions.css?v=20261213-2">
+<meta name="referrer" content="no-referrer">
+<title>Ouverture de Ma Gestion Web — Mon Univers</title>
 </head>
 <body>
-<main>
-<div class="orb" id="loader" aria-hidden="true"></div>
-<h1 id="title">Ouverture de Univers gestion…</h1>
-<p id="message" role="status" aria-live="polite">Connexion silencieuse à votre espace Univers.</p>
-</main>
-<script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const CENTRAL_URL='https://lsvfgknxxbhpsgptfxwt.supabase.co';
-const PUBLIC_KEY='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';
-const APP='ma-gestion-web';
-const APP_ORIGIN='https://ma-gestion-web.rodolphetorrestirado.com';
-const ALLOWED_HOSTS=['ma-gestion-web.rodolphetorrestirado.com','www.ma-gestion-web.rodolphetorrestirado.com'];
-const supabase=createClient(CENTRAL_URL,PUBLIC_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const title=document.getElementById('title'),message=document.getElementById('message'),loader=document.getElementById('loader');
-function fail(text){loader.hidden=true;title.textContent='Connexion à Univers requise';message.textContent=text;}
-try{
- const {data,error}=await supabase.auth.getSession();
- if(error)throw error;
- let accessToken=data.session?.access_token||null;
- if(!accessToken&&typeof BroadcastChannel!=='undefined'){
-  accessToken=await new Promise(resolve=>{
-   const channel=new BroadcastChannel('mu-central-session-bridge-v1');
-   const nonce=crypto.randomUUID();let finished=false;
-   const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.close();resolve(value);};
-   const timer=setTimeout(()=>finish(null),12000);
-   channel.addEventListener('message',event=>{
-    const packet=event.data||{};
-    if(packet.type==='MU_CENTRAL_SESSION_RESPONSE'&&packet.nonce===nonce&&typeof packet.access_token==='string')finish(packet.access_token);
-   });
-   channel.postMessage({type:'MU_CENTRAL_SESSION_REQUEST',nonce});
-  });
- }
- if(!accessToken){
-  location.replace('/connexion.html?retour='+encodeURIComponent('/ma-gestion-web-sso.html'));
- }else{
-  const response=await fetch(CENTRAL_URL+'/functions/v1/create-app-session',{
-   method:'POST',
-   headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY,'Authorization':'Bearer '+accessToken},
-   body:JSON.stringify({app:APP}),
-   cache:'no-store',
-   credentials:'omit'
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||'Accès à Univers gestion indisponible.');
-  if(result.app!==APP||result.type!=='magiclink'||!result.token_hash||!result.target)throw new Error('Le transfert sécurisé vers Univers gestion est incomplet.');
-  const target=new URL(result.target);
-  if(target.protocol!=='https:'||!ALLOWED_HOSTS.includes(target.hostname)||target.username||target.password)throw new Error('La destination de Univers gestion n’est pas autorisée.');
-  target.pathname='/gestion.html';
-  target.search='';
-  target.hash=new URLSearchParams({token_hash:result.token_hash,type:'magiclink'}).toString();
-  if(target.origin!==APP_ORIGIN&&target.origin!=='https://www.ma-gestion-web.rodolphetorrestirado.com')throw new Error('L’adresse de destination de Univers gestion est invalide.');
-  location.replace(target.toString());
- }
-}catch(error){
- console.error('Univers gestion SSO:',error);
- fail(error?.message||'La connexion sécurisée a échoué. Rechargez cette page.');
-}
-</script>
-<script src="/shared/universal-actions.js?v=20261213-2" defer></script>
+<p>Ouverture de Ma Gestion Web…</p>
+<script>location.replace('/application-sso.html?app=ma-gestion-web');</script>
+<noscript><a href="/application-sso.html?app=ma-gestion-web">Ouvrir Ma Gestion Web</a></noscript>
 </body>
 </html>
