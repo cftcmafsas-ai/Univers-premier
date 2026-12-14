@@ -1965,53 +1965,18 @@ body.mu-spatial-edit-open #public-mon-univers-entry{visibility:hidden!important;
 }
 </style>
 
-<style id="mu-universal-touch-and-edge-handle-v1">
-/* Repère électrique visible et zone d’activation confortable, sans élargir le trait lui-même. */
-#mu-dock-edge-glow{
- width:4px!important;
- box-shadow:0 0 8px rgba(75,205,255,1),0 0 19px rgba(0,190,255,.98),0 0 34px rgba(35,165,255,.78)!important;
-}
-#mu-dock-edge-trigger{
- position:fixed!important;z-index:2204!important;top:0!important;right:0!important;
- width:28px!important;height:100dvh!important;min-height:100vh!important;
- padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;opacity:0!important;cursor:pointer!important;
- touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;
-}
-#mu-dock-edge-trigger:focus-visible{
- opacity:1!important;outline:2px solid #78eaff!important;outline-offset:-4px!important;
- background:linear-gradient(90deg,transparent,rgba(91,218,255,.12))!important;
-}
+<style id="mu-universal-touch-and-edge-handle-v2">
+/* Repère bleu renforcé ; poignée invisible large et activable au clic, au doigt ou au stylet. */
+#mu-dock-edge-glow{width:5px!important;box-shadow:0 0 9px rgba(75,205,255,1),0 0 21px rgba(0,190,255,.98),0 0 38px rgba(35,165,255,.82)!important}
+#mu-dock-edge-trigger{position:fixed!important;z-index:2204!important;top:0!important;right:0!important;display:block!important;width:32px!important;height:100dvh!important;min-height:100vh!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;opacity:0!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+#mu-dock-edge-trigger:focus-visible{opacity:1!important;outline:2px solid #78eaff!important;outline-offset:-4px!important;background:linear-gradient(90deg,transparent,rgba(91,218,255,.14))!important}
 body:has(#mon-univers-logout[hidden]) #mu-dock-edge-trigger{display:none!important}
-:where(button,a,input,select,textarea,[role="button"],[tabindex]){
- touch-action:manipulation;
- -webkit-tap-highlight-color:transparent;
-}
-@media(any-pointer:coarse){
- #mu-dock-edge-trigger{width:44px!important}
- :where(button,a,[role="button"]){-webkit-user-select:none;user-select:none}
-}
-@media(max-width:700px){
- #mu-dock-edge-trigger{width:44px!important}
- #mu-dock-edge-glow{width:3px!important;opacity:.72!important;box-shadow:0 0 5px rgba(75,205,255,.9),0 0 12px rgba(0,190,255,.65)!important}
- body:has(#pilotage-panel.is-open) #mu-dock-edge-glow{opacity:.72!important}
-}
+:where(button,a,input,select,textarea,[role="button"],[role="link"],[tabindex]){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(any-pointer:coarse),(hover:none){#mu-dock-edge-trigger{width:48px!important}:where(button,a,[role="button"],[role="link"]){-webkit-user-select:none;user-select:none}}
+@media(max-width:700px){#mu-dock-edge-trigger{width:48px!important;z-index:2204!important}#mu-dock-edge-glow{width:4px!important;opacity:.78!important;box-shadow:0 0 7px rgba(75,205,255,.98),0 0 15px rgba(0,190,255,.82)!important}body:has(#pilotage-panel.is-open) #mu-dock-edge-glow{opacity:.82!important}}
 </style>
-<script id="mu-universal-touch-edge-script-v1">
-(()=>{
- const start=()=>{
-  const edge=document.getElementById('mu-dock-edge-trigger');
-  const toggle=document.getElementById('pilotage-toggle');
-  if(!edge||!toggle||edge.dataset.bound==='1')return;
-  edge.dataset.bound='1';
-  edge.addEventListener('click',event=>{
-   event.preventDefault();
-   toggle.click();
-  });
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
- else start();
-})();
+<script id="mu-universal-touch-edge-script-v2">
+(()=>{const start=()=>{const edge=document.getElementById('mu-dock-edge-trigger');const toggle=document.getElementById('pilotage-toggle');if(!edge||!toggle||edge.dataset.bound==='1')return;edge.dataset.bound='1';edge.addEventListener('click',event=>{event.preventDefault();toggle.click()})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();
 </script>
 
 </body>
