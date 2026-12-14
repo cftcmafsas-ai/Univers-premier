@@ -29,7 +29,7 @@ const CALENDAR_ORIGIN='https://univers-calendrier.rodolphetorrestirado.com';
 const APP='mon-univers-agenda';
 const supabase=createClient(CENTRAL_URL,PUBLIC_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const title=document.getElementById('title'),message=document.getElementById('message'),loader=document.getElementById('loader');
-function fail(text){loader.hidden=true;title.textContent='Connexion à Mon Univers requise';message.textContent=text;}
+function fail(text){loader.hidden=true;title.textContent='Ouverture de Mon Agenda impossible';message.textContent=text;}
 try{
  const {data,error}=await supabase.auth.getSession();
  if(error)throw error;
@@ -39,7 +39,7 @@ try{
    const channel=new BroadcastChannel('mu-central-session-bridge-v1');
    const nonce=crypto.randomUUID();let finished=false;
    const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.close();resolve(value);};
-   const timer=setTimeout(()=>finish(null),3500);
+   const timer=setTimeout(()=>finish(null),12000);
    channel.addEventListener('message',event=>{
     const packet=event.data||{};
     if(packet.type==='MU_CENTRAL_SESSION_RESPONSE'&&packet.nonce===nonce&&typeof packet.access_token==='string')finish(packet.access_token);
