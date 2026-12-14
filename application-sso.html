@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Ouverture de votre application — Mon Univers</title>
+<title>Ouverture de votre application — Univers</title>
 <style>
 :root{color-scheme:light;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:#18324a;background:radial-gradient(ellipse at 20% 15%,#c9e8ff,transparent 42%),radial-gradient(ellipse at 85% 85%,#eadbff,transparent 38%),#f5f9ff}
@@ -14,7 +14,7 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
 </style>
 </head>
 <body>
-<main><div class="orb" id="loader" aria-hidden="true"></div><h1 id="title">Ouverture sécurisée…</h1><p id="message" role="status" aria-live="polite">Récupération silencieuse de votre session Mon Univers.</p></main>
+<main><div class="orb" id="loader" aria-hidden="true"></div><h1 id="title">Ouverture sécurisée…</h1><p id="message" role="status" aria-live="polite">Récupération silencieuse de votre session Univers.</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (async()=>{
@@ -34,7 +34,7 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
    const sessionResult=await withTimeout(client.auth.getSession(),5000,'La lecture de la session a pris trop de temps.');
    if(sessionResult.error)throw sessionResult.error;
    accessToken=sessionResult.data.session?.access_token||null;
-  }catch(storageError){console.warn('Session locale SSO non disponible, tentative via Mon Univers.',storageError);}
+  }catch(storageError){console.warn('Session locale SSO non disponible, tentative via Univers.',storageError);}
   if(!accessToken&&typeof BroadcastChannel!=='undefined'){
    accessToken=await new Promise(resolve=>{
     let channel;try{channel=new BroadcastChannel('mu-central-session-bridge-v1');}catch{resolve(null);return;}
@@ -49,7 +49,7 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
    const returnTo='/application-sso.html?app='+encodeURIComponent(app);
    location.replace(CENTRAL+'/connexion.html?retour='+encodeURIComponent(returnTo));return;
   }
-  message.textContent='Vérification de vos droits dans Mon Univers…';
+  message.textContent='Vérification de vos droits dans Univers…';
   const response=await fetch(SUPABASE_URL+'/functions/v1/create-app-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+accessToken},body:JSON.stringify({app}),cache:'no-store',credentials:'omit'});
   const result=await response.json().catch(()=>({}));
   if(response.status===401){
@@ -62,7 +62,7 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
   if(target.protocol!=='https:'||target.username||target.password||target.hostname==='localhost'||target.hostname.endsWith('.localhost'))throw new Error('Destination d’application non autorisée.');
   target.hash=new URLSearchParams({token_hash:result.token_hash,type:'magiclink'}).toString();
   location.replace(target.toString());
- }catch(error){console.error('SSO Mon Univers:',error);fail(error?.message||'La connexion silencieuse à Mon Univers a échoué.');}
+ }catch(error){console.error('SSO Univers:',error);fail(error?.message||'La connexion silencieuse à Univers a échoué.');}
 })();
 </script>
 </body>
