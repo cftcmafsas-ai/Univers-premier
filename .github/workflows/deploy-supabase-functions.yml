@@ -102,6 +102,9 @@ jobs:
       - name: Deploy duplicate-engine
         run: supabase functions deploy duplicate-engine --project-ref "$SUPABASE_PROJECT_ID" --yes
 
+      - name: Deploy mon-nuage-messaging-hub
+        run: supabase functions deploy mon-nuage-messaging-hub --project-ref "$SUPABASE_PROJECT_ID" --yes
+
       - name: Deploy mail-hub
         run: supabase functions deploy mail-hub --project-ref "$SUPABASE_PROJECT_ID" --yes
 
