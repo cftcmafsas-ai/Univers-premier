@@ -1,6 +1,8 @@
 const SUPABASE_URL = "https://lsvfgknxxbhpsgptfxwt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
 const ALLOWED_ORIGINS = new Set([
+  "https://univers.rodolphetorrestirado.com",
+  "https://www.univers.rodolphetorrestirado.com",
   "https://mon-univers.rodolphetorrestirado.com",
   "https://www.mon-univers.rodolphetorrestirado.com",
   "https://mon-nuage.rodolphetorrestirado.com",
