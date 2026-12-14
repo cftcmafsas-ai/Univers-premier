@@ -46,6 +46,10 @@ h1{font-size:22px;margin:0 0 12px}p{color:#48647d;line-height:1.6;margin:0}.orb{
   message.textContent='Vérification de vos droits dans Mon Univers…';
   const response=await fetch(SUPABASE_URL+'/functions/v1/create-app-session',{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+accessToken},body:JSON.stringify({app}),cache:'no-store',credentials:'omit'});
   const result=await response.json().catch(()=>({}));
+  if(response.status===401){
+   const returnTo='/application-sso.html?app='+encodeURIComponent(app);
+   location.replace(CENTRAL+'/connexion.html?retour='+encodeURIComponent(returnTo));return;
+  }
   if(!response.ok)throw new Error(result.error||'Accès à cette application indisponible.');
   if(result.app!==app||result.type!=='magiclink'||!result.token_hash||!result.target)throw new Error('Le transfert sécurisé est incomplet.');
   const target=new URL(result.target);
