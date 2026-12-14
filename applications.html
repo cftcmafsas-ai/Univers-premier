@@ -731,38 +731,9 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
      statusLine.textContent=item.kind==='oauth'?'Connexion sécurisée Mon Univers':item.kind==='web-session'?'Session WhatsApp Web · QR officiel':'Service externe';
      card.append(icon,heading,description,statusLine,action);target.append(card);
     });
-    const mailProviderLinks=[
-     {id:'google-mail',label:'Gmail / Google Mail',icon:'G',domains:'gmail.com · googlemail.com'},
-     {id:'microsoft-mail',label:'Outlook / Microsoft Mail',icon:'M',domains:'outlook.com · hotmail.com · live.com · Microsoft 365'},
-     {id:'yahoo-mail',label:'Yahoo Mail',icon:'Y',domains:'yahoo.com · yahoo.fr · ymail.com'},
-     {id:'icloud',label:'iCloud Mail',icon:'i',domains:'icloud.com · me.com · mac.com'},
-     {id:'orange',label:'Orange / Wanadoo',icon:'O',domains:'orange.fr · wanadoo.fr'},
-     {id:'sfr',label:'SFR / Neuf',icon:'S',domains:'sfr.fr · neuf.fr'},
-     {id:'free',label:'Free',icon:'F',domains:'free.fr'},
-     {id:'bouygues',label:'Bouygues Telecom',icon:'B',domains:'bbox.fr'},
-     {id:'laposte',label:'La Poste',icon:'P',domains:'laposte.net'},
-     {id:'gmx',label:'GMX',icon:'G',domains:'gmx.com · gmx.fr · gmx.de'},
-     {id:'proton',label:'Proton Mail',icon:'P',domains:'proton.me · protonmail.com'}
-    ];
-    mailProviderLinks.forEach(item=>{
-     const card=document.createElement('div');card.className='app';card.style.cursor='default';
-     const icon=document.createElement('div');icon.className='app-icon';icon.textContent=item.icon;
-     const heading=document.createElement('h3');heading.textContent=item.label;
-     const description=document.createElement('p');description.textContent='Fournisseur disponible dans NAVE Messagerie · '+item.domains;
-     const statusLine=document.createElement('div');statusLine.className='status';statusLine.textContent='Ajouter une adresse';
-     const link=document.createElement('a');link.href='/messagerie/';link.className='cockpit-btn';link.style.cssText='display:block;text-align:center;text-decoration:none;margin-top:8px;';link.textContent='Ouvrir NAVE Messagerie';
-     card.append(icon,heading,description,statusLine,link);target.append(card);
-    });
-    const {data:mailRows,error:mailError}=await client.from('mail_connections').select('id,provider,account_email,display_name,connection_status').eq('owner_id',sessionData.session.user.id).eq('connection_status','connected').order('created_at');
-    if(!mailError)(mailRows||[]).forEach(account=>{
-     const card=document.createElement('a');card.className='app app-link';card.href='/messagerie/';
-     const icon=document.createElement('div');icon.className='app-icon';icon.textContent='✉';
-     const heading=document.createElement('h3');heading.textContent=account.display_name||account.account_email||'Adresse e-mail';
-     const description=document.createElement('p');description.textContent='Compte '+(account.provider||'messagerie')+' · '+(account.account_email||'');
-     const statusLine=document.createElement('div');statusLine.className='status';statusLine.textContent='Ouvrir dans NAVE Messagerie';
-     card.append(icon,heading,description,statusLine);target.append(card);
-    });
-    if(!items.length&&!connected.length&&!complementary.length&&!mailRows?.length)target.textContent='Aucune application complémentaire connectée pour le moment.';
+    // Les anciennes cartes et boîtes NAVE Messagerie sont retirées de Mes applications.
+    // NAVE Messagerie n'est plus une application proposée ici ; aucune donnée Supabase n'est supprimée.
+    if(!items.length&&!connected.length)target.textContent='Aucune application complémentaire connectée pour le moment.';
    }catch(error){target.textContent='Le chargement des applications complémentaires est momentanément impossible. Réessayez dans quelques instants.';}
   }
  async function loadConnectedServices(){try{await refreshConnectedServices();}catch(error){catalogMessage(error.message||'Le chargement des services connectés a échoué.',true);}}
