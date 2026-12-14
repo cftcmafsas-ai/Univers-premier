@@ -11,6 +11,7 @@ const ORIGINS = new Set(["https://univers.rodolphetorrestirado.com","https://www
   "https://www.mon-univers.rodolphetorrestirado.com",
   "https://mon-nuage.rodolphetirado.com",
   "https://mon-nuage.rodolphetorrestirado.com",
+  "https://mon-nuage-photo-messagerie.pages.dev",
   "https://ma-gestion-web.rodolphetorrestirado.com",
   "https://ma-musique.rodolphetorrestirado.com",
   "https://espace-creatif.rodolphetorrestirado.com",
