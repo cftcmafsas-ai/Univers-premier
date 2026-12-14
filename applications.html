@@ -672,7 +672,7 @@ try{document.body.dataset.theme=localStorage.getItem('mon-administration-theme-v
     if(ids.length){
      const {data:registeredApps,error:appsError}=await client.from('managed_apps').select('id,slug,name,base_url').in('id',ids).order('name');
      if(appsError)throw appsError;
-     const excluded=new Set(['mon-nuage','ma-gestion-web','nave-navigateur','nave-messagerie','espace-creatif','ma-musique','mon-univers-agenda','go-pro','guerisseur-de-lame','mon-univers','contact-intelligent','mon-entreprise','mon-univers-tv']);
+     const excluded=new Set(['mon-nuage','ma-gestion-web','nave-navigateur','nave-messagerie','espace-creatif','ma-musique','mon-univers-agenda','go-pro','guerisseur-de-lame','mon-univers','contact-intelligent','mon-entreprise','mon-univers-tv','univers-films-series']);
      items=(registeredApps||[]).filter(item=>item.slug&&!excluded.has(item.slug)&&item.base_url);
     }
     const services=await serviceRequest(sessionData.session,{action:'list'});
