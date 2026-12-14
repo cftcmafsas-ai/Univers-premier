@@ -25,8 +25,8 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const CENTRAL_URL='https://lsvfgknxxbhpsgptfxwt.supabase.co';
 const PUBLIC_KEY='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';
 const APP='ma-gestion-web';
-const APP_ORIGIN='https://univers-gestion.rodolphetorrestirado.com';
-const ALLOWED_HOSTS=['univers-gestion.rodolphetorrestirado.com','www.univers-gestion.rodolphetorrestirado.com'];
+const APP_ORIGIN='https://ma-gestion-web.rodolphetorrestirado.com';
+const ALLOWED_HOSTS=['ma-gestion-web.rodolphetorrestirado.com','www.ma-gestion-web.rodolphetorrestirado.com'];
 const supabase=createClient(CENTRAL_URL,PUBLIC_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const title=document.getElementById('title'),message=document.getElementById('message'),loader=document.getElementById('loader');
 function fail(text){loader.hidden=true;title.textContent='Connexion à Univers requise';message.textContent=text;}
@@ -65,7 +65,7 @@ try{
   target.pathname='/gestion.html';
   target.search='';
   target.hash=new URLSearchParams({token_hash:result.token_hash,type:'magiclink'}).toString();
-  if(target.origin!==APP_ORIGIN&&target.origin!=='https://www.univers-gestion.rodolphetorrestirado.com')throw new Error('L’adresse de destination de Univers gestion est invalide.');
+  if(target.origin!==APP_ORIGIN&&target.origin!=='https://www.ma-gestion-web.rodolphetorrestirado.com')throw new Error('L’adresse de destination de Univers gestion est invalide.');
   location.replace(target.toString());
  }
 }catch(error){
