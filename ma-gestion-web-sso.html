@@ -57,7 +57,7 @@ try{
   if(!response.ok)throw new Error(result.error||'Accès à Univers Gestion indisponible.');
   if(result.app!==APP||result.type!=='magiclink'||!result.token_hash||!result.target)throw new Error('Le transfert sécurisé vers Univers Gestion est incomplet.');
   const target=new URL(result.target);
-  if(target.protocol!=='https:'||target.hostname!=='ma-gestion-web.rodolphetorrestirado.com')throw new Error('La destination de Univers Gestion n’est pas autorisée.');
+  if(target.protocol!=='https:'||!(target.hostname==='rodolphetorrestirado.com'||target.hostname.endsWith('.rodolphetorrestirado.com')))throw new Error('La destination de Univers Gestion n’est pas autorisée.');
   target.hash=new URLSearchParams({token_hash:result.token_hash,type:'magiclink'}).toString();
   location.replace(target.toString());
  }
