@@ -17,9 +17,9 @@ Deno.serve(async(req:Request)=>{
  if(userError||!user)return reply(req,401,{error:"Session Mon Univers invalide."});
  let body:Record<string,unknown>;try{body=await req.json();}catch{return reply(req,400,{error:"Requête invalide."});}
  const action=String(body.action||"");const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
- const {data:app,error:appError}=await admin.from("managed_apps").select("id,owner_id").eq("slug","espace-creatif").maybeSingle();
- if(appError||!app)return reply(req,404,{error:"Application Espace Créatif introuvable."});
- if(app.owner_id!==user.id)return reply(req,403,{error:"Seul l’administrateur propriétaire peut gérer les accès."});
+ const {data:app,error:appError}=await admin.from("managed_apps").select("id,owner_id").eq("slug","espace-creatif").eq("owner_id",user.id).maybeSingle();
+ if(appError)return reply(req,500,{error:"Lecture de l’application Espace Créatif impossible."});
+ if(!app)return reply(req,403,{error:"Seul l’administrateur propriétaire peut gérer les accès."});
  if(action==="list"){
   const {data:rows,error}=await admin.from("app_access").select("user_id,access_level,created_at").eq("app_id",app.id).order("created_at",{ascending:true});
   if(error)return reply(req,500,{error:"Lecture des accès impossible."});
