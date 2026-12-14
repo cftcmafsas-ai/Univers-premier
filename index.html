@@ -714,10 +714,17 @@ html,body{max-width:100%;overflow-x:clip}
 </style>
 <style id="mu-selected-app-iframe-fullsize-fix">
 /* Une fenêtre sélectionnée affiche l'application entière. La vignette 82px reste réservée au dock. */
+.spatial-window.is-selected{
+ display:flex!important;
+ flex-direction:column!important;
+}
+.spatial-window.is-selected>.window-top,
+.spatial-window.is-selected>strong{flex:0 0 auto!important}
 .spatial-window.is-selected .app-frame{
  display:block!important;
+ flex:1 1 auto!important;
  width:100%!important;
- height:calc(100% - 54px)!important;
+ height:auto!important;
  min-height:0!important;
  max-height:none!important;
  box-sizing:border-box!important;
