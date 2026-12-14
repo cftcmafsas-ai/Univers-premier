@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071329">
-<title>Connexion — Mon Univers</title>
+<title>Connexion — Univers</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ input:focus{border-color:#72e4ff;box-shadow:0 0 0 3px #55dfff22}
 </head>
 <body>
 <main class="auth-shell">
-<header class="brand"><div class="brand-mark" aria-hidden="true">✦</div><h1>Bienvenue dans Mon Univers</h1><p class="subtitle">Connectez-vous ou créez votre compte pour retrouver votre espace personnel.</p></header>
+<header class="brand"><div class="brand-mark" aria-hidden="true">✦</div><h1>Bienvenue dans Univers</h1><p class="subtitle">Connectez-vous ou créez votre compte pour retrouver votre espace personnel.</p></header>
 <div class="tabs" role="tablist" aria-label="Choisir un accès"><button id="login-tab" class="active" type="button" role="tab" aria-selected="true">Se connecter</button><button id="signup-tab" type="button" role="tab" aria-selected="false">Créer un compte</button></div>
 <section id="login-panel">
 <form id="login-form">
@@ -48,7 +48,7 @@ input:focus{border-color:#72e4ff;box-shadow:0 0 0 3px #55dfff22}
 </form>
 </section>
 <p id="status" class="status" role="status" aria-live="polite"></p>
-<a class="back" id="back-link" href="/">← Retour à Mon Univers</a>
+<a class="back" id="back-link" href="/">← Retour à Univers</a>
 <p class="note">Connexion sécurisée par Supabase. Votre mot de passe n’est jamais enregistré dans cette page.</p>
 </main>
 <script type="module">
@@ -63,7 +63,7 @@ const status=document.getElementById('status');
 document.getElementById('back-link').href=returnTo;
 async function openManagedApplication(session){
  if(!managedApp)return false;
- if(!session?.access_token)throw new Error('Session centrale absente. Reconnectez-vous à Mon Univers.');
+ if(!session?.access_token)throw new Error('Session centrale absente. Reconnectez-vous à Univers.');
  status.textContent='Connexion centrale confirmée. Préparation de Ma Gestion Web…';
  const response=await fetch('https://lsvfgknxxbhpsgptfxwt.supabase.co/functions/v1/create-app-session',{
   method:'POST',
@@ -111,7 +111,7 @@ if(session){
  const accessToken=await recoverCentralAccessTokenFromOpenTab();
  if(accessToken){try{await openManagedApplication({access_token:accessToken});}catch(error){status.textContent='Ouverture impossible : '+(error.message||'erreur inconnue');}}
 }
-document.getElementById('login-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button[type=submit]');button.disabled=true;status.textContent='Connexion en cours…';try{const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(managedApp){await openManagedApplication(data.session);}else{status.textContent='Connexion réussie. Retour à Mon Univers…';location.replace(returnTo);}}catch(error){status.textContent='Connexion impossible : '+(error.message||'vérifiez vos identifiants.');button.disabled=false;}});
+document.getElementById('login-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button[type=submit]');button.disabled=true;status.textContent='Connexion en cours…';try{const {data,error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw error;if(managedApp){await openManagedApplication(data.session);}else{status.textContent='Connexion réussie. Retour à Univers…';location.replace(returnTo);}}catch(error){status.textContent='Connexion impossible : '+(error.message||'vérifiez vos identifiants.');button.disabled=false;}});
 document.getElementById('signup-form').addEventListener('submit',async e=>{e.preventDefault();const button=e.currentTarget.querySelector('button[type=submit]');button.disabled=true;status.textContent='Création du compte en cours…';try{const callback=managedApp?location.origin+'/connexion.html?app=ma-gestion-web':location.origin+returnTo;const {data,error}=await supabase.auth.signUp({email:document.getElementById('signup-email').value.trim(),password:document.getElementById('signup-password').value,options:{emailRedirectTo:callback,data:{full_name:document.getElementById('name').value.trim(),company:document.getElementById('company').value.trim(),company_name:document.getElementById('company').value.trim()}}});if(error)throw error;if(data.session){if(managedApp){await openManagedApplication(data.session);}else{status.textContent='Compte créé. Ouverture de votre espace…';location.replace(returnTo);}}else{status.textContent='Votre demande est enregistrée. Confirmez votre adresse e-mail, puis revenez ici pour vous connecter.';button.disabled=false;}}catch(error){status.textContent='Création impossible : '+(error.message||'veuillez réessayer.');button.disabled=false;}});
 document.getElementById('reset').addEventListener('click',async()=>{const email=document.getElementById('email').value.trim();if(!email){status.textContent='Saisissez votre adresse e-mail pour recevoir le lien de réinitialisation.';return;}status.textContent='Envoi du lien de réinitialisation…';const callback=managedApp?location.origin+'/connexion.html?app=ma-gestion-web':location.origin+returnTo;const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:callback});status.textContent=error?'Envoi impossible : '+error.message:'Si cette adresse correspond à un compte, un lien de réinitialisation vient de lui être envoyé.';});
 if(params.get('mode')==='creation')show('signup');
