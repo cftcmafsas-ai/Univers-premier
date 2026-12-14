@@ -60,7 +60,7 @@ let target=null,timer=null;
 const editable=e=>e?.matches?.("input:not([type=file]):not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]");
 const fileLike=e=>e?.matches?.("[data-file],[data-file-id],[data-folder],[data-folder-id],[data-record],[data-record-id],.file-item,.folder-item,.document-item,.record-item,[role=treeitem]");
 function hide(){menu.hidden=true;menu.replaceChildren();target=null;}
-function item(label,name,fn,options={}){const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitem");b.append(icon(name),document.createTextNode(label));if(options.danger)b.dataset.danger="true";b.onclick=async()=>{const t=target;hide();try{await fn(t);}catch(err){console.warn("Action Mon Univers impossible",err);window.MGContextNotice?.("Cette action n’a pas pu être effectuée.");}};menu.append(b);}
+function item(label,name,fn,options={}){const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitem");b.append(icon(name),document.createTextNode(label));if(options.danger)b.dataset.danger="true";if(options.disabled){b.disabled=true;b.setAttribute("aria-disabled","true");b.title=options.reason||"Commande indisponible pour cet élément";}b.onclick=async()=>{if(b.disabled)return;const t=target;hide();try{await fn(t);}catch(err){console.warn("Action Mon Univers impossible",err);window.MGContextNotice?.("Cette action n’a pas pu être effectuée.");}};menu.append(b);}
 function sep(){const d=document.createElement("div");d.className="mu-menu-separator";d.setAttribute("role","separator");menu.append(d);}
 function place(x,y){menu.hidden=false;menu.style.left="0";menu.style.top="0";const r=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(x,innerWidth-r.width-8))+"px";menu.style.top=Math.max(8,Math.min(y,innerHeight-r.height-8))+"px";menu.querySelector("button")?.focus({preventScroll:true});}
 async function clipboard(value){if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(value);const e=document.createElement("textarea");e.value=value;e.style.cssText="position:fixed;left:-9999px";document.body.append(e);e.select();const ok=document.execCommand("copy");e.remove();if(!ok)throw Error("Presse-papiers indisponible");}
@@ -92,6 +92,32 @@ if(kind==="paste"&&navigator.clipboard?.readText&&!e.readOnly&&!e.disabled){
 }
 async function saveAs(e){const a=e?.closest?.("a[href]"),url=e?.dataset?.downloadUrl||e?.dataset?.fileUrl||a?.href;if(url&&url!==location.href){const d=document.createElement("a");d.href=url;d.download=e.dataset?.fileName||a?.download||"";d.rel="noopener";d.click();return;}const v=String(window.getSelection?.()||e?.innerText||document.title+"\\n"+location.href);const blob=new Blob([v],{type:"text/plain;charset=utf-8"});const d=document.createElement("a");d.href=URL.createObjectURL(blob);d.download=(e?.dataset?.fileName||"document").replace(/[\\\\/:*?"<>|]/g,"_")+".txt";d.click();setTimeout(()=>URL.revokeObjectURL(d.href),1000);}
 async function share(e){const a=e?.closest?.("a[href]"),data={title:document.title,url:a?.href||location.href,text:(e?.innerText||"").slice(0,400)};if(navigator.share){await navigator.share(data);return;}await clipboard(data.url);}
+window.MUCommandHandlers=window.MUCommandHandlers||Object.create(null);
+window.MURegisterCommand=window.MURegisterCommand||function(name,handler){if(typeof name==="string"&&/^[a-z][a-zA-Z0-9]*$/.test(name)&&typeof handler==="function")window.MUCommandHandlers[name]=handler;};
+function runCommand(name,e){
+ const handler=window.MUCommandHandlers?.[name];
+ if(typeof handler==="function")return handler(e);
+ if(name==="refresh"){location.reload();return;}
+ if(name==="back"){history.back();return;}
+ if(name==="send")return share(e);
+}
+function addExtendedCommands(skip=[]){
+ const definitions=[
+  ["Enregistrer","save","save"],["Importer","import","import"],["Exporter","export","export"],["Envoyer","send","send"],
+  ["Renommer","rename","rename"],["Déplacer","move","move"],["Organiser","settings","organize"],["Supprimer","delete","delete"],
+  ["Restaurer","undo","restore"],["Propriétés / informations","file","properties"],
+  ["Rechercher","search","search"],["Rechercher / remplacer","search","replace"],["Filtrer","search","filter"],["Trier","settings","sort"],
+  ["Afficher / masquer","more","toggleVisibility"],["Retour","back","back"],["Fermer","close","close"],["Actualiser","more","refresh"],
+  ["Paramètres","settings","settings"],["Aide","more","help"]
+ ];
+ sep();
+ for(const [label,iconName,name] of definitions){
+  if(skip.includes(name))continue;
+  const builtIn=name==="refresh"||(name==="back"&&history.length>1)||(name==="send"&&typeof navigator.share==="function");
+  const enabled=builtIn||typeof window.MUCommandHandlers?.[name]==="function";
+  item(label,iconName,t=>runCommand(name,t),{disabled:!enabled,reason:"Cette commande sera active lorsque l’application proposera cette action pour l’élément sélectionné."});
+ }
+}
 function managementRecord(e){return e?.closest?.("#app [data-mg-record][data-mg-index]")||null;}
 function showManagementRecord(row,x,y){
  const id=row.dataset.mgRecord,index=Number(row.dataset.mgIndex);
@@ -105,7 +131,7 @@ function showManagementRecord(row,x,y){
  item("Partager la fiche","share",async t=>{const text=String(t?.innerText||"Fiche Univers gestion");if(navigator.share)await navigator.share({title:"Fiche Univers gestion",text});else await clipboard(text);});
  item("Imprimer la fiche","print",()=>window.print());
  sep();item("Supprimer","delete",()=>window.del?.(id,index),{danger:true});
- place(x,y);return true;
+ addExtendedCommands(["delete"]);place(x,y);return true;
 }
 function show(e,x,y){
  hide();
@@ -125,7 +151,7 @@ function show(e,x,y){
   item("Partager","share",share);item("Imprimer","print",()=>window.print());item("Aperçu avant impression","print",()=>window.print());item("Enregistrer sous…","saveas",saveAs);
   if(link||fileLike(fileTarget)){sep();item("Télécharger","download",t=>{const a=t.closest("a[href]")||t.querySelector?.("a[href]");const url=t.dataset.downloadUrl||a?.href;if(url){const d=document.createElement("a");d.href=url;d.download=t.dataset.fileName||a?.download||"";d.click();}});}
  }
- place(x,y);
+ addExtendedCommands();place(x,y);
 }
 decorate();
 new MutationObserver(rs=>rs.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)decorate(n);}))).observe(document.documentElement,{childList:true,subtree:true});
