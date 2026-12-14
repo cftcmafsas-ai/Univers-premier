@@ -14,7 +14,7 @@ from (
 cross join (values
  ('nave-navigateur','NAVE Navigateur','https://mon-univers.rodolphetorrestirado.com/'),
  ('nave-messagerie','NAVE Messagerie','https://mon-univers.rodolphetorrestirado.com/'),
- ('mon-univers-agenda','Agenda','https://mon-univers.rodolphetorrestirado.com/')
+ ('mon-univers-agenda','Univers calendrier','https://univers-calendrier.rodolphetorrestirado.com/')
 ) as v(slug,name,base_url)
 on conflict (owner_id,slug) do update
 set name=excluded.name, base_url=excluded.base_url;
