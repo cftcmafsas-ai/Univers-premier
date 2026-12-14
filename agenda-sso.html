@@ -26,7 +26,6 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const CENTRAL_URL='https://lsvfgknxxbhpsgptfxwt.supabase.co';
 const PUBLIC_KEY='sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM';
 const CALENDAR_ORIGIN='https://univers-calendrier.rodolphetorrestirado.com';
-const CENTRAL_ORIGINS=['https://univers.rodolphetorrestirado.com','https://mon-univers.rodolphetorrestirado.com'];
 const APP='mon-univers-agenda';
 const supabase=createClient(CENTRAL_URL,PUBLIC_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const title=document.getElementById('title'),message=document.getElementById('message'),loader=document.getElementById('loader');
