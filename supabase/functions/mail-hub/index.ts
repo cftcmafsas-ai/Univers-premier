@@ -6,9 +6,7 @@ import nodemailer from "npm:nodemailer@6.9.16";
 const PROJECT_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const ORIGINS = new Set([
-  "https://univers.rodolphetorrestirado.com",
-  "https://www.univers.rodolphetorrestirado.com",
+const ORIGINS = new Set(["https://univers.rodolphetorrestirado.com","https://www.univers.rodolphetorrestirado.com",
   "https://mon-univers.rodolphetorrestirado.com",
   "https://www.mon-univers.rodolphetorrestirado.com",
   "https://mon-nuage.rodolphetirado.com",
