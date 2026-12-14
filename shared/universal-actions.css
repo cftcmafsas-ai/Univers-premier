@@ -9,6 +9,8 @@ button[data-mu-icon-ready="1"],[role=button][data-mu-icon-ready="1"],a.button[da
 .mu-universal-menu[hidden]{display:none}
 .mu-universal-menu button{display:flex;align-items:center;gap:11px;width:100%;min-height:40px;padding:8px 11px;border:1px solid transparent;border-radius:13px;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
 .mu-universal-menu button:hover,.mu-universal-menu button:focus-visible{outline:none;border-color:var(--mu-action-highlight,var(--mu-action-accent));background:color-mix(in srgb,var(--mu-action-highlight,var(--mu-action-accent)) 13%,transparent)}
+.mu-universal-menu button:disabled{opacity:.42;cursor:not-allowed}
+.mu-universal-menu button:disabled:hover{border-color:transparent;background:transparent}
 .mu-universal-menu button[data-danger="true"]{color:#ffb8c2}
 .mu-universal-menu button[data-danger="true"]:hover{border-color:#ff657c;background:rgba(255,80,110,.12)}
 .mu-universal-menu button .mu-action-svg{width:19px;height:19px;color:var(--mu-action-accent)}
