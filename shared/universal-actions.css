@@ -2,7 +2,8 @@
 /* Les commandes restent utilisables au doigt, au stylet, à la souris et au clavier, y compris sur les appareils hybrides. */
 :where(button,[role=button],a[href],input,select,textarea,[contenteditable=true]){touch-action:manipulation}
 @media(any-pointer:coarse){
- :where(button,[role=button],a.button,.btn,input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:44px}
+ :where(button,[role=button],a.button,.btn){min-width:44px;min-height:44px}
+ :where(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:44px}
  :where(button[data-mu-icon-only="1"],[data-mu-icon-only="1"]){min-width:44px!important;min-height:44px!important}
  .mu-universal-menu button{min-height:48px!important}
 }
