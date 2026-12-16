@@ -12,7 +12,9 @@ const ALLOWED_ORIGINS = new Set([
   "https://nave.rodolphetorrestirado.com",
   "https://www.nave.rodolphetorrestirado.com",
   "https://nave-navigateur.rodolphetorrestirado.com",
-  "https://www.nave-navigateur.rodolphetorrestirado.com"
+  "https://www.nave-navigateur.rodolphetorrestirado.com",
+  "https://univers-nave.rodolphetorrestirado.com",
+  "https://www.univers-nave.rodolphetorrestirado.com"
 ]);
 
 let nextCommandId = 0;
